@@ -784,6 +784,7 @@ main, .legal, .site-footer { position: relative; z-index: 1; }
 
 .hero {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -1283,11 +1284,20 @@ html[data-theme="light"] .home-cases {
 html[data-theme="light"] .eyebrow { color: rgba(9, 9, 11, 0.72); }
 .page-home .hero {
   position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
   min-height: 100svh;
+  padding-top: 18vh;
   padding-top: 18svh;
-  padding-bottom: 28px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
   pointer-events: auto;
   z-index: 2;
+  isolation: isolate;
 }
 .page-home .h1 {
   will-change: transform;
@@ -2002,10 +2012,11 @@ html[data-theme="light"] .page-home .hero-actions .btn-fill {
 .home-varsity,
 .home-contact {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   padding: 104px var(--pad) 88px;
   scroll-margin-top: 88px;
   background: #070910;
+  background-color: #070910;
   color: #F8FAFC;
 }
 .home-proof h2,
@@ -2121,8 +2132,9 @@ html[data-theme="light"] .page-home .hero-actions .btn-fill {
 .home-contact .place { margin-top: 18px; }
 .page-home .site-footer {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   background: #070910;
+  background-color: #070910;
 }
 .page-home .site-footer .wrap {
   width: auto;
@@ -2136,6 +2148,7 @@ html[data-theme="light"] .home-varsity,
 html[data-theme="light"] .home-contact,
 html[data-theme="light"] .page-home .site-footer {
   background: #F5F8FF;
+  background-color: #F5F8FF;
   color: #0A0C12;
 }
 html[data-theme="light"] .proof-list,

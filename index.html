@@ -25,7 +25,42 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20261227b">
+  <style>
+    /* Keep the homepage stacked even if a stale stylesheet is still cached. */
+    .page-home .hero {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      height: auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      pointer-events: auto;
+    }
+    .page-home #main { padding-top: 0; }
+    .home-proof,
+    .home-work,
+    .home-fit,
+    .home-varsity,
+    .home-contact,
+    .page-home .site-footer {
+      position: relative;
+      z-index: 3;
+      background-color: #070910;
+      color: #F8FAFC;
+    }
+    html[data-theme="light"] .home-proof,
+    html[data-theme="light"] .home-work,
+    html[data-theme="light"] .home-fit,
+    html[data-theme="light"] .home-varsity,
+    html[data-theme="light"] .home-contact,
+    html[data-theme="light"] .page-home .site-footer {
+      background-color: #F5F8FF;
+      color: #0A0C12;
+    }
+  </style>
   <script>
     (function () {
       try {
@@ -351,7 +386,7 @@
   </footer>
 
   <script src="/hero3d.js" defer></script>
-  <script src="/app.js" defer></script>
+  <script src="/app.js?v=20261227b" defer></script>
 
 </body>
 </html>
