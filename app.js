@@ -206,21 +206,15 @@
       const item = pillLayout[i];
       const top = item.top - y;
       const bottom = top + item.height;
-      let opacity = item.pill === pressedPill ? 1 : Math.max(0.22, 1 - Math.abs(item.mid - center) / (vh * 0.46));
-      if (i === focusIndex) opacity = 1;
-      if (bottom <= headerBottom + 2) opacity = 0.22;
-      else if (topVisible < 0) topVisible = i;
-      item.nextOpacity = opacity;
+      item.nextOpacity = 1;
+      if (bottom <= headerBottom + 2) {
+        /* keep chips fully readable even under the header */
+      } else if (topVisible < 0) topVisible = i;
     }
-    if (topVisible >= 0) pillLayout[topVisible].nextOpacity = 1;
-    const last = pillLayout[pillLayout.length - 1];
-    const lastTop = last.top - y;
-    if (lastTop >= headerBottom && lastTop + last.height <= vh + 1) last.nextOpacity = 1;
     for (let i = 0; i < pillLayout.length; i += 1) {
-      const next = pillLayout[i].nextOpacity.toFixed(2);
-      if (pillLayout[i].opacity !== next) {
-        pillLayout[i].opacity = next;
-        pillLayout[i].pill.style.opacity = next;
+      if (pillLayout[i].opacity !== "1.00") {
+        pillLayout[i].opacity = "1.00";
+        pillLayout[i].pill.style.opacity = "1";
       }
     }
   }
