@@ -4,10 +4,7 @@ Los Angeles studio site for visual, interface, and motion design.
 
 Native-scroll pages:
 
-- `/` — Home: hero, proof, selected work, what we do, Varsity, contact
-- `/work` — Case studies
-- `/about`
-- `/contact`
+- `/` — Home, SCE.com, Varsity, Studio Apps, Contact
 - `/privacy`
 - `/terms`
 - `/varsity` — permanent redirect to `https://varsity.kingdigitalinc.com`

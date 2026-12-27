@@ -131,37 +131,52 @@
 
   function updateHeroFade() {
     if (!title) return;
-    title.style.opacity = "1";
-    title.style.transform = "translate3d(0, 0, 0)";
-    title.style.visibility = "visible";
-    title.style.pointerEvents = "";
-    lastFade = "";
+    if (reduced()) {
+      title.style.opacity = "1";
+      title.style.transform = "translate3d(0, 0, 0)";
+      title.style.visibility = "visible";
+      title.style.pointerEvents = "";
+      lastFade = "";
+      return;
+    }
+    const fade = Math.min(1, Math.max(0, window.scrollY / 100));
+    const next = fade.toFixed(3);
+    if (next === lastFade) return;
+    lastFade = next;
+    title.style.opacity = String((1 - fade).toFixed(3));
+    title.style.transform = `translate3d(0, ${(-fade * 22).toFixed(2)}px, 0)`;
+    title.style.visibility = fade >= 1 ? "hidden" : "visible";
+    title.style.pointerEvents = fade >= 0.98 ? "none" : "";
   }
 
   function sizeHomeRunway() {
     const runway = document.querySelector(".pill-runway");
-    if (runway) runway.style.height = "0px";
-  }
-
-  function keepHomeHeroInFlow() {
-    if (!document.body.classList.contains("page-home") || !hero) return;
-    hero.style.position = "relative";
-    hero.style.top = "auto";
-    hero.style.right = "auto";
-    hero.style.bottom = "auto";
-    hero.style.left = "auto";
-    hero.style.height = "auto";
-    const svh = window.CSS && CSS.supports && CSS.supports("height", "100svh");
-    hero.style.minHeight = svh ? "100svh" : `${Math.max(window.innerHeight, 1)}px`;
-  }
-
-  function updateCrownPresence() {
-    if (!field || !document.body.classList.contains("page-home")) return;
-    if (document.body.classList.contains("menu-open") || document.body.classList.contains("menu-morphing")) return;
-    const hero = document.getElementById("home");
-    const heroH = hero ? hero.offsetHeight : viewH;
-    const recede = Math.min(1, Math.max(0, (window.scrollY - heroH * 0.42) / Math.max(1, heroH * 0.38)));
-    field.style.setProperty("--cf-presence", String((1 - recede * 0.88).toFixed(3)));
+    if (!runway || !pills.length) return;
+    runway.style.height = "0px";
+    const last = pills[pills.length - 1];
+    const rect = last.getBoundingClientRect();
+    const lastCenter = rect.top + window.scrollY + rect.height / 2;
+    const focusY = viewH * 0.5;
+    const needed = Math.max(0, lastCenter - focusY);
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewH);
+    const extra = Math.max(24, Math.ceil(needed - maxScroll));
+    runway.style.height = `${extra}px`;
+    const mobileHome = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+    if (!mobileHome) return;
+    const first = pills[0];
+    const firstTop = first.getBoundingClientRect().top + window.scrollY;
+    let headerBottom = headerEdge.scrolled || 72;
+    if (header) {
+      const wasScrolled = header.classList.contains("is-scrolled");
+      header.classList.add("is-scrolled");
+      headerBottom = header.getBoundingClientRect().bottom;
+      header.classList.toggle("is-scrolled", wasScrolled);
+    }
+    const allowed = Math.max(0, firstTop - headerBottom - 16);
+    const scrollAfter = Math.max(0, document.documentElement.scrollHeight - viewH);
+    if (scrollAfter > allowed) {
+      runway.style.height = `${Math.max(0, extra - (scrollAfter - allowed))}px`;
+    }
   }
 
   function updatePills() {
@@ -191,15 +206,21 @@
       const item = pillLayout[i];
       const top = item.top - y;
       const bottom = top + item.height;
-      item.nextOpacity = 1;
-      if (bottom <= headerBottom + 2) {
-        /* keep chips fully readable even under the header */
-      } else if (topVisible < 0) topVisible = i;
+      let opacity = item.pill === pressedPill ? 1 : Math.max(0.22, 1 - Math.abs(item.mid - center) / (vh * 0.46));
+      if (i === focusIndex) opacity = 1;
+      if (bottom <= headerBottom + 2) opacity = 0.22;
+      else if (topVisible < 0) topVisible = i;
+      item.nextOpacity = opacity;
     }
+    if (topVisible >= 0) pillLayout[topVisible].nextOpacity = 1;
+    const last = pillLayout[pillLayout.length - 1];
+    const lastTop = last.top - y;
+    if (lastTop >= headerBottom && lastTop + last.height <= vh + 1) last.nextOpacity = 1;
     for (let i = 0; i < pillLayout.length; i += 1) {
-      if (pillLayout[i].opacity !== "1.00") {
-        pillLayout[i].opacity = "1.00";
-        pillLayout[i].pill.style.opacity = "1";
+      const next = pillLayout[i].nextOpacity.toFixed(2);
+      if (pillLayout[i].opacity !== next) {
+        pillLayout[i].opacity = next;
+        pillLayout[i].pill.style.opacity = next;
       }
     }
   }
@@ -212,7 +233,6 @@
       syncHeader();
       updateHeroFade();
       updatePills();
-      updateCrownPresence();
       return;
     }
     const y = window.scrollY;
@@ -228,7 +248,6 @@
     syncHeader();
     updateHeroFade();
     updatePills();
-    updateCrownPresence();
   }
 
   function cacheParallax() {
@@ -260,7 +279,6 @@
     layoutTick = requestAnimationFrame(() => {
       layoutTick = 0;
       viewH = window.innerHeight;
-      keepHomeHeroInFlow();
       sizeHomeRunway();
       cacheHomeLayout();
       cacheParallax();
@@ -289,7 +307,6 @@
   if (field) {
     document.addEventListener("visibilitychange", setPresence);
   }
-  keepHomeHeroInFlow();
   sizeHomeRunway();
   cacheHomeLayout();
   cacheParallax();
@@ -297,7 +314,6 @@
   setPresence();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      keepHomeHeroInFlow();
       sizeHomeRunway();
       cacheHomeLayout();
       cacheParallax();
