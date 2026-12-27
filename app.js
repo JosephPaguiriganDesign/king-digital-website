@@ -143,6 +143,18 @@
     if (runway) runway.style.height = "0px";
   }
 
+  function keepHomeHeroInFlow() {
+    if (!document.body.classList.contains("page-home") || !hero) return;
+    hero.style.position = "relative";
+    hero.style.top = "auto";
+    hero.style.right = "auto";
+    hero.style.bottom = "auto";
+    hero.style.left = "auto";
+    hero.style.height = "auto";
+    const svh = window.CSS && CSS.supports && CSS.supports("height", "100svh");
+    hero.style.minHeight = svh ? "100svh" : `${Math.max(window.innerHeight, 1)}px`;
+  }
+
   function updateCrownPresence() {
     if (!field || !document.body.classList.contains("page-home")) return;
     if (document.body.classList.contains("menu-open") || document.body.classList.contains("menu-morphing")) return;
@@ -248,6 +260,7 @@
     layoutTick = requestAnimationFrame(() => {
       layoutTick = 0;
       viewH = window.innerHeight;
+      keepHomeHeroInFlow();
       sizeHomeRunway();
       cacheHomeLayout();
       cacheParallax();
@@ -276,6 +289,7 @@
   if (field) {
     document.addEventListener("visibilitychange", setPresence);
   }
+  keepHomeHeroInFlow();
   sizeHomeRunway();
   cacheHomeLayout();
   cacheParallax();
@@ -283,6 +297,7 @@
   setPresence();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
+      keepHomeHeroInFlow();
       sizeHomeRunway();
       cacheHomeLayout();
       cacheParallax();
