@@ -1973,15 +1973,6 @@ html[data-theme="light"] .case-plate-phone .phone-screen img {
 html[data-theme="light"] .page-home .hero::before {
   background: linear-gradient(90deg, rgba(245, 248, 255, 0.96) 0%, rgba(245, 248, 255, 0.82) 62%, rgba(245, 248, 255, 0) 100%);
 }
-.hero-sub {
-  margin-top: 22px;
-  max-width: 32ch;
-  font-size: 18px;
-  line-height: 1.45;
-  letter-spacing: -0.015em;
-  color: #F4F6FA;
-  text-shadow: 0 1px 12px rgba(7, 9, 16, 0.55);
-}
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1992,31 +1983,6 @@ html[data-theme="light"] .page-home .hero::before {
 .page-home .hero-actions .btn:not(.btn-fill) {
   background: rgba(7, 9, 16, 0.78);
 }
-.hero-scroll {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 18px;
-  color: rgba(248, 250, 252, 0.78);
-  text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.hero-scroll::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin-left: 8px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
-}
-html[data-theme="light"] .hero-sub {
-  color: #0A0C12;
-  text-shadow: 0 1px 10px rgba(245, 248, 255, 0.9);
-}
-html[data-theme="light"] .hero-scroll { color: rgba(10, 12, 18, 0.82); }
 html[data-theme="light"] .page-home .hero-actions .btn {
   border-color: #0A0C12;
   color: #0A0C12;
@@ -2199,7 +2165,6 @@ html[data-theme="light"] .home-card-copy small { color: rgba(10, 12, 18, 0.7); }
   }
 }
 @media (min-width: 768px) {
-  .hero-sub { font-size: 20px; max-width: 32ch; }
   .home-cards { grid-template-columns: 1.15fr 0.92fr 0.92fr; align-items: stretch; }
   .home-card-media { aspect-ratio: 4 / 5; }
   .home-card-media-wide { aspect-ratio: 4 / 5; }
@@ -2211,12 +2176,9 @@ html[data-theme="light"] .home-card-copy small { color: rgba(10, 12, 18, 0.7); }
   .home-fit,
   .home-varsity,
   .home-contact { padding-left: 64px; padding-right: 64px; }
-  .hero-sub { font-size: 22px; max-width: 32ch; }
 }
 
-.page-home.is-previewing .hero-sub,
-.page-home.is-previewing .hero-actions,
-.page-home.is-previewing .hero-scroll {
+.page-home.is-previewing .hero-actions {
   opacity: 0.28;
 }
 
