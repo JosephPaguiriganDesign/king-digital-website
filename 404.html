@@ -21,6 +21,18 @@
         document.documentElement.setAttribute("data-theme", "dark");
         document.documentElement.style.backgroundColor = "#070910";
       }
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var backForward = nav && nav.type === "back_forward";
+        if (!backForward && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("kd-enter");
+        }
+      } catch (e) {}
+      window.setTimeout(function () {
+        var fadeRoot = document.documentElement;
+        fadeRoot.classList.add("kd-ready");
+        fadeRoot.classList.remove("kd-leaving");
+      }, 640);
     })();
   </script>
 </head>

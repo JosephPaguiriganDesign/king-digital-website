@@ -681,4 +681,91 @@
   }
 
   reduce.addEventListener("change", updateScroll);
+
+  const FADE_OUT_MS = 210;
+  let fadeNavigating = false;
+
+  function revealPageContent() {
+    fadeNavigating = false;
+    root.classList.add("kd-instant", "kd-ready");
+    root.classList.remove("kd-leaving", "kd-enter");
+    window.setTimeout(() => root.classList.remove("kd-instant"), 0);
+  }
+
+  function fadeTargetsReady() {
+    return Boolean(document.getElementById("main") || document.querySelector(".site-footer"));
+  }
+
+  function isBackForward() {
+    const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    return Boolean(nav && nav.type === "back_forward");
+  }
+
+  function startEnterFade() {
+    if (reduced() || isBackForward() || !root.classList.contains("kd-enter") || root.classList.contains("kd-ready")) {
+      if (isBackForward() || root.classList.contains("kd-leaving")) revealPageContent();
+      return;
+    }
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!root.classList.contains("kd-leaving")) root.classList.add("kd-ready");
+      });
+    });
+    window.setTimeout(() => {
+      if (!root.classList.contains("kd-leaving")) root.classList.remove("kd-enter");
+    }, 280);
+  }
+
+  function internalDestination(link) {
+    if (!link || link.hasAttribute("download")) return null;
+    const target = (link.getAttribute("target") || "").trim();
+    if (target && target !== "_self") return null;
+    const raw = link.getAttribute("href") || "";
+    if (!raw || raw.startsWith("mailto:") || raw.startsWith("tel:") || raw.startsWith("javascript:")) return null;
+    let url;
+    try { url = new URL(link.href, location.href); } catch (e) { return null; }
+    if (url.origin !== location.origin) return null;
+    if (url.pathname === location.pathname && url.search === location.search && url.hash) return null;
+    if (url.href === location.href) return null;
+    return url;
+  }
+
+  startEnterFade();
+
+  window.addEventListener("pagereveal", (event) => {
+    if (event.viewTransition) revealPageContent();
+  });
+  window.addEventListener("pageswap", (event) => {
+    if (event.viewTransition && root.classList.contains("kd-leaving")) {
+      event.viewTransition.skipTransition();
+    }
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted || isBackForward() || root.classList.contains("kd-leaving")) revealPageContent();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && root.classList.contains("kd-leaving") && !fadeNavigating) {
+      revealPageContent();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || reduced() || fadeNavigating) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const link = event.target.closest("a[href]");
+    const url = internalDestination(link);
+    if (!url || !fadeTargetsReady()) return;
+    event.preventDefault();
+    fadeNavigating = true;
+    root.classList.remove("kd-enter", "kd-ready", "kd-instant");
+    root.classList.add("kd-leaving");
+    window.setTimeout(() => {
+      window.location.href = url.href;
+    }, FADE_OUT_MS);
+    window.setTimeout(() => {
+      if (document.visibilityState === "visible" && root.classList.contains("kd-leaving")) {
+        revealPageContent();
+      }
+    }, 1600);
+  });
 })();
