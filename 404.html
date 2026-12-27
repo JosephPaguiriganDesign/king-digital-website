@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found | King Digital Inc.</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("kd-theme") === "light" ? "light" : "dark";
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.style.backgroundColor = theme === "light" ? "#F5F8FF" : "#070910";
+        root.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.style.backgroundColor = "#070910";
+      }
+    })();
+  </script>
+</head>
+<body class="page-inner">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="King Digital, home"><span class="brand-king">King</span><span class="brand-digital">Digital</span></a>
+  </header>
+  <main class="legal wrap" id="main">
+    <h1>Page not found.</h1>
+    <p>This page doesn't exist or has moved.</p>
+    <p><a class="back" href="/">Back to King Digital →</a></p>
+    <p>© 2026 King Digital Inc.</p>
+  </main>
+  <script src="/app.js" defer></script>
+
+</body>
+</html>

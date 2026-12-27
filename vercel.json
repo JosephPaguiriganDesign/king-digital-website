@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/varsity",
+      "destination": "https://varsity.kingdigitalinc.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/varsity/",
+      "destination": "https://varsity.kingdigitalinc.com/",
+      "statusCode": 301
+    }
+  ]
+}
