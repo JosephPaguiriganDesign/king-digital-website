@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261227d">
+  <link rel="stylesheet" href="/styles.css?v=20261227e">
   <script>
     (function () {
       try {
@@ -42,9 +42,9 @@
       } catch (e) {}
       window.setTimeout(function () {
         var fadeRoot = document.documentElement;
+        if (fadeRoot.classList.contains("kd-leaving")) return;
         fadeRoot.classList.add("kd-ready");
-        fadeRoot.classList.remove("kd-leaving");
-      }, 640);
+      }, 720);
     })();
   </script>
   <script type="application/ld+json">
@@ -171,7 +171,7 @@
     </div>
   </footer>
   <script src="/hero3d.js" defer></script>
-  <script src="/app.js?v=20261227c" defer></script>
+  <script src="/app.js?v=20261227e" defer></script>
 
 </body>
 </html>
