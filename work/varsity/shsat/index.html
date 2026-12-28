@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Varsity SHSAT Case Study | King Digital Inc.</title>
+  <meta name="description" content="How King Digital Inc. designed Varsity SHSAT, an iOS practice app for the NYC SHSAT: 7-Line Plum &amp; Orchid palette, 3 tabs, and a Parent Summary.">
+  <link rel="canonical" href="https://kingdigitalinc.com/work/varsity/shsat">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="King Digital Inc.">
+  <meta property="og:title" content="Varsity SHSAT Case Study | King Digital Inc.">
+  <meta property="og:description" content="How King Digital Inc. designed Varsity SHSAT, an iOS practice app for the NYC SHSAT: 7-Line Plum &amp; Orchid palette, 3 tabs, and a Parent Summary.">
+  <meta property="og:url" content="https://kingdigitalinc.com/work/varsity/shsat">
+  <meta property="og:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Varsity SHSAT case study by King Digital Inc., with the app's plum and orchid screens.">
+  <meta property="article:publisher" content="https://kingdigitalinc.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Varsity SHSAT Case Study | King Digital Inc.">
+  <meta name="twitter:description" content="How King Digital Inc. designed Varsity SHSAT, an iOS practice app for the NYC SHSAT: 7-Line Plum &amp; Orchid palette, 3 tabs, and a Parent Summary.">
+  <meta name="twitter:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta name="theme-color" content="#070910">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20261227d">
+  <link rel="stylesheet" href="/case-study.css?v=20261227a">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("kd-theme") === "light" ? "light" : "dark";
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.style.backgroundColor = theme === "light" ? "#F5F8FF" : "#070910";
+        root.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.style.backgroundColor = "#070910";
+      }
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var backForward = nav && nav.type === "back_forward";
+        if (!backForward && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("kd-enter");
+        }
+      } catch (e) {}
+      window.setTimeout(function () {
+        var fadeRoot = document.documentElement;
+        fadeRoot.classList.add("kd-ready");
+        fadeRoot.classList.remove("kd-leaving");
+      }, 640);
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "CreativeWork"
+      ],
+      "@id": "https://kingdigitalinc.com/work/varsity/shsat#case-study",
+      "headline": "Varsity SHSAT: designing a calm practice app for a high-stakes exam",
+      "name": "Varsity SHSAT Case Study",
+      "url": "https://kingdigitalinc.com/work/varsity/shsat",
+      "description": "How King Digital Inc. designed Varsity SHSAT, an iOS practice app for the NYC SHSAT: 7-Line Plum & Orchid palette, 3 tabs, and a Parent Summary.",
+      "image": "https://kingdigitalinc.com/og/king-digital-og.png",
+      "inLanguage": "en-US",
+      "genre": "Case study",
+      "about": {
+        "@id": "https://kingdigitalinc.com/work/varsity/shsat#product"
+      },
+      "author": {
+        "@id": "https://kingdigitalinc.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://kingdigitalinc.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "Varsity",
+        "url": "https://kingdigitalinc.com/work/varsity"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://kingdigitalinc.com/work/varsity/shsat#product",
+      "name": "Varsity SHSAT: Practice Tests",
+      "operatingSystem": "iOS",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://apps.apple.com/us/app/varsity-shsat-practice-tests/id6849906509",
+      "publisher": {
+        "@id": "https://kingdigitalinc.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kingdigitalinc.com/work/varsity/shsat#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://kingdigitalinc.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Work",
+          "item": "https://kingdigitalinc.com/work"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Varsity",
+          "item": "https://kingdigitalinc.com/work/varsity"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Varsity SHSAT",
+          "item": "https://kingdigitalinc.com/work/varsity/shsat"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kingdigitalinc.com/#organization",
+      "name": "King Digital Inc.",
+      "url": "https://kingdigitalinc.com/",
+      "logo": "https://kingdigitalinc.com/logo.png",
+      "description": "Los Angeles studio for visual, interface, and motion design.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "new business",
+        "email": "hello@kingdigitalinc.com"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page-case page-case-study">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="crown-field" aria-hidden="true">
+    <canvas id="hero3d"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="grain"></div>
+  </div>
+  <header class="site-header">
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
+      <svg class="icon-menu" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path class="menu-line menu-line-a" d="M3 5h10"></path>
+        <path class="menu-line menu-line-b" d="M3 8h10"></path>
+        <path class="menu-line menu-line-c" d="M3 11h10"></path>
+      </svg>
+    </button>
+    <a class="brand" href="/" aria-label="King Digital, home"><span class="brand-king">King</span><span class="brand-digital">Digital</span></a>
+    <div class="header-tools">
+            <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+        <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.6 2.5A5.5 5.5 0 1 0 13.5 10.2 4.3 4.3 0 0 1 10.6 2.5Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="8" r="2.5"></circle>
+          <path d="M8 1.7v1.4M8 12.9v1.4M1.7 8h1.4M12.9 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"></path>
+        </svg>
+      </button>
+      <a class="mail-btn" href="/contact" aria-label="Contact King Digital">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.7" y="3.5" width="12.6" height="9" rx="1.3"></rect>
+        <path d="M2.3 4.4 8 8.7l5.7-4.3"></path>
+      </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="menu-sheet" id="menu-sheet" hidden>
+    <nav aria-label="Primary">
+      <a href="/work">Case Studies</a>
+      <a href="/work/varsity" aria-current="page">Varsity</a>
+      <a href="/work#studio">Studio Apps</a>
+      <a href="/about">About</a>
+      <a href="/contact">Get in Touch</a>
+    </nav>
+    <div class="menu-cards" aria-label="Highlights">
+      <a class="menu-card" href="https://varsity.kingdigitalinc.com/tachs/" target="_blank" rel="noopener">
+        <img loading="eager" decoding="sync" src="/assets/verified/icons/varsity-icon.png" alt="" width="56" height="56">
+        <span>
+          <small>Now Live</small>
+          <strong>Varsity TACHS</strong>
+          <em>TACHS practice tests for New York Catholic high school admissions.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+      <a class="menu-card" href="/work/sce">
+        <span class="work-row-mark">
+          <img class="icon-on-dark" loading="eager" decoding="sync" src="/assets/verified/icons/sce-icon-dark.png" alt="" width="56" height="56">
+          <img class="icon-on-light" loading="eager" decoding="sync" src="/assets/verified/icons/sce-icon-light.png" alt="" width="56" height="56">
+        </span>
+        <span>
+          <small>Client Work</small>
+          <strong>SCE.com — Design System 1.8</strong>
+          <em>Residential account experience for Southern California Edison.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+      <a class="menu-card" href="/work/dropframe">
+        <img loading="eager" decoding="sync" src="/assets/verified/icons/dropframe-icon.png" alt="" width="56" height="56">
+        <span>
+          <small>In App Store Review</small>
+          <strong>Dropframe</strong>
+          <em>Photo cutouts placed into travel scenes, on iOS.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+    </div>
+  </div>
+  <main id="main">
+    <article class="case cs" style="--cs-accent:#D89EFF; --cs-primary:#2A1246; --cs-primary-dark:#422469; --cs-ink-on-paper:#5F1C9E;">
+
+      <!-- ============ Hero ============ -->
+      <header class="cs-hero">
+        <div class="cs-wrap">
+          <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/work">Work</a></li>
+              <li><a href="/work/varsity">Varsity</a></li>
+              <li><span aria-current="page">Varsity SHSAT</span></li>
+            </ol>
+          </nav>
+          <p class="cs-label cs-kicker cs-fade" style="--i:0">Case Study · Edition 04</p>
+          <h1 class="cs-title" id="case-title">
+            <span class="cs-line"><span>Varsity</span></span>
+            <span class="cs-line"><span>SHSAT</span></span>
+          </h1>
+          <p class="cs-deck cs-fade" style="--i:1"><span>A calm practice app for the digital SHSAT format, designed end to end by King Digital Inc.</span></p>
+          <dl class="cs-meta-strip cs-fade" style="--i:2">
+            <div><dt>Project Type</dt><dd>Owned Product · iOS App</dd></div>
+            <div><dt>Status</dt><dd><a href="https://apps.apple.com/us/app/varsity-shsat-practice-tests/id6849906509" target="_blank" rel="noopener">Live on the App Store ↗</a></dd></div>
+            <div><dt>Deliverables</dt><dd>App Interface · Visual Design · Motion</dd></div>
+            <div><dt>Edition</dt><dd>Edition 04 · 7-Line Plum &amp; Orchid</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <!-- Hero plate -->
+      <figure class="cs-media-full cs-plate cs-reveal">
+        <div class="cs-shot">
+          <picture>
+            <source type="image/webp" srcset="/assets/verified/screens/varsity/shsat/shsat-today-440.webp 440w, /assets/verified/screens/varsity/shsat/shsat-today-880.webp 880w, /assets/verified/screens/varsity/shsat/shsat-today-1320.webp 1320w" sizes="(max-width: 767px) min(300px, 78vw), 360px">
+            <img class="cs-screen" src="/assets/verified/screens/varsity/shsat/shsat-today.png" alt="The Varsity SHSAT Today screen in dark appearance, with the daily drill and the 30-question diagnostic." width="1320" height="2868" loading="eager" decoding="sync">
+          </picture>
+          <figcaption>Today, dark appearance.</figcaption>
+        </div>
+      </figure>
+
+      <!-- ============ Introduction ============ -->
+      <section class="cs-intro" aria-labelledby="intro-title">
+        <div class="cs-wrap">
+          <div class="cs-grid cs-split cs-reveal">
+            <h2 class="cs-label" id="intro-title">Introduction</h2>
+            <div class="cs-split-text">
+              <p class="cs-body">Varsity SHSAT is an iOS practice app from King Digital Inc. for the NYC Specialized High Schools Admissions Test (SHSAT). The digital-format exam has 100 questions, 50 ELA and 50 Math, on one shared 180-minute clock, and the student chooses which section to start with. The design follows that rhythm, from the daily start to a plain-English summary for parents.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ The vision ============ -->
+      <section class="cs-vision" aria-labelledby="vision-title">
+        <div class="cs-wrap">
+          <div class="cs-grid cs-split cs-reveal">
+            <h2 class="cs-label" id="vision-title">The vision</h2>
+            <div class="cs-split-text">
+              <p class="cs-thesis">Make practice for the digital SHSAT format feel calm under a three-hour clock, and give parents a plain-English read on how practice is going.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 01 Research &amp; Problem Framing ============ -->
+      <section class="cs-chapter" id="research" aria-labelledby="ch-research">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-research"><span class="cs-num">01</span>Research &amp; Problem Framing</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal" data-pos="right">
+            <p class="cs-statement">The SHSAT moved to a digital format, and practice had to follow its new rhythm.</p>
+            <p class="cs-body">The digital SHSAT has 50 ELA and 50 Math questions on one shared 180-minute clock. The student picks which section to start with, and a submitted answer can't be reopened. Practice is made for that digital format.</p>
+          </div>
+          <ul class="cs-facts cs-reveal" aria-label="The digital-format exam at a glance">
+            <li><strong>100 questions</strong><span>50 ELA and 50 Math</span></li>
+            <li><strong>180 minutes</strong><span>One shared clock</span></li>
+            <li><strong>Student's choice</strong><span>Student picks the section order</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 02 Visual Identity &amp; System ============ -->
+      <section class="cs-chapter" id="identity" aria-labelledby="ch-identity">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-identity"><span class="cs-num">02</span>Visual Identity &amp; System</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal" data-pos="left">
+            <p class="cs-statement">Three palette directions were explored. One became Edition 04: 7-Line Plum &amp; Orchid.</p>
+            <p class="cs-body">The three directions were 7-Line Plum &amp; Orchid, Cast-Iron &amp; Express Orange, and Harbor Teal &amp; Verdigris. 7-Line Plum &amp; Orchid was chosen on December 20, 2026, pairing deep plum with a soft orchid accent. Its main button meets the highest contrast grade in both light and dark.</p>
+          </div>
+
+          <!-- Direction plate -->
+          <figure class="cs-block cs-reveal" style="margin-inline:0">
+            <ul class="cs-direction-plate">
+              <li class="cs-direction" data-chosen="true">
+                <svg class="cs-direction-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                  <rect x="0.5" y="0.5" width="95" height="95" fill="#2A1246" stroke="rgba(216,158,255,.35)"></rect>
+                  <path d="M22 22 L44 22 L48 62 L52 22 L74 22 L58 78 L38 78 Z" fill="none"></path>
+                  <path d="M22 22 L44 22 L48 62 L40 78 L34 78 Z" fill="#F7F8FA"></path>
+                  <path d="M52 22 L74 22 L62 78 L48 62 Z" fill="#D89EFF"></path>
+                </svg>
+                <div class="cs-direction-body">
+                  <span class="cs-direction-status">Chosen</span>
+                  <span class="cs-direction-name">7-Line Plum &amp; Orchid</span>
+                </div>
+                <div class="cs-direction-swatches" aria-hidden="true"><span style="background:#2A1246"></span><span style="background:#D89EFF"></span></div>
+              </li>
+              <li class="cs-direction">
+                <svg class="cs-direction-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                  <rect x="0.5" y="0.5" width="95" height="95" fill="#241610" stroke="rgba(255,140,36,.35)"></rect>
+                  <path d="M22 22 L44 22 L48 62 L40 78 L34 78 Z" fill="#F7F8FA"></path>
+                  <path d="M52 22 L74 22 L62 78 L48 62 Z" fill="#FF8C24"></path>
+                </svg>
+                <div class="cs-direction-body">
+                  <span class="cs-direction-status">Explored</span>
+                  <span class="cs-direction-name">Cast-Iron &amp; Express Orange</span>
+                </div>
+                <div class="cs-direction-swatches" aria-hidden="true"><span style="background:#241610"></span><span style="background:#FF8C24"></span></div>
+              </li>
+              <li class="cs-direction">
+                <svg class="cs-direction-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                  <rect x="0.5" y="0.5" width="95" height="95" fill="#0B323D" stroke="rgba(76,240,196,.35)"></rect>
+                  <path d="M22 22 L44 22 L48 62 L40 78 L34 78 Z" fill="#F7F8FA"></path>
+                  <path d="M52 22 L74 22 L62 78 L48 62 Z" fill="#4CF0C4"></path>
+                </svg>
+                <div class="cs-direction-body">
+                  <span class="cs-direction-status">Explored</span>
+                  <span class="cs-direction-name">Harbor Teal &amp; Verdigris</span>
+                </div>
+                <div class="cs-direction-swatches" aria-hidden="true"><span style="background:#0B323D"></span><span style="background:#4CF0C4"></span></div>
+              </li>
+            </ul>
+            <figcaption class="cs-caption" style="margin-top:14px">The three palette directions for Edition 04, with 7-Line Plum &amp; Orchid chosen.</figcaption>
+          </figure>
+
+          <!-- Specimen plate 1: Edition 04 palette, type, and radii -->
+          <figure class="cs-block cs-reveal" style="margin-inline:0">
+            <div class="cs-swatch-plate">
+              <p class="cs-plate-title">Edition 04 · 7-Line Plum &amp; Orchid</p>
+              <p class="cs-swatch-legend"><span>Left half: light appearance</span><span>Right half: dark appearance</span></p>
+
+              <div class="cs-swatch-group">
+                <h4>Brand</h4>
+                <ul class="cs-swatches">
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Primary, light #2A1246 and dark #422469"><span style="background:#2A1246"></span><span style="background:#422469"></span></div><span class="cs-swatch-name">Primary</span><span class="cs-swatch-hex">#2A1246 · #422469</span></li>
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Accent orchid, #D89EFF in light and dark"><span style="background:#D89EFF"></span><span style="background:#D89EFF"></span></div><span class="cs-swatch-name">Accent</span><span class="cs-swatch-hex">#D89EFF</span></li>
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Ink on paper, light #5F1C9E and dark #D89EFF"><span style="background:#5F1C9E"></span><span style="background:#D89EFF"></span></div><span class="cs-swatch-name">Ink on paper</span><span class="cs-swatch-hex">#5F1C9E · #D89EFF</span></li>
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Primary action, light #2A1246 and dark #D89EFF"><span style="background:#2A1246"></span><span style="background:#D89EFF"></span></div><span class="cs-swatch-name">Primary action</span><span class="cs-swatch-hex">#2A1246 · #D89EFF</span></li>
+                </ul>
+              </div>
+
+              <div class="cs-swatch-group">
+                <h4>Surfaces and ink</h4>
+                <ul class="cs-swatches">
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Canvas, light #F7F7F8 and dark #181322"><span style="background:#F7F7F8"></span><span style="background:#181322"></span></div><span class="cs-swatch-name">Canvas</span><span class="cs-swatch-hex">#F7F7F8 · #181322</span></li>
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Card, light #FFFFFF and dark #241D33"><span style="background:#FFFFFF"></span><span style="background:#241D33"></span></div><span class="cs-swatch-name">Card</span><span class="cs-swatch-hex">#FFFFFF · #241D33</span></li>
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Raised surface, light #ECEEF2 and dark #2D2540"><span style="background:#ECEEF2"></span><span style="background:#2D2540"></span></div><span class="cs-swatch-name">Raised surface</span><span class="cs-swatch-hex">#ECEEF2 · #2D2540</span></li>
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Secondary ink, light #4B5260 and dark #C7BED9"><span style="background:#4B5260"></span><span style="background:#C7BED9"></span></div><span class="cs-swatch-name">Secondary ink</span><span class="cs-swatch-hex">#4B5260 · #C7BED9</span></li>
+                </ul>
+              </div>
+
+              <div class="cs-swatch-group">
+                <h4>Answer states</h4>
+                <ul class="cs-swatches">
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Correct, light #156B45 and dark #34D399"><span style="background:#156B45"></span><span style="background:#34D399"></span></div><span class="cs-swatch-name">Correct</span><span class="cs-swatch-hex">#156B45 · #34D399</span></li>
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Not quite, light #9A4506 and dark #FBBF24"><span style="background:#9A4506"></span><span style="background:#FBBF24"></span></div><span class="cs-swatch-name">Not quite</span><span class="cs-swatch-hex">#9A4506 · #FBBF24</span></li>
+                  <li><div class="cs-swatch-pair" role="img" aria-label="Flagged, light #1D4ED8 and dark #60A5FA"><span style="background:#1D4ED8"></span><span style="background:#60A5FA"></span></div><span class="cs-swatch-name">Flagged</span><span class="cs-swatch-hex">#1D4ED8 · #60A5FA</span></li>
+                </ul>
+              </div>
+
+              <div class="cs-type-shape">
+                <div class="cs-sample" data-appearance="light">
+                  <span class="cs-sample-kicker">Light appearance · bold serif display</span>
+                  <span class="cs-sample-serif">Daily Drill Ready</span>
+                  <span class="cs-sample-sans">Body text and labels use a clean sans.</span>
+                  <div class="cs-radii" aria-label="Corner radii inside the app">
+                    <span><i data-r="16" aria-hidden="true"></i>Card 16</span>
+                    <span><i data-r="12" aria-hidden="true"></i>Pill 12</span>
+                    <span><i data-r="10" aria-hidden="true"></i>Chip 10</span>
+                  </div>
+                </div>
+                <div class="cs-sample" data-appearance="dark">
+                  <span class="cs-sample-kicker">Dark appearance · bold serif display</span>
+                  <span class="cs-sample-serif">Daily Drill Ready</span>
+                  <span class="cs-sample-sans">Body text and labels use a clean sans.</span>
+                  <div class="cs-radii" aria-label="Corner radii inside the app">
+                    <span><i data-r="16" aria-hidden="true"></i>Card 16</span>
+                    <span><i data-r="12" aria-hidden="true"></i>Pill 12</span>
+                    <span><i data-r="10" aria-hidden="true"></i>Chip 10</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="cs-caption" style="margin-top:14px">Light and dark color pairs for Edition 04.</figcaption>
+          </figure>
+
+          <!-- One system -->
+          <div class="cs-block cs-grid cs-opener cs-reveal" data-pos="inset" style="margin-top:var(--cs-block-gap)">
+            <h3 class="cs-subhead">One system</h3>
+            <p class="cs-statement" style="font-size:clamp(32px,3.6vw,56px); margin-top:16px">Light and dark appearances share one color system, with misses shown in amber, never red.</p>
+            <p class="cs-body">Deep plum leads in light appearance, and orchid leads in dark. Corners share one 16-point radius, and every tap target is at least 44 points. Headlines and large numbers use a bold serif; body text and labels use a clean sans.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 Interface &amp; Interaction Decisions ============ -->
+      <section class="cs-chapter" id="interface" aria-labelledby="ch-interface">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-interface"><span class="cs-num">03</span>Interface &amp; Interaction Decisions</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal" data-pos="inset">
+            <p class="cs-statement">Three tabs keep the app simple. A fourth tab for mocks was considered and set aside.</p>
+          </div>
+
+          <!-- Decision: three tabs -->
+          <div class="cs-block cs-media-inset-right cs-reveal">
+            <div class="cs-text-col">
+              <p class="cs-label cs-sublabel">Three tabs</p>
+              <h3 class="cs-subhead">Today, Practice, and Progress</h3>
+              <p class="cs-body">Today, Practice, and Progress, with one profile. A mocks tab was set aside because a full mock is a three-hour session that students start rarely. Before a mock, the student picks a starting section: ELA or Math.</p>
+            </div>
+            <figure class="cs-shot">
+              <picture>
+                <source type="image/webp" srcset="/assets/verified/screens/varsity/shsat/shsat-practice-440.webp 440w, /assets/verified/screens/varsity/shsat/shsat-practice-880.webp 880w, /assets/verified/screens/varsity/shsat/shsat-practice-1320.webp 1320w" sizes="(max-width: 767px) min(300px, 78vw), 340px">
+                <img class="cs-screen" src="/assets/verified/screens/varsity/shsat/shsat-practice.png" alt="The Varsity SHSAT Practice tab in dark appearance, listing ELA and Math drills." width="1320" height="2868" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>The Practice tab, with ELA and Math drills.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Decision: shared clock (text only; no clean capture of the mock runner) -->
+          <div class="cs-block cs-decision-text cs-reveal">
+            <div>
+              <p class="cs-label cs-sublabel">Shared clock</p>
+              <h3 class="cs-subhead">One neutral bar, never red</h3>
+              <p class="cs-body">One neutral bar carries the 180-minute clock, labeled in plain words and never red.</p>
+              <p class="cs-body">The clock bar stays neutral for most of the mock. Amber appears only in the last 10 minutes. There is no Skip control, and no red anywhere in the test flow.</p>
+            </div>
+          </div>
+
+          <!-- Decision: progress -->
+          <div class="cs-block cs-media-inset-left cs-reveal">
+            <figure class="cs-shot">
+              <picture>
+                <source type="image/webp" srcset="/assets/verified/screens/varsity/shsat/shsat-progress-440.webp 440w, /assets/verified/screens/varsity/shsat/shsat-progress-880.webp 880w, /assets/verified/screens/varsity/shsat/shsat-progress-1320.webp 1320w" sizes="(max-width: 767px) min(300px, 78vw), 340px">
+                <img class="cs-screen" src="/assets/verified/screens/varsity/shsat/shsat-progress.png" alt="Varsity SHSAT Progress screen showing skill rows and the weekly Parent Report card." width="1320" height="2868" loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Progress, with skill rows and the weekly Parent Report card.</figcaption>
+            </figure>
+            <div class="cs-text-col">
+              <p class="cs-label cs-sublabel">Progress</p>
+              <h3 class="cs-subhead">A plain-English read for parents</h3>
+              <p class="cs-body">Progress lists each skill with its practice results, then offers the weekly Parent Report: a plain-English summary of where the student is, whether that is on track, and what happens next.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question kinds: textless 3-up rest -->
+        <div class="cs-wrap">
+          <div class="cs-block cs-grid cs-opener cs-reveal" data-pos="right">
+            <p class="cs-label cs-sublabel">Question kinds</p>
+            <p class="cs-statement" style="font-size:clamp(32px,3.6vw,56px)">Six kinds of question share one layout, from multiple choice to drag-to-order.</p>
+            <p class="cs-body">The app holds 423 original practice questions, 213 ELA and 210 Math, across 23 passages. The six kinds are multiple choice, numeric fill-in, multi-select, sentence fill-in, highlight the evidence, and drag to order.</p>
+          </div>
+        </div>
+        <div class="cs-block cs-trio-3up cs-plate">
+          <figure class="cs-shot cs-reveal" style="--i:0">
+            <picture>
+              <source type="image/webp" srcset="/assets/verified/screens/varsity/shsat/shsat-today-440.webp 440w, /assets/verified/screens/varsity/shsat/shsat-today-880.webp 880w, /assets/verified/screens/varsity/shsat/shsat-today-1320.webp 1320w" sizes="(max-width: 899px) min(300px, 78vw), 320px">
+              <img class="cs-screen" src="/assets/verified/screens/varsity/shsat/shsat-today.png" alt="The Varsity SHSAT Today screen in dark appearance, with the daily drill and the 30-question diagnostic." width="1320" height="2868" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Today, dark appearance.</figcaption>
+          </figure>
+          <figure class="cs-shot cs-reveal" style="--i:1">
+            <picture>
+              <source type="image/webp" srcset="/assets/verified/screens/varsity/shsat/shsat-practice-440.webp 440w, /assets/verified/screens/varsity/shsat/shsat-practice-880.webp 880w, /assets/verified/screens/varsity/shsat/shsat-practice-1320.webp 1320w" sizes="(max-width: 899px) min(300px, 78vw), 320px">
+              <img class="cs-screen" src="/assets/verified/screens/varsity/shsat/shsat-practice.png" alt="Varsity SHSAT Practice list, with the choice to start a timed mock with ELA or Math." width="1320" height="2868" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Practice, with the choice to start a timed mock with ELA or Math.</figcaption>
+          </figure>
+          <figure class="cs-shot cs-reveal" style="--i:2">
+            <picture>
+              <source type="image/webp" srcset="/assets/verified/screens/varsity/shsat/shsat-arithmetic-drag-order-440.webp 440w, /assets/verified/screens/varsity/shsat/shsat-arithmetic-drag-order-880.webp 880w, /assets/verified/screens/varsity/shsat/shsat-arithmetic-drag-order-1320.webp 1320w" sizes="(max-width: 899px) min(300px, 78vw), 320px">
+              <img class="cs-screen" src="/assets/verified/screens/varsity/shsat/shsat-arithmetic-drag-order.png" alt="A Varsity SHSAT arithmetic question asking the student to arrange four decimal values in order." width="1320" height="2868" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>A drag-to-order arithmetic question: arrange four decimal values.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ 04 Real Iterations ============ -->
+      <section class="cs-chapter" id="iterations" aria-labelledby="ch-iterations">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-iterations"><span class="cs-num">04</span>Real Iterations</h2>
+          </div>
+
+          <!-- Iteration A: dark surfaces -->
+          <div class="cs-iteration">
+            <div class="cs-grid cs-opener cs-reveal" data-pos="left">
+              <p class="cs-label cs-sublabel">Dark surfaces</p>
+              <p class="cs-statement">The dark appearance moved from cool slate to lifted plum, so surfaces feel like one edition.</p>
+              <p class="cs-body">Earlier, the dark background, cards, and raised surfaces were cool gray-blue. Later, each shifted toward plum. In the same pass, Progress gained a ring gauge, a row of key numbers, an ELA and Math split, and bars for each sub-skill.</p>
+            </div>
+
+            <!-- Specimen plate 2: Earlier / Later dark-surface shift -->
+            <figure class="cs-block cs-reveal" style="margin-inline:0">
+              <div class="cs-surface-shift-plate" data-state="later">
+                <div class="cs-shift-controls">
+                  <div class="cs-switch" role="group" aria-label="Dark appearance">
+                    <button type="button" data-set="earlier" aria-pressed="false">Earlier</button>
+                    <button type="button" data-set="later" aria-pressed="true">Later</button>
+                  </div>
+                  <p class="cs-switch-status" aria-live="polite" data-earlier="Showing the earlier dark appearance: cool slate." data-later="Showing the later dark appearance: lifted plum.">Showing the later dark appearance: lifted plum.</p>
+                </div>
+                <div class="cs-shift-stage">
+                  <div class="cs-mini" data-version="later">
+                    <span class="cs-mini-label">Later · lifted plum</span>
+                    <div class="cs-mini-card"><strong>Daily Drill Ready</strong><span>100-question digital format</span></div>
+                    <ul class="cs-mini-rows">
+                      <li><i aria-hidden="true"></i><span>Background</span><span>#181322</span></li>
+                      <li><i aria-hidden="true"></i><span>Card</span><span>#241D33</span></li>
+                      <li><i aria-hidden="true"></i><span>Raised surface</span><span>#2D2540</span></li>
+                      <li><i aria-hidden="true"></i><span>Hairline</span><span>#443660</span></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="cs-shift-halves">
+                  <div class="cs-mini" data-version="earlier">
+                    <span class="cs-mini-label">Earlier · cool slate</span>
+                    <div class="cs-mini-card"><strong>Daily Drill Ready</strong><span>100-question digital format</span></div>
+                    <ul class="cs-mini-rows">
+                      <li><i aria-hidden="true"></i><span>Background</span><span>#0E1014</span></li>
+                      <li><i aria-hidden="true"></i><span>Card</span><span>#171A21</span></li>
+                      <li><i aria-hidden="true"></i><span>Raised surface</span><span>#232833</span></li>
+                      <li><i aria-hidden="true"></i><span>Hairline</span><span>#2A2F3A</span></li>
+                    </ul>
+                  </div>
+                  <div class="cs-mini" data-version="later">
+                    <span class="cs-mini-label">Later · lifted plum</span>
+                    <div class="cs-mini-card"><strong>Daily Drill Ready</strong><span>100-question digital format</span></div>
+                    <ul class="cs-mini-rows">
+                      <li><i aria-hidden="true"></i><span>Background</span><span>#181322</span></li>
+                      <li><i aria-hidden="true"></i><span>Card</span><span>#241D33</span></li>
+                      <li><i aria-hidden="true"></i><span>Raised surface</span><span>#2D2540</span></li>
+                      <li><i aria-hidden="true"></i><span>Hairline</span><span>#443660</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="cs-caption" style="margin-top:14px">Dark appearance, earlier and later: cool slate, then lifted plum.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Iteration B: Parent Summary -->
+          <div class="cs-iteration">
+            <div class="cs-grid cs-opener cs-reveal" data-pos="inset">
+              <p class="cs-label cs-sublabel">Parent Summary</p>
+              <p class="cs-statement">One estimate card became three numbered questions a parent can answer at a glance.</p>
+              <p class="cs-body">Earlier, the Parent Summary was one practice-estimate card with a pace label and boxes for questions, time, and streak. Later, it became three numbered cards: "Where is my kid?", "Is that on track?", and "What happens next?"</p>
+            </div>
+
+            <!-- Specimen plate 3: Earlier / Later Parent Summary architecture + later screen -->
+            <div class="cs-block cs-before-after">
+              <figure class="cs-reveal" style="margin:0; --i:0">
+                <div class="cs-arch" role="img" aria-label="Diagram of the Parent Summary, earlier and later. Earlier: one practice-estimate card with ELA and Math rows and boxes for questions, time, and streak. Later: three numbered cards, where the student is, whether that is on track, and what happens next.">
+                  <div class="cs-arch-col" data-version="earlier">
+                    <span class="cs-arch-label">Earlier</span>
+                    <div class="cs-arch-block">
+                      <span class="cs-arch-eyebrow">Practice estimate</span>
+                      <strong>One estimate card with a pace label</strong>
+                      <ul class="cs-arch-rows">
+                        <li>ELA band</li>
+                        <li>Math band</li>
+                        <li>Questions · Time · Streak</li>
+                      </ul>
+                    </div>
+                    <p class="cs-arch-note">Diagram of the earlier layout.</p>
+                  </div>
+                  <div class="cs-arch-col" data-version="later">
+                    <span class="cs-arch-label">Later</span>
+                    <div class="cs-arch-block"><span class="cs-arch-eyebrow">1 · Where is my kid?</span><strong>Where the student is</strong></div>
+                    <div class="cs-arch-block"><span class="cs-arch-eyebrow">2 · Is that on track?</span><strong>Whether that is on track</strong></div>
+                    <div class="cs-arch-block"><span class="cs-arch-eyebrow">3 · What happens next?</span><strong>What happens next</strong></div>
+                    <p class="cs-arch-note">Diagram of the later layout.</p>
+                  </div>
+                </div>
+                <dl class="cs-compare-caption">
+                  <div><dt>What changed</dt><dd>One practice-estimate card became three numbered cards, and the pace label gave way to plain-English pace.</dd></div>
+                  <div><dt>Why it mattered</dt><dd>A parent can answer three plain questions at a glance.</dd></div>
+                </dl>
+              </figure>
+              <figure class="cs-shot cs-reveal" style="--i:1; justify-self:center; width:min(320px, 78vw)">
+                <span class="cs-shot-label">Later</span>
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/varsity/shsat/shsat-parent-summary-440.webp 440w, /assets/verified/screens/varsity/shsat/shsat-parent-summary-880.webp 880w, /assets/verified/screens/varsity/shsat/shsat-parent-summary-1320.webp 1320w" sizes="(max-width: 767px) min(320px, 78vw), 320px">
+                  <img class="cs-screen" src="/assets/verified/screens/varsity/shsat/shsat-parent-summary.png" alt="Later Parent Summary: three numbered questions, where the student is, whether that is on track, and what happens next." width="1320" height="2868" loading="lazy" decoding="async">
+                </picture>
+                <figcaption>Later Parent Summary, with three numbered cards. The footnote now reads "Independent practice estimate — not exam scoring."</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ What shipped ============ -->
+      <section class="cs-chapter cs-outcome" id="outcome" aria-labelledby="outcome-title">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="outcome-title">What shipped</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal" data-pos="right">
+            <p class="cs-statement">Varsity SHSAT is live on the US App Store.</p>
+            <p class="cs-body">It went live on December 22, 2026. The app holds 423 original practice questions across 23 passages, plus a 100-question, 180-minute full mock.</p>
+          </div>
+          <ul class="cs-proof cs-reveal" aria-label="What shipped">
+            <li>423 original practice questions</li>
+            <li>23 passages</li>
+            <li>100-question, 180-minute full mock</li>
+          </ul>
+          <ul class="cs-decision-row cs-block cs-reveal">
+            <li><h3>Three tabs, not four</h3><p>A mocks tab was set aside because a full mock is a three-hour session that students start rarely.</p></li>
+            <li><h3>One neutral clock, never red</h3><p>One neutral bar carries the 180-minute clock. Amber appears only in the last 10 minutes.</p></li>
+            <li><h3>Plain-English Parent Summary</h3><p>Three numbered questions replaced one practice-estimate card with a pace label.</p></li>
+          </ul>
+          <div class="cs-links cs-reveal">
+            <a class="btn btn-fill" href="https://apps.apple.com/us/app/varsity-shsat-practice-tests/id6849906509" target="_blank" rel="noopener">View on the App Store ↗</a>
+            <a class="btn" href="https://varsity.kingdigitalinc.com/shsat/" target="_blank" rel="noopener">Explore Varsity ↗</a>
+            <a class="cs-quiet-link" href="/work/varsity">Part of the Varsity suite →</a>
+          </div>
+          <p class="cs-disclaimer">Varsity SHSAT is an independent study tool by King Digital Inc. for the 100-question digital format. It is not affiliated with, endorsed by, or sponsored by any school system or testing agency.</p>
+        </div>
+      </section>
+
+      <!-- ============ Inquire + Next case ============ -->
+      <div class="cs-closing">
+        <div class="cs-wrap">
+          <section class="cs-inquire cs-reveal" aria-labelledby="inquire-title">
+            <h2 class="cs-sr" id="inquire-title">Inquire</h2>
+            <p class="cs-thesis">Visual, interface, motion, and design-system work, direct with the founder.</p>
+            <div class="cs-inquire-actions">
+              <a class="btn btn-fill" href="/contact">Inquire ↗</a>
+              <a class="cs-mail" href="mailto:hello@kingdigitalinc.com">hello@kingdigitalinc.com</a>
+            </div>
+          </section>
+
+          <a class="cs-next-study cs-reveal" href="/work/type-and-grid">
+            <h2 class="cs-next-label">Next case study</h2>
+            <span class="cs-next-title"><span>Type &amp; Grid</span><span class="cs-next-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+            <img class="footer-mark mark-on-dark" src="/assets/verified/icons/01A-mark-dark.svg" alt="" width="42" height="31">
+      <img class="footer-mark mark-on-light" src="/assets/verified/icons/01A-mark-light.svg" alt="" width="42" height="31">
+      <p>© 2026 King Digital Inc.</p>
+      <div>
+        <a href="https://varsity.kingdigitalinc.com">Varsity ↗</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+      <div>
+        <a href="mailto:hello@kingdigitalinc.com">hello@kingdigitalinc.com</a>
+        <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/hero3d.js" defer></script>
+  <script src="/app.js?v=20261227c" defer></script>
+  <script src="/case-study.js?v=20261227a" defer></script>
+
+</body>
+</html>
