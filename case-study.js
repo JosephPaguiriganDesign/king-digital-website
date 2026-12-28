@@ -87,4 +87,85 @@
     });
     set(plate.dataset.state || "later");
   });
+
+  // Studio hero: subtle scroll parallax, pause shimmer off-screen.
+  const heroStage = document.getElementById("hero-stage");
+  const heroLayer = heroStage && heroStage.querySelector("[data-hero-parallax]");
+  if (heroStage && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => heroStage.classList.toggle("is-offscreen", !e.isIntersecting)).observe(heroStage);
+  }
+  if (heroLayer && !reduce.matches) {
+    let heroRaf = 0;
+    const heroFrame = () => {
+      heroRaf = 0;
+      const r = heroStage.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const p = (vh - r.top) / (vh + r.height);
+      const s = Math.max(-1, Math.min(1, (p - 0.5) * 2));
+      heroLayer.style.transform = "translate3d(0, " + (-s * 28).toFixed(2) + "px, 0)";
+    };
+    const heroKick = () => { if (!heroRaf) heroRaf = requestAnimationFrame(heroFrame); };
+    window.addEventListener("scroll", heroKick, { passive: true });
+    window.addEventListener("resize", heroKick);
+    heroKick();
+  }
+
+  // Atmospheric motion stage: scroll parallax + pointer depth.
+  const stage = document.querySelector("[data-depth-stage]");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (stage && !reduce.matches) {
+    const planes = [...stage.querySelectorAll(".cs-plane")].map((el) => ({
+      el,
+      depth: el.dataset.depth,
+      scroll: { anchor: 0, near: 44, mid: 28, far: 12 }[el.dataset.depth] || 0,
+      pointer: { anchor: 4, near: 18, mid: 12, far: 8 }[el.dataset.depth] || 0,
+      dir: el.dataset.depth === "far" ? -1 : 1,
+    }));
+    let visible = false, raf = 0;
+    let targetPX = 0, targetPY = 0, px = 0, py = 0;
+    const progress = () => {
+      const r = stage.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const p = (vh - r.top) / (vh + r.height);
+      return Math.max(-1, Math.min(1, (p - 0.5) * 2));
+    };
+    const frame = () => {
+      raf = 0;
+      if (!visible) return;
+      px += (targetPX - px) * 0.08;
+      py += (targetPY - py) * 0.08;
+      const s = progress();
+      for (const pl of planes) {
+        const y = -s * pl.scroll + py * pl.pointer * pl.dir;
+        const x = px * pl.pointer * pl.dir;
+        pl.el.style.transform = "translate3d(calc(-50% + " + x.toFixed(2) + "px), calc(-50% + " + y.toFixed(2) + "px), 0)";
+      }
+      const settling = Math.abs(targetPX - px) > 0.001 || Math.abs(targetPY - py) > 0.001;
+      if (settling) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        stage.classList.toggle("is-live", visible);
+        kick();
+      }, { rootMargin: "10% 0px" }).observe(stage);
+    } else {
+      visible = true;
+      stage.classList.add("is-live");
+    }
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    if (finePointer.matches) {
+      stage.addEventListener("pointermove", (ev) => {
+        const r = stage.getBoundingClientRect();
+        targetPX = ((ev.clientX - r.left) / r.width - 0.5) * 2;
+        targetPY = ((ev.clientY - r.top) / r.height - 0.5) * 2;
+        kick();
+      });
+      stage.addEventListener("pointerleave", () => { targetPX = 0; targetPY = 0; kick(); });
+    }
+    kick();
+  }
+
 })();
