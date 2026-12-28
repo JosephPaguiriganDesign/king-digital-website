@@ -154,12 +154,12 @@ html, body {
   -webkit-overflow-scrolling: touch;
 }
 @keyframes kd-enter-up {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes kd-leave-up {
   from { opacity: 1; transform: translate3d(0, 0, 0); }
-  to { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to { opacity: 0; transform: translate3d(0, -14px, 0); }
 }
 @keyframes kd-fade-in {
   from { opacity: 0; }
@@ -184,37 +184,53 @@ html.kd-enter .page-home .crown-field {
 }
 html.kd-enter body:not(.page-home) #main,
 html.kd-enter .site-footer {
-  transform: translate3d(0, 12px, 0);
+  transform: translate3d(0, 18px, 0);
 }
 html.kd-enter body.page-home .hero,
 html.kd-enter body.page-home .work-index {
-  transform: translate3d(0, 12px, 0);
+  transform: translate3d(0, 18px, 0);
 }
 html.kd-enter.kd-ready body:not(.page-home) #main,
 html.kd-enter.kd-ready .site-footer {
-  animation: kd-enter-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kd-enter-up 520ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 html.kd-enter.kd-ready body.page-home .hero,
 html.kd-enter.kd-ready body.page-home .work-index {
-  animation: kd-enter-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kd-enter-up 520ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 html.kd-enter.kd-ready .page-home .crown-field {
-  animation: kd-fade-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kd-fade-in 520ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 html.kd-leaving body:not(.page-home) #main,
 html.kd-leaving .site-footer {
-  animation: kd-leave-up 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kd-leave-up 340ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 html.kd-leaving body.page-home #main {
   opacity: 1;
 }
 html.kd-leaving body.page-home .hero,
 html.kd-leaving body.page-home .work-index {
-  animation: kd-leave-up 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kd-leave-up 340ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
-html.kd-leaving .page-home .crown-field,
+html.kd-leaving .page-home .crown-field {
+  animation: kd-fade-out 340ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
 html.kd-leaving .menu-sheet.is-open {
-  animation: kd-fade-out 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: none;
+  animation: kd-fade-out 340ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+html.kd-leaving.kd-menu-leave #main,
+html.kd-leaving.kd-menu-leave .site-footer,
+html.kd-leaving.kd-menu-leave .page-home .hero,
+html.kd-leaving.kd-menu-leave .page-home .work-index,
+html.kd-leaving:has(.menu-sheet.is-open) #main,
+html.kd-leaving:has(.menu-sheet.is-open) .site-footer,
+html.kd-leaving:has(.menu-sheet.is-open) .page-home .hero,
+html.kd-leaving:has(.menu-sheet.is-open) .page-home .work-index {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  animation: none !important;
+  transform: none !important;
 }
 html.kd-leaving {
   pointer-events: none;
@@ -2005,7 +2021,13 @@ html[data-theme="light"] .case-plate-phone .phone-screen img {
   html.kd-leaving .site-footer,
   html.kd-leaving .menu-sheet,
   html.kd-leaving .page-home .hero,
-  html.kd-leaving .page-home .work-index { opacity: 1 !important; animation: none !important; }
+  html.kd-leaving .page-home .work-index,
+  html.kd-leaving.kd-menu-leave #main,
+  html.kd-leaving.kd-menu-leave .site-footer,
+  html.kd-leaving:has(.menu-sheet.is-open) #main,
+  html.kd-leaving:has(.menu-sheet.is-open) .site-footer,
+  html.kd-leaving:has(.menu-sheet.is-open) .page-home .hero,
+  html.kd-leaving:has(.menu-sheet.is-open) .page-home .work-index { opacity: 1 !important; animation: none !important; visibility: visible !important; }
   html.kd-enter body:not(.page-home) #main,
   html.kd-enter .site-footer,
   html.kd-enter .page-home .hero,
