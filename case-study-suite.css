@@ -1,0 +1,586 @@
+/* ==========================================================================
+   King Digital Inc. — Varsity 7-App Suite Case Study (/work/varsity)
+   Additive stylesheet, loaded only by <body class="page-varsity-suite">.
+   Every selector is scoped to body.page-case-study.page-varsity-suite / .cs-suite-*,
+   so /work/varsity/shsat, body.page-home, and shared chrome are unchanged.
+   ========================================================================== */
+
+/* ---------- Screens: keep each capture's native aspect ratio ---------- */
+body.page-case-study.page-varsity-suite .cs-screen {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------- Studio plates: neutral ink, not plum ---------- */
+body.page-case-study.page-varsity-suite .cs-studio-hero,
+body.page-case-study.page-varsity-suite .cs-macro-plate {
+  background: #080A10;
+}
+html[data-theme="light"] body.page-case-study.page-varsity-suite .cs-studio-hero,
+html[data-theme="light"] body.page-case-study.page-varsity-suite .cs-macro-plate {
+  border-block: 1px solid rgba(10, 12, 18, 0.14);
+  box-shadow: 0 24px 60px -36px rgba(10, 12, 18, 0.40);
+}
+body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2400 / 1500;
+  object-fit: contain;
+  object-position: center center;
+}
+body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-caption {
+  position: static;
+  display: block;
+  left: 0;
+  padding: 14px max(20px, calc((100% - 1440px) / 2 + 64px)) 16px;
+  background: #080A10;
+  color: #F4F6FA;
+  font-size: 14px;
+}
+@media (max-width: 1199px) {
+  body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-caption { padding-inline: 40px; }
+}
+@media (max-width: 767px) {
+  /* Mobile: full 16:10 triptych, all three phones uncropped. */
+  body.page-case-study.page-varsity-suite .cs-suite-hero { height: auto; background: #080A10; }
+  body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-parallax,
+  body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-parallax picture {
+    height: auto;
+    overflow: visible;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-hero-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2400 / 1500;
+    object-fit: contain;
+    object-position: center center;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-caption {
+    position: static;
+    left: 0;
+    padding: 12px 20px 14px;
+    background: #080A10;
+  }
+}
+body.page-case-study.page-varsity-suite .cs-suite-macro .cs-macro-plate { aspect-ratio: 16 / 10; }
+body.page-case-study.page-varsity-suite .cs-suite-macro .cs-macro-plate picture { display: block; height: 100%; }
+body.page-case-study.page-varsity-suite .cs-suite-macro .cs-macro-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+@media (max-width: 767px) {
+  body.page-case-study.page-varsity-suite .cs-suite-macro .cs-macro-plate { aspect-ratio: 4 / 3; }
+  body.page-case-study.page-varsity-suite .cs-suite-macro .cs-macro-plate img { object-fit: contain; object-position: center; }
+}
+
+/* ---------- Intro ---------- */
+body.page-case-study.page-varsity-suite .cs-suite-intro { margin-top: 0; }
+body.page-case-study.page-varsity-suite .cs-suite-intro + .cs-thesis { margin-top: 28px; }
+
+/* ---------- 01 Suite shelf, grouped by stage ---------- */
+body.page-case-study.page-varsity-suite .cs-suite-shelf-fig { margin-inline: 0; }
+body.page-case-study.page-varsity-suite .cs-suite-shelf {
+  display: grid;
+  grid-template-columns: 1fr 5fr 1.3fr;
+  gap: 48px;
+  padding: clamp(32px, 4vw, 64px) clamp(20px, 3vw, 48px);
+  border: 1px solid var(--cs-rule);
+  background: var(--cs-plate-bg);
+}
+body.page-case-study.page-varsity-suite .cs-suite-shelf-group { position: relative; min-width: 0; }
+body.page-case-study.page-varsity-suite .cs-suite-shelf-group + .cs-suite-shelf-group::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--cs-rule);
+}
+body.page-case-study.page-varsity-suite .cs-suite-shelf-label { margin: 0 0 20px; color: var(--cs-text-2); }
+body.page-case-study.page-varsity-suite .cs-suite-shelf ul {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.page-case-study.page-varsity-suite .cs-suite-shelf-group[data-stage="2"] ul { justify-content: space-between; }
+body.page-case-study.page-varsity-suite .cs-suite-shelf li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: center;
+  font: 400 15px/1.3 var(--font-text);
+  color: var(--cs-text);
+}
+body.page-case-study.page-varsity-suite .cs-suite-shelf li picture { display: block; }
+body.page-case-study.page-varsity-suite .cs-suite-shelf li img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  outline: 1px solid var(--cs-rule);
+}
+body.page-case-study.page-varsity-suite .cs-suite-shelf li b {
+  font: 400 12px/1 var(--font-mono, ui-monospace, monospace);
+  color: var(--cs-num);
+  margin-right: 6px;
+}
+body.page-case-study.page-varsity-suite .cs-suite-shelf-fig figcaption { margin-top: 14px; }
+@media (max-width: 1023px) {
+  body.page-case-study.page-varsity-suite .cs-suite-shelf li img { width: 64px; height: 64px; }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf { gap: 32px; }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group + .cs-suite-shelf-group::before { left: -16px; }
+}
+@media (max-width: 767px) {
+  /* 1 / 5 / 1 stacked stage rows */
+  body.page-case-study.page-varsity-suite .cs-suite-shelf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px 16px;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group + .cs-suite-shelf-group::before { display: none; }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-label { margin-bottom: 12px; }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf ul { justify-content: flex-start; gap: 10px; }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group[data-stage="2"] ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf li { align-items: center; font-size: 14px; gap: 8px; }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group[data-stage="1"] li,
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group[data-stage="3"] li { align-items: flex-start; text-align: left; }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf li img,
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group[data-stage="1"] li img,
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group[data-stage="3"] li img { width: 56px; height: 56px; }
+  body.page-case-study.page-varsity-suite .cs-suite-shelf li b { display: block; margin: 0 0 2px; }
+}
+
+/* ---------- 02 One grammar: shared-height screen row ---------- */
+body.page-case-study.page-varsity-suite .cs-suite-grammar-fig,
+body.page-case-study.page-varsity-suite .cs-suite-parent-fig { margin-inline: 0; }
+body.page-case-study.page-varsity-suite .cs-suite-grammar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+  padding: clamp(28px, 4vw, 64px) clamp(16px, 3vw, 48px);
+  border: 1px solid var(--cs-rule);
+  background: var(--cs-plate-bg);
+}
+body.page-case-study.page-varsity-suite .cs-suite-grammar-item,
+body.page-case-study.page-varsity-suite .cs-suite-parent-item {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body.page-case-study.page-varsity-suite .cs-suite-grammar-frame,
+body.page-case-study.page-varsity-suite .cs-suite-parent-frame {
+  height: clamp(420px, 40vw, 600px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+body.page-case-study.page-varsity-suite .cs-suite-grammar-frame picture,
+body.page-case-study.page-varsity-suite .cs-suite-parent-frame picture { display: block; height: 100%; }
+body.page-case-study.page-varsity-suite .cs-suite-grammar-frame .cs-screen,
+body.page-case-study.page-varsity-suite .cs-suite-parent-frame .cs-screen {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+}
+body.page-case-study.page-varsity-suite .cs-suite-grammar-item figcaption,
+body.page-case-study.page-varsity-suite .cs-suite-parent-item figcaption {
+  margin-top: 14px;
+  text-align: center;
+}
+body.page-case-study.page-varsity-suite .cs-suite-grammar-fig > figcaption,
+body.page-case-study.page-varsity-suite .cs-suite-parent-fig > figcaption { margin-top: 14px; }
+@media (max-width: 767px) {
+  body.page-case-study.page-varsity-suite .cs-suite-grammar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+    padding: 24px 14px;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-grammar-frame { height: auto; }
+  body.page-case-study.page-varsity-suite .cs-suite-grammar-frame picture { height: auto; width: 100%; }
+  body.page-case-study.page-varsity-suite .cs-suite-grammar-frame .cs-screen { width: 100%; height: auto; }
+}
+
+/* ---------- 03 Edition Switcher ---------- */
+body.page-case-study.page-varsity-suite .cs-suite-switcher { margin-inline: 0; }
+
+/* Tablist hidden until the script is ready (no-JS shows all seven panels). */
+body.page-case-study.page-varsity-suite .cs-suite-tabs { display: none; }
+body.page-case-study.page-varsity-suite .cs-suite-ready .cs-suite-tabs {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) repeat(5, minmax(0, 1.25fr)) minmax(150px, 1.5fr);
+  column-gap: 8px;
+  row-gap: 6px;
+  margin: 0 0 24px;
+  padding: 0 0 0;
+  border-bottom: 1px solid var(--cs-rule);
+}
+body.page-case-study.page-varsity-suite .cs-suite-stage-label {
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 4px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-text-2);
+  white-space: nowrap;
+}
+body.page-case-study.page-varsity-suite .cs-suite-stage-label--1 { grid-column: 1; }
+body.page-case-study.page-varsity-suite .cs-suite-stage-label--2 { grid-column: 2 / span 5; padding-left: 24px; }
+body.page-case-study.page-varsity-suite .cs-suite-stage-label--3 { grid-column: 7; padding-left: 24px; }
+body.page-case-study.page-varsity-suite .cs-suite-tab {
+  grid-row: 2;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  min-width: 44px;
+  margin: 0;
+  padding: 8px 10px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--cs-text-2);
+  font: 400 15px/1.2 var(--font-text);
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  top: 1px;
+}
+body.page-case-study.page-varsity-suite .cs-suite-tab[data-group="2"]:first-of-type,
+body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="hspt"],
+body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="senior-season"] { margin-left: 24px; }
+body.page-case-study.page-varsity-suite .cs-suite-tab picture { display: block; flex: none; }
+body.page-case-study.page-varsity-suite .cs-suite-tab img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  outline: 1px solid var(--cs-rule);
+}
+body.page-case-study.page-varsity-suite .cs-suite-tab-name { white-space: nowrap; }
+body.page-case-study.page-varsity-suite .cs-suite-tab b {
+  font: 400 12px/1 var(--font-mono, ui-monospace, monospace);
+  color: var(--cs-num);
+  margin-right: 5px;
+}
+body.page-case-study.page-varsity-suite .cs-suite-tab[aria-selected="true"] {
+  color: var(--cs-text);
+  border-bottom-color: var(--cs-text);
+}
+body.page-case-study.page-varsity-suite .cs-suite-tab[aria-selected="true"] .cs-suite-tab-name { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+body.page-case-study.page-varsity-suite .cs-suite-tab:focus-visible,
+body.page-case-study.page-varsity-suite .cs-suite-panel:focus-visible {
+  outline: 2px solid var(--cs-text);
+  outline-offset: 3px;
+}
+
+/* Panels: stacked static cards by default (no-JS fallback). */
+body.page-case-study.page-varsity-suite .cs-suite-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px 48px;
+  align-items: center;
+  padding: clamp(24px, 3vw, 48px);
+  border: 1px solid var(--cs-rule);
+  background: var(--cs-plate-bg);
+}
+body.page-case-study.page-varsity-suite .cs-suite-panel + .cs-suite-panel { margin-top: 24px; }
+body.page-case-study.page-varsity-suite .cs-suite-ready .cs-suite-panel[hidden] { display: none; }
+body.page-case-study.page-varsity-suite .cs-suite-ready .cs-suite-panel + .cs-suite-panel { margin-top: 0; }
+
+body.page-case-study.page-varsity-suite .cs-suite-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 40px) 16px;
+  border: 1px solid var(--cs-rule);
+  background: rgba(8, 12, 22, 0.35);
+}
+html[data-theme="light"] body.page-case-study.page-varsity-suite .cs-suite-stage { background: rgba(255, 255, 255, 0.55); }
+body.page-case-study.page-varsity-suite .cs-suite-tint {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, var(--tint), transparent 72%);
+  opacity: 0.12;
+}
+html[data-theme="light"] body.page-case-study.page-varsity-suite .cs-suite-tint { opacity: 0.07; }
+body.page-case-study.page-varsity-suite .cs-suite-screen-fig {
+  margin: 0;
+  height: clamp(520px, 60vh, 720px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body.page-case-study.page-varsity-suite .cs-suite-screen-fig picture { display: block; flex: 1 1 auto; min-height: 0; }
+body.page-case-study.page-varsity-suite .cs-suite-screen-fig .cs-suite-screen {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+}
+body.page-case-study.page-varsity-suite .cs-suite-screen-label {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--cs-text-2);
+  text-align: center;
+}
+
+body.page-case-study.page-varsity-suite .cs-suite-specimen { min-width: 0; }
+body.page-case-study.page-varsity-suite .cs-suite-specimen-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+body.page-case-study.page-varsity-suite .cs-suite-specimen-head picture { display: block; flex: none; }
+body.page-case-study.page-varsity-suite .cs-suite-specimen-icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  outline: 1px solid var(--cs-rule);
+}
+body.page-case-study.page-varsity-suite .cs-suite-spec-stage { margin: 0; color: var(--cs-text-2); }
+body.page-case-study.page-varsity-suite .cs-suite-spec-name {
+  margin: 6px 0 0;
+  font: 600 clamp(40px, 4.4vw, 64px)/0.95 var(--font-display);
+  color: var(--cs-text);
+  letter-spacing: -0.01em;
+}
+body.page-case-study.page-varsity-suite .cs-suite-spec-note {
+  margin: 20px 0 0;
+  font: 400 17px/1.5 var(--font-text);
+  color: var(--cs-text-2);
+  max-width: 34ch;
+}
+body.page-case-study.page-varsity-suite .cs-suite-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+body.page-case-study.page-varsity-suite .cs-suite-swatches li {
+  display: grid;
+  gap: 4px;
+  font: 400 14px/1.35 var(--font-text);
+  color: var(--cs-text-2);
+}
+body.page-case-study.page-varsity-suite .cs-suite-chip {
+  display: block;
+  height: 72px;
+  margin-bottom: 8px;
+  border: 1px solid var(--cs-rule-strong);
+}
+body.page-case-study.page-varsity-suite .cs-suite-swatch-role {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.page-case-study.page-varsity-suite .cs-suite-swatch-name { color: var(--cs-text); font-size: 15px; }
+body.page-case-study.page-varsity-suite .cs-suite-swatch-hex {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 13px;
+  color: var(--cs-text-2);
+}
+body.page-case-study.page-varsity-suite .cs-suite-color-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--cs-text-2);
+}
+body.page-case-study.page-varsity-suite .cs-suite-panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 24px;
+}
+body.page-case-study.page-varsity-suite .cs-suite-after { margin-top: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body.page-case-study.page-varsity-suite .cs-suite-ready .cs-suite-panel.is-entering .cs-suite-screen-fig,
+  body.page-case-study.page-varsity-suite .cs-suite-ready .cs-suite-panel.is-entering .cs-suite-specimen {
+    animation: cs-suite-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-tab { transition: color 180ms ease, border-color 180ms ease; }
+}
+@keyframes cs-suite-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Tablet: tabs wrap into the same grouped row with tighter type */
+@media (min-width: 768px) and (max-width: 1199px) {
+  body.page-case-study.page-varsity-suite .cs-suite-ready .cs-suite-tabs {
+    grid-template-columns: minmax(96px, 1fr) repeat(5, minmax(0, 1fr)) minmax(120px, 1.3fr);
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-tab { flex-direction: column; gap: 6px; text-align: center; font-size: 14px; padding-inline: 4px; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="hspt"],
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="senior-season"] { margin-left: 12px; }
+  body.page-case-study.page-varsity-suite .cs-suite-stage-label--2,
+  body.page-case-study.page-varsity-suite .cs-suite-stage-label--3 { padding-left: 12px; }
+}
+
+@media (max-width: 1023px) {
+  body.page-case-study.page-varsity-suite .cs-suite-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+}
+
+/* Mobile: 1 / 5 / 1 three-row shelf of tabs, then screen, then specimen */
+@media (max-width: 767px) {
+  body.page-case-study.page-varsity-suite .cs-suite-ready .cs-suite-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 4px;
+    margin-bottom: 16px;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-stage-label {
+    grid-column: 1 / -1;
+    padding: 8px 0 2px;
+    font-size: 12px;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-stage-label--1 { grid-row: 1; }
+  body.page-case-study.page-varsity-suite .cs-suite-stage-label--2 { grid-row: 3; padding-left: 0; }
+  body.page-case-study.page-varsity-suite .cs-suite-stage-label--3 { grid-row: 5; padding-left: 0; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="hspt"],
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="senior-season"] { margin-left: 0; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab {
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    min-height: 76px;
+    padding: 6px 2px 8px;
+    text-align: center;
+    font-size: 13px;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="gifted"] { grid-row: 2; grid-column: 1; align-items: flex-start; text-align: left; min-width: 96px; padding-left: 0; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-group="2"] { grid-row: 4; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="hspt"] { grid-column: 1; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="isee"] { grid-column: 2; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="ssat"] { grid-column: 3; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="shsat"] { grid-column: 4; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="tachs"] { grid-column: 5; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-edition="senior-season"] { grid-row: 6; grid-column: 1 / span 3; align-items: flex-start; text-align: left; min-width: 120px; padding-left: 0; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab img { width: 40px; height: 40px; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab[data-group="2"] img { width: 36px; height: 36px; }
+  body.page-case-study.page-varsity-suite .cs-suite-tab b { display: block; margin: 0 0 2px; }
+
+  body.page-case-study.page-varsity-suite .cs-suite-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-stage { padding: 20px 12px; }
+  body.page-case-study.page-varsity-suite .cs-suite-screen-fig { height: auto; width: min(300px, 78vw); }
+  body.page-case-study.page-varsity-suite .cs-suite-screen-fig picture { width: 100%; flex: none; }
+  body.page-case-study.page-varsity-suite .cs-suite-screen-fig .cs-suite-screen { width: 100%; height: auto; }
+  body.page-case-study.page-varsity-suite .cs-suite-specimen-icon { width: 56px; height: 56px; }
+  body.page-case-study.page-varsity-suite .cs-suite-chip { height: 56px; }
+}
+
+/* ---------- 04 Parent view ---------- */
+body.page-case-study.page-varsity-suite .cs-suite-parents {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: end;
+  padding: clamp(28px, 4vw, 64px) clamp(16px, 3vw, 48px);
+  border: 1px solid var(--cs-rule);
+  background: var(--cs-plate-bg);
+}
+body.page-case-study.page-varsity-suite .cs-suite-parent-frame { height: clamp(480px, 46vw, 680px); }
+@media (max-width: 767px) {
+  body.page-case-study.page-varsity-suite .cs-suite-parents { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 24px 16px; }
+  body.page-case-study.page-varsity-suite .cs-suite-parent-frame { height: auto; width: min(300px, 78vw); }
+  body.page-case-study.page-varsity-suite .cs-suite-parent-frame picture { height: auto; width: 100%; }
+  body.page-case-study.page-varsity-suite .cs-suite-parent-frame .cs-screen { width: 100%; height: auto; }
+}
+
+/* ---------- What shipped: suite list ---------- */
+body.page-case-study.page-varsity-suite .cs-suite-apps {
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--cs-rule);
+}
+body.page-case-study.page-varsity-suite .cs-suite-apps li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cs-rule);
+}
+body.page-case-study.page-varsity-suite .cs-suite-app {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  font: 500 clamp(18px, 1.6vw, 22px)/1.25 var(--font-text);
+  color: var(--cs-text);
+}
+body.page-case-study.page-varsity-suite .cs-suite-app picture { display: block; flex: none; }
+body.page-case-study.page-varsity-suite .cs-suite-app img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  outline: 1px solid var(--cs-rule);
+}
+body.page-case-study.page-varsity-suite .cs-suite-apps .cs-quiet-link { flex: none; white-space: nowrap; }
+@media (max-width: 520px) {
+  body.page-case-study.page-varsity-suite .cs-suite-apps li { flex-wrap: wrap; gap: 4px 16px; }
+  body.page-case-study.page-varsity-suite .cs-suite-apps .cs-quiet-link { margin-left: 60px; }
+}
+
+/* ---------- Inquire ---------- */
+body.page-case-study.page-varsity-suite .cs-suite-inquire-support { margin: 16px 0 0; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.page-case-study.page-varsity-suite .cs-suite-panel,
+  body.page-case-study.page-varsity-suite .cs-suite-panel *,
+  body.page-case-study.page-varsity-suite .cs-suite-tab,
+  body.page-case-study.page-varsity-suite .cs-suite-tint {
+    animation: none !important;
+    transition: none !important;
+  }
+  body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-parallax { transform: none !important; }
+}
+body.page-case-study.page-varsity-suite .cs-suite-after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+body.page-case-study.page-varsity-suite .cs-suite-after .cs-caption { margin: 0; }
+
+/* Stage 4 polish: Stage 2 shelf icons stay 1:1 when the 5-column row squeezes them (<=375px). */
+@media (max-width: 375px) {
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group[data-stage="2"] li img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
