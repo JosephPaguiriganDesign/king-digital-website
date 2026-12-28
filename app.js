@@ -379,7 +379,9 @@
     if (dragged && link) {
       suppressMenuClick = true;
       clearMenuScrub();
-      location.assign(link.href);
+      const url = internalDestination(link);
+      if (url) beginFadeNavigation(url);
+      else location.assign(link.href);
       return;
     }
     clearMenuScrub();
@@ -700,11 +702,16 @@
 
   reduce.addEventListener("change", updateScroll);
 
-  const FADE_OUT_MS = 210;
+  const FADE_OUT_MS = 240;
+  const FADE_IN_MS = 300;
   let fadeNavigating = false;
+  let fadeTimer = 0;
+  let fadeSafety = 0;
 
   function revealPageContent() {
     fadeNavigating = false;
+    window.clearTimeout(fadeTimer);
+    window.clearTimeout(fadeSafety);
     root.classList.add("kd-instant", "kd-ready");
     root.classList.remove("kd-leaving", "kd-enter");
     window.setTimeout(() => root.classList.remove("kd-instant"), 0);
@@ -720,10 +727,22 @@
   }
 
   function startEnterFade() {
-    if (reduced() || isBackForward() || !root.classList.contains("kd-enter") || root.classList.contains("kd-ready")) {
-      if (isBackForward() || root.classList.contains("kd-leaving")) revealPageContent();
+    if (reduced() || isBackForward()) {
+      revealPageContent();
       return;
     }
+    if (!root.classList.contains("kd-enter") || root.classList.contains("kd-leaving")) {
+      if (root.classList.contains("kd-leaving")) revealPageContent();
+      return;
+    }
+    if (root.classList.contains("kd-ready")) {
+      window.setTimeout(() => {
+        if (!root.classList.contains("kd-leaving")) root.classList.remove("kd-enter");
+      }, FADE_IN_MS + 240);
+      return;
+    }
+    root.classList.remove("kd-instant");
+    void root.offsetWidth;
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         if (!root.classList.contains("kd-leaving")) root.classList.add("kd-ready");
@@ -731,7 +750,7 @@
     });
     window.setTimeout(() => {
       if (!root.classList.contains("kd-leaving")) root.classList.remove("kd-enter");
-    }, 280);
+    }, FADE_IN_MS + 240);
   }
 
   function internalDestination(link) {
@@ -748,18 +767,36 @@
     return url;
   }
 
+  function beginFadeNavigation(url) {
+    if (!url) return;
+    if (reduced() || !fadeTargetsReady()) {
+      window.location.href = url.href;
+      return;
+    }
+    if (fadeNavigating) return;
+    fadeNavigating = true;
+    window.clearTimeout(fadeTimer);
+    window.clearTimeout(fadeSafety);
+    root.classList.remove("kd-enter", "kd-ready", "kd-instant");
+    root.classList.add("kd-leaving");
+    fadeTimer = window.setTimeout(() => {
+      window.location.href = url.href;
+    }, FADE_OUT_MS);
+    fadeSafety = window.setTimeout(() => {
+      if (document.visibilityState === "visible" && root.classList.contains("kd-leaving")) {
+        revealPageContent();
+      }
+    }, 1600);
+  }
+
   startEnterFade();
 
-  window.addEventListener("pagereveal", (event) => {
-    if (event.viewTransition) revealPageContent();
-  });
-  window.addEventListener("pageswap", (event) => {
-    if (event.viewTransition && root.classList.contains("kd-leaving")) {
-      event.viewTransition.skipTransition();
-    }
-  });
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted || isBackForward() || root.classList.contains("kd-leaving")) revealPageContent();
+    if (event.persisted || isBackForward()) {
+      revealPageContent();
+      return;
+    }
+    if (root.classList.contains("kd-leaving") && !fadeNavigating) revealPageContent();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && root.classList.contains("kd-leaving") && !fadeNavigating) {
@@ -774,16 +811,6 @@
     const url = internalDestination(link);
     if (!url || !fadeTargetsReady()) return;
     event.preventDefault();
-    fadeNavigating = true;
-    root.classList.remove("kd-enter", "kd-ready", "kd-instant");
-    root.classList.add("kd-leaving");
-    window.setTimeout(() => {
-      window.location.href = url.href;
-    }, FADE_OUT_MS);
-    window.setTimeout(() => {
-      if (document.visibilityState === "visible" && root.classList.contains("kd-leaving")) {
-        revealPageContent();
-      }
-    }, 1600);
+    beginFadeNavigation(url);
   });
 })();
