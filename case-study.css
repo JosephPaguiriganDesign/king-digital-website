@@ -702,7 +702,7 @@ body.page-case-study .cs-shift-stage .cs-mini { border: 1px solid var(--cs-rule)
 @media (prefers-reduced-motion: no-preference) {
   body.page-case-study .cs-shift-stage .cs-mini,
   body.page-case-study .cs-shift-stage .cs-mini * {
-    transition: background-color 420ms cubic-bezier(0.16, 1, 0.3, 1), color 420ms cubic-bezier(0.16, 1, 0.3, 1), border-color 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 420ms cubic-bezier(0.16, 1, 0.3, 1), color 420ms cubic-bezier(0.16, 1, 0.3, 1), border-color 420ms cubic-bezier(0.16, 1, 0.3, 1), clip-path 420ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
@@ -1178,5 +1178,5 @@ body.page-case-study .cs-motion-statement { max-width: 22ch; }
 }
 @media (max-width: 767px) {
   body.page-case-study .cs-studio-parallax { overflow: hidden; }
-  body.page-case-study .cs-studio-caption { position: relative; z-index: 3; background: var(--cs-bg, #07080c); }
+  body.page-case-study .cs-studio-caption { position: relative; left: 0; z-index: 3; background: var(--cs-bg, #07080c); }
 }
