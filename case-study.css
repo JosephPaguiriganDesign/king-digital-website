@@ -550,7 +550,7 @@ body.page-case-study .cs-plate-title {
   color: var(--cs-text-2);
 }
 body.page-case-study .cs-swatch-group + .cs-swatch-group { margin-top: 36px; }
-body.page-case-study .cs-swatch-group h4 {
+body.page-case-study .cs-swatch-group h3 {
   margin: 0 0 14px;
   font-family: var(--font-text);
   font-weight: 500;
@@ -638,7 +638,7 @@ body.page-case-study .cs-switch button {
   cursor: pointer;
 }
 body.page-case-study .cs-switch button + button { border-left: 0; }
-body.page-case-study .cs-switch button[aria-pressed="true"] { background: #2F6BFF; border-color: #2F6BFF; color: #FFFFFF; }
+body.page-case-study .cs-switch button[aria-pressed="true"] { background: #2C66F5; border-color: #2C66F5; color: #FFFFFF; }
 body.page-case-study .cs-switch-status { font-family: var(--font-text); font-size: 14px; color: var(--cs-text-2); }
 
 body.page-case-study .cs-shift-stage { display: none; padding: 24px 20px; }
@@ -646,6 +646,8 @@ body.page-case-study .cs-shift-stage { display: none; padding: 24px 20px; }
 @media (min-width: 768px) { body.page-case-study .cs-shift-stage { padding: 40px; } }
 
 body.page-case-study .cs-shift-halves { display: grid; grid-template-columns: 1fr; }
+/* With JS the interactive stage replaces the static halves; without JS the halves remain the comparison. */
+body.page-case-study .cs-surface-shift-plate.js-shift-ready .cs-shift-halves { display: none; }
 @media (min-width: 768px) { body.page-case-study .cs-shift-halves { grid-template-columns: 1fr 1fr; } }
 
 /* Miniature interface drawn in each version's own colors */
@@ -899,6 +901,7 @@ body.page-case-study a, body.page-case-study button { transition: color 180ms ea
   body.page-case-study .cs-shift-stage,
   body.page-case-study .cs-shift-stage *,
   body.page-case-study .cs-next-study *,
+  body.page-case-study .cs-screen,
   body.page-case-study a,
   body.page-case-study button { transition: none !important; }
   html.cs-theme-anim body.page-case-study,

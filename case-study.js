@@ -59,11 +59,16 @@
     const buttons = [...plate.querySelectorAll(".cs-switch button")];
     const stage = plate.querySelector(".cs-shift-stage .cs-mini");
     const status = plate.querySelector(".cs-switch-status");
+    const stageLabel = stage && stage.querySelector(".cs-mini-label");
+    const stageHexes = stage ? [...stage.querySelectorAll(".cs-mini-hex")] : [];
+    plate.classList.add("js-shift-ready");
     const set = (value, focusBtn) => {
       if (value !== "earlier" && value !== "later") return;
       plate.dataset.state = value;
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === value)));
       if (stage) stage.dataset.version = value;
+      if (stageLabel && stageLabel.dataset[value]) stageLabel.textContent = stageLabel.dataset[value];
+      stageHexes.forEach((hex) => { if (hex.dataset[value]) hex.textContent = hex.dataset[value]; });
       if (status) status.textContent = status.dataset[value] || "";
       if (focusBtn) focusBtn.focus();
     };
