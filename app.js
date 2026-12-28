@@ -702,18 +702,22 @@
 
   reduce.addEventListener("change", updateScroll);
 
-  const FADE_OUT_MS = 240;
-  const FADE_IN_MS = 300;
+  const FADE_OUT_MS = 360;
+  const FADE_IN_MS = 520;
   let fadeNavigating = false;
   let fadeTimer = 0;
   let fadeSafety = 0;
+  let enterReadyTimer = 0;
+  let enterHoldTimer = 0;
 
   function revealPageContent() {
     fadeNavigating = false;
     window.clearTimeout(fadeTimer);
     window.clearTimeout(fadeSafety);
+    window.clearTimeout(enterReadyTimer);
+    window.clearTimeout(enterHoldTimer);
     root.classList.add("kd-instant", "kd-ready");
-    root.classList.remove("kd-leaving", "kd-enter");
+    root.classList.remove("kd-leaving", "kd-enter", "kd-menu-leave");
     window.setTimeout(() => root.classList.remove("kd-instant"), 0);
   }
 
@@ -743,14 +747,26 @@
     }
     root.classList.remove("kd-instant");
     void root.offsetWidth;
-    requestAnimationFrame(() => {
+
+    function armReady() {
       requestAnimationFrame(() => {
-        if (!root.classList.contains("kd-leaving")) root.classList.add("kd-ready");
+        enterHoldTimer = window.setTimeout(() => {
+          requestAnimationFrame(() => {
+            if (root.classList.contains("kd-leaving")) return;
+            root.classList.add("kd-ready");
+            enterReadyTimer = window.setTimeout(() => {
+              if (!root.classList.contains("kd-leaving")) root.classList.remove("kd-enter");
+            }, FADE_IN_MS + 80);
+          });
+        }, 50);
       });
-    });
-    window.setTimeout(() => {
-      if (!root.classList.contains("kd-leaving")) root.classList.remove("kd-enter");
-    }, FADE_IN_MS + 240);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", armReady, { once: true });
+    } else {
+      armReady();
+    }
   }
 
   function internalDestination(link) {
@@ -777,7 +793,11 @@
     fadeNavigating = true;
     window.clearTimeout(fadeTimer);
     window.clearTimeout(fadeSafety);
+    window.clearTimeout(enterReadyTimer);
+    window.clearTimeout(enterHoldTimer);
     root.classList.remove("kd-enter", "kd-ready", "kd-instant");
+    if (sheet && sheet.classList.contains("is-open")) root.classList.add("kd-menu-leave");
+    else root.classList.remove("kd-menu-leave");
     root.classList.add("kd-leaving");
     fadeTimer = window.setTimeout(() => {
       window.location.href = url.href;
