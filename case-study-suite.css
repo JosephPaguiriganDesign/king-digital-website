@@ -38,7 +38,7 @@ body.page-case-study.page-varsity-suite .cs-suite-hero .cs-studio-caption {
   left: 0;
   padding: 14px max(20px, calc((100% - 1440px) / 2 + 64px)) 16px;
   background: #080A10;
-  color: rgba(244, 246, 250, 0.82);
+  color: #F4F6FA;
   font-size: 14px;
 }
 @media (max-width: 1199px) {
@@ -575,3 +575,12 @@ body.page-case-study.page-varsity-suite .cs-suite-after {
   gap: 8px 24px;
 }
 body.page-case-study.page-varsity-suite .cs-suite-after .cs-caption { margin: 0; }
+
+/* Stage 4 polish: Stage 2 shelf icons stay 1:1 when the 5-column row squeezes them (<=375px). */
+@media (max-width: 375px) {
+  body.page-case-study.page-varsity-suite .cs-suite-shelf-group[data-stage="2"] li img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
