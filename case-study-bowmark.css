@@ -596,3 +596,19 @@ body.page-case-study.page-bowmark #outcome .cs-statement + .cs-body { margin-top
   }
   body.page-case-study.page-bowmark .cs-bm-stationery { gap: 28px; }
 }
+
+/* ---------- QA: live line reserve and gallery keyboard access ---------- */
+@media (max-width: 767px) {
+  /* Reserve three lines so the live line never changes the page height between modes. */
+  body.page-case-study.page-bowmark p.cs-bm-live { min-height: 63px; min-height: 3lh; }
+}
+body.page-case-study.page-bowmark .cs-bm-edit-grid:focus-visible,
+body.page-case-study.page-bowmark .cs-bm-after:focus-visible {
+  outline: 2px solid var(--bm-cypress);
+  outline-offset: 3px;
+}
+@media (min-width: 768px) {
+  /* Galleries only scroll sideways on phones; no focus ring on desktop. */
+  body.page-case-study.page-bowmark .cs-bm-edit-grid:focus-visible,
+  body.page-case-study.page-bowmark .cs-bm-after:focus-visible { outline: none; }
+}
