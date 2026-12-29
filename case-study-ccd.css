@@ -535,3 +535,11 @@ body.page-case-study.page-ccd-04 .cs-ccd-dump-text { display: grid; gap: 20px; a
 @media (hover: none) and (pointer: coarse) {
   body.page-case-study.page-ccd-04 .cs-ccd-hint { display: none; }
 }
+
+/* Stamp thumbnail labels: short form on phones only */
+body.page-case-study.page-ccd-04 .cs-ccd-mob-only { display: none; }
+@media (max-width: 767px) {
+  body.page-case-study.page-ccd-04 .cs-ccd-desk-only { display: none; }
+  body.page-case-study.page-ccd-04 .cs-ccd-mob-only { display: inline; }
+  body.page-case-study.page-ccd-04 .cs-ccd-stamps .cs-ccd-mono { white-space: nowrap; }
+}
