@@ -4,23 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bowmark Case Study | King Digital Inc.</title>
-  <meta name="description" content="Bowmark is a clutter-free birthday wishlist and gift registry on iOS, with guest links that need no sign-up. Live on the App Store.">
+  <meta name="description" content="How King Digital Inc. designed Bowmark, a spoiler-free gift list for iPhone: an editorial list, three spoiler modes, and guest links in Safari.">
   <link rel="canonical" href="https://kingdigitalinc.com/work/bowmark">
-  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
   <meta property="og:site_name" content="King Digital Inc.">
   <meta property="og:title" content="Bowmark Case Study | King Digital Inc.">
-  <meta property="og:description" content="Bowmark is a clutter-free birthday wishlist and gift registry on iOS, with guest links that need no sign-up. Live on the App Store.">
+  <meta property="og:description" content="How King Digital Inc. designed Bowmark, a spoiler-free gift list for iPhone: an editorial list, three spoiler modes, and guest links in Safari.">
   <meta property="og:url" content="https://kingdigitalinc.com/work/bowmark">
   <meta property="og:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="King Digital Inc. — Drawn to ship.">
+  <meta property="article:publisher" content="https://kingdigitalinc.com/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bowmark Case Study | King Digital Inc.">
-  <meta name="twitter:description" content="Bowmark is a clutter-free birthday wishlist and gift registry on iOS, with guest links that need no sign-up. Live on the App Store.">
+  <meta name="twitter:description" content="How King Digital Inc. designed Bowmark, a spoiler-free gift list for iPhone: an editorial list, three spoiler modes, and guest links in Safari.">
   <meta name="twitter:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta name="twitter:image:alt" content="King Digital Inc. — Drawn to ship.">
   <meta name="theme-color" content="#070910">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css?v=20261227f">
+  <link rel="stylesheet" href="/case-study.css?v=20261227f">
+  <link rel="stylesheet" href="/case-study-bowmark.css?v=20261227f">
+  <script>document.documentElement.classList.add("bm-js");</script>
   <script>
     (function () {
       try {
@@ -50,20 +59,67 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "Bowmark",
-  "url": "https://kingdigitalinc.com/work/bowmark",
-  "description": "Bowmark is a clutter-free birthday wishlist and gift registry on iOS, with guest links that need no sign-up. Live on the App Store.",
-  "image": "https://kingdigitalinc.com/og/king-digital-og.png",
-  "creator": {
-    "@type": "Organization",
-    "name": "King Digital Inc.",
-    "url": "https://kingdigitalinc.com/"
-  }
+  "@graph": [
+    {
+      "@type": ["Article", "CreativeWork"],
+      "@id": "https://kingdigitalinc.com/work/bowmark#case-study",
+      "headline": "Bowmark: a spoiler-free gift list designed as a quiet editorial edit",
+      "name": "Bowmark Case Study",
+      "url": "https://kingdigitalinc.com/work/bowmark",
+      "description": "How King Digital Inc. designed Bowmark, a spoiler-free gift list for iPhone: an editorial list, three spoiler modes, and guest links in Safari.",
+      "image": "https://kingdigitalinc.com/og/king-digital-og.png",
+      "inLanguage": "en-US",
+      "genre": "Case study",
+      "about": { "@id": "https://kingdigitalinc.com/work/bowmark#app" },
+      "author": { "@id": "https://kingdigitalinc.com/#organization" },
+      "publisher": { "@id": "https://kingdigitalinc.com/#organization" }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://kingdigitalinc.com/work/bowmark#app",
+      "name": "Bowmark: Gift List & Registry",
+      "alternateName": "Bowmark",
+      "operatingSystem": "iOS 17.0 or later",
+      "applicationCategory": "LifestyleApplication",
+      "applicationSubCategory": "Lifestyle, Shopping",
+      "url": "https://apps.apple.com/us/app/bowmark-gift-list-registry/id6848956442",
+      "sameAs": "https://apps.apple.com/us/app/bowmark-gift-list-registry/id6848956442",
+      "identifier": "6848956442",
+      "publisher": { "@id": "https://kingdigitalinc.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kingdigitalinc.com/work/bowmark#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kingdigitalinc.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://kingdigitalinc.com/work" },
+        { "@type": "ListItem", "position": 3, "name": "Bowmark", "item": "https://kingdigitalinc.com/work/bowmark" }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kingdigitalinc.com/#organization",
+      "name": "King Digital Inc.",
+      "url": "https://kingdigitalinc.com/",
+      "logo": "https://kingdigitalinc.com/logo.png",
+      "description": "Los Angeles studio for visual, interface, and motion design.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "new business",
+        "email": "hello@kingdigitalinc.com"
+      }
+    }
+  ]
 }
-  </script>
+</script>
 </head>
-<body class="page-case">
+<body class="page-case page-case-study page-bowmark">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="crown-field" aria-hidden="true">
@@ -141,35 +197,401 @@
     </div>
   </div>
   <main id="main">
-    <article class="case">
-      <header class="case-hero">
-        <h1 id="case-title" tabindex="-1">Bowmark</h1>
-        <dl class="case-meta"><div><dt>Project Type</dt><dd>Owned Product · iOS App</dd></div><div><dt>Status</dt><dd>Live on iOS</dd></div><div><dt>Deliverables</dt><dd>App Interface · Visual Design</dd></div></dl>
+    <article class="case cs">
+
+      <!-- ============ Hero ============ -->
+      <header class="cs-hero cs-bm-hero">
+        <div class="cs-wrap">
+          <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/work">Work</a></li>
+              <li><span aria-current="page">Bowmark</span></li>
+            </ol>
+          </nav>
+          <p class="cs-label cs-kicker cs-fade" style="--i:0">Case Study · iOS App</p>
+          <h1 class="cs-title" id="case-title">
+            <span class="cs-line"><span>Bowmark</span></span>
+          </h1>
+          <p class="cs-deck cs-fade" style="--i:1"><span>Bowmark: Gift List &amp; Registry. A gift list that keeps the surprise, drawn for whoever is looking.</span></p>
+          <dl class="cs-meta-strip cs-fade" style="--i:2">
+            <div><dt>Project Type</dt><dd>Owned Product · iOS App</dd></div>
+            <div><dt>Status</dt><dd>Live on the App Store</dd></div>
+            <div><dt>Deliverables</dt><dd>Visual Design · Interface Design · Motion · Design System</dd></div>
+          </dl>
+        </div>
       </header>
-      <figure class="case-plate case-plate-phone case-plate-bowmark">
-        <img loading="eager" decoding="sync" src="/assets/verified/screens/bowmark/bowmark-01-gift-list.png" alt="Bowmark gift list" width="966" height="2086">
+
+      <!-- The Sealed Card hero -->
+      <figure class="cs-bm-hero-fig cs-fade" style="--i:3" id="hero-stage">
+        <div class="cs-wrap">
+          <div class="cs-bm-hero-plate">
+            <!-- The Sealed Card hero: one <picture>, CCD 04 pattern. -->
+            <picture class="cs-bm-hero-picture" id="bm-hero-picture">
+              <source media="(max-width: 767px)" type="image/webp">
+              <source media="(max-width: 767px)">
+              <source type="image/webp">
+              <img class="cs-bm-hero-img" width="2400" height="1350" loading="eager" decoding="sync" fetchpriority="high" alt="An open folded ivory cotton invitation card showing Leo's Eighth Birthday in Full Surprise with a matte brass grosgrain ribbon wrapped across its lower fold, resting beside a flat guest card showing Illustrated Atlas reserved by Aunt Rosa.">
+            </picture>
+            <script>
+              (function () {
+                var light = document.documentElement.getAttribute("data-theme") === "light";
+                var s = light ? "-light" : "";
+                var b = "/assets/verified/screens/bowmark/";
+                var pic = document.getElementById("bm-hero-picture");
+                var src = pic.getElementsByTagName("source");
+                src[0].setAttribute("srcset", b + "bowmark-hero-mobile" + s + ".webp");
+                src[1].setAttribute("srcset", b + "bowmark-hero-mobile" + s + ".png");
+                src[2].setAttribute("srcset", b + "bowmark-hero" + s + ".webp");
+                var img = pic.getElementsByTagName("img")[0];
+                img.setAttribute("src", b + "bowmark-hero" + s + ".png");
+                if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
+                  img.setAttribute("alt", "Near-overhead view of a folded ivory invitation card for Leo's Eighth Birthday in Full Surprise with a matte brass grosgrain ribbon wrapped at its lower fold, resting over a guest card below showing Illustrated Atlas reserved by Aunt Rosa.");
+                }
+              })();
+            </script>
+            <noscript>
+              <picture class="cs-bm-hero-noscript">
+                <source media="(max-width: 767px)" type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-hero-mobile.webp">
+                <source media="(max-width: 767px)" srcset="/assets/verified/screens/bowmark/bowmark-hero-mobile.png">
+                <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-hero.webp">
+                <img class="cs-bm-hero-img" src="/assets/verified/screens/bowmark/bowmark-hero.png" width="2400" height="1350" decoding="sync" alt="An open folded ivory cotton invitation card showing Leo's Eighth Birthday in Full Surprise with a matte brass grosgrain ribbon wrapped across its lower fold, resting beside a flat guest card showing Illustrated Atlas reserved by Aunt Rosa.">
+              </picture>
+            </noscript>
+          </div>
+          <figcaption class="cs-caption cs-bm-caption">A folded invitation card: the owner's list kept in Full Surprise, the guest card beside it. Screens recreated from the shipped v1.1 interface.</figcaption>
+        </div>
       </figure>
-      <section class="case-copy">
-        <p class="eyebrow">Introduction</p>
-        <p class="narrative">Bowmark is a clutter-free birthday wishlist and gift registry on iOS. Guests open a private link in the browser and reserve a gift without downloading the app or signing up.</p>
+
+      <!-- Introduction -->
+      <section class="cs-intro cs-bm-intro" aria-labelledby="intro-title">
+        <div class="cs-wrap">
+          <div class="cs-grid cs-split cs-reveal">
+            <h2 class="cs-label" id="intro-title">Introduction</h2>
+            <div class="cs-split-text">
+              <p class="cs-body">Bowmark is a spoiler-free gift list and registry for iPhone. The owner saves gifts and shares one private link. Guests open it in Safari and reserve a gift with no app and no login.</p>
+              <p class="cs-thesis">Keep the surprise for the person receiving, and keep reserving simple for everyone giving.</p>
+            </div>
+          </div>
+        </div>
       </section>
-      <figure class="case-plate case-plate-phone case-plate-bowmark">
-        <img loading="lazy" decoding="async" src="/assets/verified/screens/bowmark/bowmark-02-family-modes.png" alt="Bowmark family modes" width="966" height="2086">
-        <img loading="lazy" decoding="async" src="/assets/verified/screens/bowmark/bowmark-03-safari-claim.png" alt="Bowmark Safari claim" width="966" height="2086">
-      </figure>
-      <section class="case-copy">
-        <p class="eyebrow">The Craft</p>
-        <p class="narrative">The list reads like a clean edit: each wish shows its image, title, and notes, with nothing competing for attention. Spoiler-free reservations are a design choice as much as a feature, since the birthday person picks how much to see. The guest view stays just as plain, so reserving a gift takes a glance and a tap.</p>
+
+      <!-- ============ 01 The Edit ============ -->
+      <section class="cs-chapter cs-bm-chapter" id="edit" aria-labelledby="ch-edit">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-edit"><span class="cs-num">01</span>The Edit</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal">
+            <p class="cs-statement">A gift list that reads like a printed edit, and keeps its secrets.</p>
+            <div>
+              <p class="cs-body">Each wish reads like an entry on a stationery page: image, maker, title, note. Most Wanted and Always Welcome marks sit beside some gifts.</p>
+              <p class="cs-body">A small pill on the countdown card names the mode: SURPRISE PROTECTED, COUNT ONLY, or ORGANIZER VIEW. Privacy sits in plain view.</p>
+            </div>
+          </div>
+          <div class="cs-block cs-bm-edit-grid cs-reveal">
+            <figure class="cs-bm-screen">
+              <picture>
+                <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-registry.webp">
+                <img class="cs-screen" src="/assets/verified/screens/bowmark/bowmark-registry.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark Your Edits, listing Maya's Thirty-Second with the SURPRISE PROTECTED pill and Leo's Eighth Birthday with the ORGANIZER VIEW pill, above the Edits, Gifts, and Settings tabs.">
+              </picture>
+              <figcaption class="cs-caption cs-bm-caption">Your Edits, with each list's mode named on its pill. Recreated from the shipped v1.1 interface.</figcaption>
+            </figure>
+            <div class="cs-bm-edit-side">
+              <figure class="cs-bm-screen">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-share-sheet.webp">
+                  <img class="cs-screen" src="/assets/verified/screens/bowmark/bowmark-share-sheet.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. The Save to Bowmark share sheet, with a link field and a Save button.">
+                </picture>
+                <figcaption class="cs-caption cs-bm-caption">Save to Bowmark in the share sheet takes a link from any store page. The app fills in the title and photo. Recreated from the shipped v1.1 interface.</figcaption>
+              </figure>
+              <div class="cs-bm-occasions">
+                <p class="cs-label">Six occasions, one layout</p>
+                <ul aria-label="Occasions">
+                  <li>Birthday</li><li>Holiday</li><li>Anniversary</li><li>Housewarming</li><li>Graduation</li><li>Everyday Wishlist</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
-      <section class="case-copy">
-        <p class="eyebrow">Outcome / Live</p>
-        <p class="narrative">Bowmark is live on the App Store.</p>
+
+      <!-- ============ 02 Stationery ============ -->
+      <section class="cs-chapter cs-bm-chapter" id="stationery" aria-labelledby="ch-stationery">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-stationery"><span class="cs-num">02</span>Stationery</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal">
+            <p class="cs-statement">Warm paper, quiet ink, and the feel of good stationery.</p>
+            <div>
+              <p class="cs-body">Warm paper surfaces and near-black ink, with brass, cypress, and terracotta in small doses. Titles use a serif; small labels are uppercase and widely spaced.</p>
+              <p class="cs-body">Four stationery cover themes, Ivory Linen, Cypress, Warm Clay, and Midnight Ink, carry the same palette onto the guest card.</p>
+            </div>
+          </div>
+          <div class="cs-block cs-bm-stationery cs-reveal">
+            <figure class="cs-bm-palette">
+              <ul class="cs-bm-swatches" aria-label="Bowmark palette">
+                <li style="--sw:#F5F2EC"><span></span><b>Canvas</b><span class="cs-bm-hex">#F5F2EC</span></li>
+                <li style="--sw:#FAF8F4"><span></span><b>Card</b><span class="cs-bm-hex">#FAF8F4</span></li>
+                <li style="--sw:#E7E1D6"><span></span><b>Stone</b><span class="cs-bm-hex">#E7E1D6</span></li>
+                <li style="--sw:#111110"><span></span><b>Ink</b><span class="cs-bm-hex">#111110</span></li>
+                <li style="--sw:#A6895B"><span></span><b>Brass</b><span class="cs-bm-hex">#A6895B</span></li>
+                <li style="--sw:#244234"><span></span><b>Cypress</b><span class="cs-bm-hex">#244234</span></li>
+                <li style="--sw:#A8432E"><span></span><b>Terracotta</b><span class="cs-bm-hex">#A8432E</span></li>
+              </ul>
+            </figure>
+            <ul class="cs-bm-themes" aria-label="Stationery cover themes">
+              <li class="cs-bm-theme" style="--bg:#FAF8F4;--sf:#F5F2EC;--bd:#E7E1D6;--tx:#111110;--ac:#A6895B"><span class="cs-bm-theme-card"><i></i></span><b>Ivory Linen</b><em>Warm paper &amp; antique brass</em></li>
+              <li class="cs-bm-theme" style="--bg:#244234;--sf:#1C3529;--bd:#355948;--tx:#FAF8F4;--ac:#D4B684"><span class="cs-bm-theme-card"><i></i></span><b>Cypress</b><em>Deep forest &amp; ivory serif</em></li>
+              <li class="cs-bm-theme" style="--bg:#EFE2D5;--sf:#F7EEE5;--bd:#D8BEA8;--tx:#2D1E16;--ac:#A85B3C"><span class="cs-bm-theme-card"><i></i></span><b>Warm Clay</b><em>Sun-baked terracotta &amp; linen</em></li>
+              <li class="cs-bm-theme" style="--bg:#191816;--sf:#252320;--bd:#38342E;--tx:#FAF8F4;--ac:#C9AC7C"><span class="cs-bm-theme-card"><i></i></span><b>Midnight Ink</b><em>Evening charcoal &amp; brass</em></li>
+            </ul>
+            <div class="cs-bm-type-icon">
+              <figure class="cs-bm-type">
+                <div class="cs-bm-type-plate">
+                  <span class="cs-bm-type-eyebrow">BIRTHDAY</span>
+                  <span class="cs-bm-type-title">Leo's Eighth Birthday</span>
+                </div>
+                <figcaption class="cs-caption cs-bm-caption">Titles use the iPhone system serif; labels are small, uppercase and widely tracked.</figcaption>
+              </figure>
+              <figure class="cs-bm-icon">
+                <div class="cs-bm-icon-plate">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-icon-512.webp">
+                    <img src="/assets/verified/screens/bowmark/bowmark-icon-512.png" width="512" height="512" loading="lazy" decoding="async" alt="Bowmark app icon: a high-contrast serif B with a ribbon-fold notch, ivory on terracotta.">
+                  </picture>
+                </div>
+                <figcaption class="cs-caption cs-bm-caption">A high-contrast serif B whose stem ends in a ribbon-fold notch.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
       </section>
-      <footer class="case-end">
-        <p><a class="btn btn-fill" href="https://apps.apple.com/us/app/bowmark-gift-list-registry/id6848956442">App Store ↗</a></p>
-        <a class="next-case" href="/work/dropframe"><span>Next case study</span><strong>Dropframe</strong></a>
-      </footer>
+
+      <!-- ============ 03 Who's looking? ============ -->
+      <section class="cs-chapter cs-bm-chapter cs-bm-looking" id="looking" aria-labelledby="bm-looking-h">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="bm-looking-h"><span class="cs-num">03</span>Who's looking?</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal">
+            <p class="cs-statement">One list, drawn for whoever is looking.</p>
+            <div>
+              <p class="cs-body">The owner picks one of three modes. Full Surprise keeps reservations hidden until the celebration. Count Only shows a single total, but never which gifts or who chose them. Organizer View shows every reservation and guest name, and is offered only for edits made for someone else.</p>
+              <p class="cs-body">The guest card beside it never changes. Guests always see who reserved what.</p>
+            </div>
+          </div>
+
+          <div class="cs-bm-deck cs-reveal">
+            <div class="cs-bm-plate">
+              <div class="cs-bm-modes" role="radiogroup" aria-labelledby="bm-modes-label">
+                <span class="cs-sr" id="bm-modes-label">Who's looking? Spoiler mode for the owner's view</span>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="full">
+                  <span class="cs-bm-mode-name">Full Surprise</span>
+                  <span class="cs-bm-mode-help">Reserved gifts stay completely hidden until your celebration.</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="count">
+                  <span class="cs-bm-mode-name">Count Only</span>
+                  <span class="cs-bm-mode-help">See how many gifts are spoken for—never which ones or by whom.</span>
+                </button>
+                <button type="button" role="radio" aria-checked="true" tabindex="0" data-mode="organizer">
+                  <span class="cs-bm-mode-name">Organizer View</span>
+                  <span class="cs-bm-mode-help">See every reservation and guest name so you can coordinate easily.</span>
+                </button>
+                <span class="cs-bm-modes-rule" aria-hidden="true"></span>
+              </div>
+              <p class="cs-bm-instruction">Choose a mode to see what the owner sees.</p>
+
+              <div class="cs-bm-pair" data-mode="organizer">
+                <figure class="cs-bm-side cs-bm-guest">
+                  <figcaption class="cs-bm-side-label">Guest card · Safari</figcaption>
+                  <div class="cs-bm-frame">
+                    <picture>
+                      <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-guest-card-reserved.webp">
+                      <img src="/assets/verified/screens/bowmark/bowmark-guest-card-reserved.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark guest card for Leo's Eighth Birthday, with Illustrated Atlas marked reserved by Aunt Rosa and Reserve Gift on the other gifts.">
+                    </picture>
+                  </div>
+                </figure>
+                <span class="cs-bm-divider" aria-hidden="true"></span>
+                <figure class="cs-bm-side cs-bm-owner">
+                  <figcaption class="cs-bm-side-label">Owner's view</figcaption>
+                  <div class="cs-bm-frame cs-bm-stack">
+                    <picture>
+                      <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-spoiler-base.webp">
+                      <img class="cs-bm-base" src="/assets/verified/screens/bowmark/bowmark-spoiler-base.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark owner view of Leo's Eighth Birthday in Organizer View, with the ORGANIZER VIEW pill, 1 of 3 reserved, and Illustrated Atlas marked reserved by Aunt Rosa.">
+                    </picture>
+                    <picture class="cs-bm-layer" data-layer="full" aria-hidden="true">
+                      <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-spoiler-marks-full-surprise.webp">
+                      <img src="/assets/verified/screens/bowmark/bowmark-spoiler-marks-full-surprise.png" width="1125" height="2436" loading="lazy" decoding="async" alt="">
+                    </picture>
+                    <picture class="cs-bm-layer" data-layer="count" aria-hidden="true">
+                      <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-spoiler-marks-count-only.webp">
+                      <img src="/assets/verified/screens/bowmark/bowmark-spoiler-marks-count-only.png" width="1125" height="2436" loading="lazy" decoding="async" alt="">
+                    </picture>
+                    <picture class="cs-bm-layer is-on" data-layer="organizer" aria-hidden="true">
+                      <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-spoiler-marks-organizer-view.webp">
+                      <img src="/assets/verified/screens/bowmark/bowmark-spoiler-marks-organizer-view.png" width="1125" height="2436" loading="lazy" decoding="async" alt="">
+                    </picture>
+                  </div>
+                </figure>
+              </div>
+            </div>
+            <p class="cs-bm-helper" id="bm-helper">See every reservation and guest name so you can coordinate easily.</p>
+            <p class="cs-bm-note">Organizer View is for lists made for someone else.</p>
+            <p class="cs-bm-live" aria-live="polite"></p>
+          </div>
+
+          <div class="cs-bm-static">
+            <div class="cs-bm-plate">
+              <figure class="cs-bm-side cs-bm-static-guest">
+                <figcaption class="cs-bm-side-label">Guest card · the same in every mode</figcaption>
+                <div class="cs-bm-frame">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-guest-card-reserved.webp">
+                    <img src="/assets/verified/screens/bowmark/bowmark-guest-card-reserved.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark guest card for Leo's Eighth Birthday, with Illustrated Atlas marked reserved by Aunt Rosa and Reserve Gift on the other gifts.">
+                  </picture>
+                </div>
+              </figure>
+              <div class="cs-bm-static-owners">
+                <figure class="cs-bm-side">
+                  <figcaption class="cs-bm-side-label">Full Surprise: reservations stay hidden.</figcaption>
+                  <div class="cs-bm-frame">
+                    <picture>
+                      <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-spoiler-full-surprise.webp">
+                      <img src="/assets/verified/screens/bowmark/bowmark-spoiler-full-surprise.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark owner view in Full Surprise, with the SURPRISE PROTECTED pill and no reservation marks on the gifts.">
+                    </picture>
+                  </div>
+                  <p class="cs-bm-static-help">Reserved gifts stay completely hidden until your celebration.</p>
+                </figure>
+                <figure class="cs-bm-side">
+                  <figcaption class="cs-bm-side-label">Count Only: 1 of 3 reserved.</figcaption>
+                  <div class="cs-bm-frame">
+                    <picture>
+                      <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-spoiler-count-only.webp">
+                      <img src="/assets/verified/screens/bowmark/bowmark-spoiler-count-only.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark owner view in Count Only, with the COUNT ONLY pill and a single reserved total.">
+                    </picture>
+                  </div>
+                  <p class="cs-bm-static-help">See how many gifts are spoken for—never which ones or by whom.</p>
+                </figure>
+                <figure class="cs-bm-side">
+                  <figcaption class="cs-bm-side-label">Organizer View: Illustrated Atlas, reserved by Aunt Rosa.</figcaption>
+                  <div class="cs-bm-frame">
+                    <picture>
+                      <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-spoiler-organizer-view.webp">
+                      <img src="/assets/verified/screens/bowmark/bowmark-spoiler-organizer-view.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark owner view in Organizer View, with the ORGANIZER VIEW pill and reserved-by names on the gifts.">
+                    </picture>
+                  </div>
+                  <p class="cs-bm-static-help">See every reservation and guest name so you can coordinate easily.</p>
+                </figure>
+              </div>
+            </div>
+            <p class="cs-caption cs-bm-caption">The owner's view in all three modes, beside the unchanged guest card. Recreated from the shipped v1.1 interface.</p>
+          </div>
+
+          <p class="cs-caption cs-bm-caption cs-bm-looking-caption">Leo's Eighth Birthday, a list made for someone else. The guest card stays the same in every mode. Screens recreated from the shipped v1.1 interface. The change between modes is a page illustration.</p>
+        </div>
+      </section>
+
+      <!-- ============ 04 The Guest Card ============ -->
+      <section class="cs-chapter cs-bm-chapter" id="guest" aria-labelledby="ch-guest">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-guest"><span class="cs-num">04</span>The Guest Card</h2>
+          </div>
+          <div class="cs-block cs-bm-guest-grid cs-reveal">
+            <div class="cs-bm-guest-text">
+              <p class="cs-statement">Guests reserve in Safari, with no app and no login.</p>
+              <p class="cs-body">An edit stays on the owner's iPhone until they choose Publish &amp; Share Private Link. Preview as Guest shows the owner the card first.</p>
+              <p class="cs-body">The guest card reads "Reserve any gift below—no app or login needed." A guest taps Reserve and adds "Your name". Other guests then see "✓ RESERVED BY" and the name.</p>
+            </div>
+            <figure class="cs-bm-screen">
+              <picture>
+                <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-guest-card-reserved.webp">
+                <img class="cs-screen" src="/assets/verified/screens/bowmark/bowmark-guest-card-reserved.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark guest card in Safari, with reserved gifts marked by guest name and Reserve buttons on the rest.">
+              </picture>
+              <figcaption class="cs-caption cs-bm-caption">Leo's guest card after a reservation, with "Reserved for you." below the gifts. Recreated from the shipped v1.1 interface.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 The Morning After ============ -->
+      <section class="cs-chapter cs-bm-chapter" id="after" aria-labelledby="ch-after">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-after"><span class="cs-num">05</span>The Morning After</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal">
+            <p class="cs-statement">After the celebration, the hidden names come back.</p>
+            <div>
+              <p class="cs-body">Once the day has passed, the list asks, "Ready to see who picked what?" Reveal Gift Givers shows who reserved each gift.</p>
+              <p class="cs-body">Thank-You Notes then keep track of which notes were sent. The BIRTHDAY EDIT countdown widget counts down to the next occasion.</p>
+            </div>
+          </div>
+          <div class="cs-block cs-bm-after cs-reveal">
+            <figure class="cs-bm-screen">
+              <picture>
+                <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-reveal.webp">
+                <img class="cs-screen" src="/assets/verified/screens/bowmark/bowmark-reveal.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. The Bowmark reveal card asking &quot;Ready to see who picked what?&quot; above the Reveal Gift Givers button.">
+              </picture>
+              <figcaption class="cs-caption cs-bm-caption">The reveal card, shown after the celebration on lists where reservations were hidden. Recreated from the shipped v1.1 interface.</figcaption>
+            </figure>
+            <div class="cs-bm-after-side">
+              <figure class="cs-bm-screen">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-thank-you-notes.webp">
+                  <img class="cs-screen" src="/assets/verified/screens/bowmark/bowmark-thank-you-notes.png" width="1125" height="2436" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. Bowmark Thank-You Notes, listing gifts with sent and unsent status.">
+                </picture>
+                <figcaption class="cs-caption cs-bm-caption">Thank-You Notes, in Warm, Short, or Heartfelt tones. Recreated from the shipped v1.1 interface.</figcaption>
+              </figure>
+              <figure class="cs-bm-widget">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/bowmark/bowmark-widget-countdown.webp">
+                  <img src="/assets/verified/screens/bowmark/bowmark-widget-countdown.png" width="1080" height="507" loading="lazy" decoding="async" alt="Recreated from the shipped v1.1 interface. The BIRTHDAY EDIT countdown widget, showing the days to go and the edit title on warm paper.">
+                </picture>
+                <figcaption class="cs-caption cs-bm-caption">The BIRTHDAY EDIT countdown widget. Recreated from the shipped v1.1 interface.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Live ============ -->
+      <section class="cs-chapter cs-outcome cs-bm-chapter" id="outcome" aria-labelledby="outcome-title">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="outcome-title">Live</h2>
+          </div>
+          <div class="cs-block cs-bm-live cs-reveal">
+            <p class="cs-statement">Bowmark is live on the App Store for iPhone.</p>
+            <p class="cs-body">Edits are unlisted and link-only, with no public feed and no ads.</p>
+            <div class="cs-links">
+              <a class="btn btn-fill" href="https://apps.apple.com/us/app/bowmark-gift-list-registry/id6848956442" target="_blank" rel="noopener" aria-label="Bowmark on the App Store (opens in a new tab)">View on the App Store ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cs-closing">
+        <div class="cs-wrap">
+          <section class="cs-inquire cs-reveal" aria-labelledby="inquire-title">
+            <h2 class="cs-sr" id="inquire-title">Inquire</h2>
+            <p class="cs-thesis">Designing a product where two audiences share one calm system?</p>
+            <p class="cs-body">Visual, interface, motion, and design-system work from King Digital Inc.</p>
+            <div class="cs-inquire-actions">
+              <a class="btn btn-fill" href="/contact">Inquire ↗</a>
+              <a class="cs-mail" href="mailto:hello@kingdigitalinc.com">hello@kingdigitalinc.com</a>
+            </div>
+          </section>
+
+          <a class="cs-next-study cs-reveal" href="/work/dropframe">
+            <h2 class="cs-next-label">Next case study</h2>
+            <span class="cs-next-title"><span>Dropframe</span><span class="cs-next-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
     </article>
+  </main>
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -189,6 +611,9 @@
   </footer>
   <script src="/hero3d.js" defer></script>
   <script src="/app.js?v=20261227f" defer></script>
+  <script src="/case-study.js?v=20261227f" defer></script>
+  <script src="/case-study-bowmark.js?v=20261227f" defer></script>
 
 </body>
 </html>
+
