@@ -560,7 +560,8 @@ body.page-case-study.page-bowmark #outcome .cs-statement + .cs-body { margin-top
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     margin-inline: calc(-1 * var(--cs-gutter, 20px));
-    padding-inline: var(--cs-gutter, 20px);
+    padding-inline: var(--cs-gutter, 20px) 40px;
+    scroll-padding-inline: var(--cs-gutter, 20px) 40px;
     padding-bottom: 8px;
     scrollbar-width: none;
   }
