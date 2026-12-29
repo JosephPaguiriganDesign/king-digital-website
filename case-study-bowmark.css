@@ -612,3 +612,9 @@ body.page-case-study.page-bowmark .cs-bm-after:focus-visible {
   body.page-case-study.page-bowmark .cs-bm-edit-grid:focus-visible,
   body.page-case-study.page-bowmark .cs-bm-after:focus-visible { outline: none; }
 }
+
+/* Dark theme: gallery regions use the site's dark focus colour; light theme keeps cypress. */
+html:not([data-theme="light"]) body.page-case-study.page-bowmark .cs-bm-edit-grid:focus-visible,
+html:not([data-theme="light"]) body.page-case-study.page-bowmark .cs-bm-after:focus-visible {
+  outline-color: #93C5FD;
+}
