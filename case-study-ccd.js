@@ -2,6 +2,31 @@
 (function () {
   "use strict";
   if (!document.body || !document.body.classList.contains("page-ccd-04")) return;
+
+  // Hero: one <picture>; swap dark/light files when the theme changes.
+  (function () {
+    var pic = document.getElementById("ccd-hero-picture");
+    var btn = document.getElementById("theme-btn");
+    if (!pic) return;
+    function sync() {
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      function fix(url) {
+        if (!url) return url;
+        var base = url.replace(/-light(\.(webp|png))$/, "$1");
+        return light ? base.replace(/\.(webp|png)$/, "-light.$1") : base;
+      }
+      Array.prototype.forEach.call(pic.querySelectorAll("source"), function (src) {
+        var v = src.getAttribute("srcset");
+        if (v) src.setAttribute("srcset", fix(v));
+      });
+      var img = pic.querySelector("img");
+      if (img && img.getAttribute("src")) img.setAttribute("src", fix(img.getAttribute("src")));
+    }
+    if (btn) btn.addEventListener("click", sync);
+    window.addEventListener("storage", function (e) { if (e.key === "kd-theme") window.setTimeout(sync, 0); });
+    sync();
+  })();
+
   var deck = document.getElementById("snap-deck");
   if (!deck) return;
 
@@ -82,8 +107,14 @@
     readout.textContent = c.native + " · 4:3";
   }
 
+  // The rack always keeps all 8 slots in order; only the given chip's slot is an empty socket.
+  // Clears any inline visibility left behind by an interrupted flight.
   function markRack(id) {
-    radios.forEach(function (r) { r.classList.toggle("is-loaded", r.getAttribute("data-chip") === id); });
+    radios.forEach(function (r) {
+      r.classList.toggle("is-loaded", r.getAttribute("data-chip") === id);
+      var cart = r.querySelector(".cs-ccd-cart");
+      if (cart) cart.style.visibility = "";
+    });
   }
 
   function showLayer(id) {
@@ -108,6 +139,8 @@
     timers.forEach(function (t) { window.clearTimeout(t); });
     timers = [];
     Array.prototype.slice.call(document.querySelectorAll("body.page-ccd-04 .cs-ccd-fly")).forEach(function (f) { f.remove(); });
+    radios.forEach(function (r) { var c = r.querySelector(".cs-ccd-cart"); if (c) c.style.visibility = ""; });
+    bayCart.style.visibility = "";
     layers.forEach(function (l) { l.style.opacity = ""; l.classList.remove("is-in"); });
     block.classList.remove("is-swapping");
   }
@@ -129,7 +162,7 @@
     var a = wrap.animate(keyframes, opts);
     a.onfinish = function () { wrap.remove(); };
     running.push(a);
-    return wrap;
+    return a;
   }
 
   function rectOf(el) {
@@ -169,6 +202,7 @@
     }
 
     deck.setAttribute("data-swap", "animated");
+    markRack(prev);
     var prevRadio = radioFor(prev);
     var nextRadio = radioFor(id);
     var bayRect = rectOf(bayCart);
@@ -183,7 +217,7 @@
       { transform: tf(prevSocket), offset: 1 }
     ], { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
     bayCart.style.visibility = "hidden";
-    out.onfinish = function () { out.remove(); markRack(id); };
+    out.onfinish = function () { if (out.effect && out.effect.target) out.effect.target.remove(); markRack(id); };
 
     // 3. Lift the chosen chip, 4. slide into the bay, 5. click-seat.
     var chosen = nextRadio.querySelector(".cs-ccd-cart");
@@ -196,7 +230,7 @@
     ], { duration: 760, delay: 120, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
     chosen.style.visibility = "hidden";
     incoming.onfinish = function () {
-      incoming.remove();
+      if (incoming.effect && incoming.effect.target) incoming.effect.target.remove();
       chosen.style.visibility = "";
       if (my !== token) return;
       paintBay(id);

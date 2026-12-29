@@ -229,18 +229,33 @@
       <figure class="cs-ccd-hero-fig cs-fade" style="--i:3" id="hero-stage">
         <div class="cs-wrap">
           <div class="cs-ccd-hero-plate">
-            <picture class="cs-ccd-hero-dark">
-              <source media="(max-width: 767px)" type="image/webp" srcset="/assets/verified/screens/ccd-04/ccd04-hero-mobile.webp">
-              <source media="(max-width: 767px)" srcset="/assets/verified/screens/ccd-04/ccd04-hero-mobile.png">
-              <source type="image/webp" srcset="/assets/verified/screens/ccd-04/ccd04-hero.webp">
-              <img class="cs-ccd-hero-img" src="/assets/verified/screens/ccd-04/ccd04-hero.png" width="2400" height="1350" loading="eager" decoding="sync" fetchpriority="high" alt="CCD 04 pocket camera body in charcoal and milled silver, its viewfinder showing a golden-hour scene of an open car trunk, with a Warm 35mm chip cartridge beside it.">
+            <picture class="cs-ccd-hero-picture" id="ccd-hero-picture">
+              <source media="(max-width: 767px)" type="image/webp">
+              <source media="(max-width: 767px)">
+              <source type="image/webp">
+              <img class="cs-ccd-hero-img" width="2400" height="1350" loading="eager" decoding="sync" fetchpriority="high" alt="CCD 04 pocket camera body in charcoal and milled silver, its viewfinder showing a golden-hour scene of an open car trunk, with a Warm 35mm chip cartridge beside it.">
             </picture>
-            <picture class="cs-ccd-hero-light">
-              <source media="(max-width: 767px)" type="image/webp" srcset="/assets/verified/screens/ccd-04/ccd04-hero-mobile-light.webp">
-              <source media="(max-width: 767px)" srcset="/assets/verified/screens/ccd-04/ccd04-hero-mobile-light.png">
-              <source type="image/webp" srcset="/assets/verified/screens/ccd-04/ccd04-hero-light.webp">
-              <img class="cs-ccd-hero-img" src="/assets/verified/screens/ccd-04/ccd04-hero-light.png" width="2400" height="1350" loading="eager" decoding="sync" alt="CCD 04 pocket camera body in charcoal and milled silver, its viewfinder showing a golden-hour scene of an open car trunk, with a Warm 35mm chip cartridge beside it.">
-            </picture>
+            <script>
+              (function () {
+                var light = document.documentElement.getAttribute("data-theme") === "light";
+                var s = light ? "-light" : "";
+                var b = "/assets/verified/screens/ccd-04/";
+                var pic = document.getElementById("ccd-hero-picture");
+                var src = pic.getElementsByTagName("source");
+                src[0].setAttribute("srcset", b + "ccd04-hero-mobile" + s + ".webp");
+                src[1].setAttribute("srcset", b + "ccd04-hero-mobile" + s + ".png");
+                src[2].setAttribute("srcset", b + "ccd04-hero" + s + ".webp");
+                pic.getElementsByTagName("img")[0].setAttribute("src", b + "ccd04-hero" + s + ".png");
+              })();
+            </script>
+            <noscript>
+              <picture class="cs-ccd-hero-noscript">
+                <source media="(max-width: 767px)" type="image/webp" srcset="/assets/verified/screens/ccd-04/ccd04-hero-mobile.webp">
+                <source media="(max-width: 767px)" srcset="/assets/verified/screens/ccd-04/ccd04-hero-mobile.png">
+                <source type="image/webp" srcset="/assets/verified/screens/ccd-04/ccd04-hero.webp">
+                <img class="cs-ccd-hero-img" src="/assets/verified/screens/ccd-04/ccd04-hero.png" width="2400" height="1350" decoding="sync" alt="CCD 04 pocket camera body in charcoal and milled silver, its viewfinder showing a golden-hour scene of an open car trunk, with a Warm 35mm chip cartridge beside it.">
+              </picture>
+            </noscript>
           </div>
           <figcaption class="cs-caption cs-ccd-caption">The CCD 04 camera body, with Night-Out Direct Flash seated and a Warm 35mm chip ready to snap in.</figcaption>
         </div>
@@ -286,7 +301,6 @@
                   <li style="--sw:#FF9F0A"><span></span><b>Quartz Amber</b><span class="cs-ccd-hex">#FF9F0A</span></li>
                   <li style="--sw:#B6FF00"><span></span><b>LED Lime</b><span class="cs-ccd-hex">#B6FF00</span></li>
                 </ul>
-                <figcaption class="cs-caption">Charcoal, milled silver, Signal Orange, Quartz Amber, LED Lime.</figcaption>
               </figure>
               <figure class="cs-ccd-icon">
                 <div class="cs-ccd-icon-plate">
@@ -334,7 +348,7 @@
                 <span class="cs-ccd-readout" aria-hidden="true"><i></i><span class="cs-ccd-readout-text">DIRECT FLASH · 4:3</span></span>
               </div>
               <div class="cs-ccd-baycol">
-                <p class="cs-ccd-bay-label" aria-hidden="true">CHIP BAY · SWIPE TO SNAP</p>
+                <p class="cs-ccd-bay-label" aria-hidden="true">CHIP BAY · TAP TO LOAD</p>
                 <div class="cs-ccd-bay" aria-hidden="true">
                   <span class="cs-ccd-cart cs-ccd-cart--bay" style="--bar:#FF5A1F" aria-hidden="true"><span class="cs-ccd-pins"><i></i><i></i><i></i><b class="cs-ccd-led"></b></span><span class="cs-ccd-bar"></span><span class="cs-ccd-slot">CHIP 02</span><span class="cs-ccd-native">DIRECT FLASH</span><span class="cs-ccd-badge">FLSH</span><span class="cs-ccd-loadedtag">LOADED</span></span>
                 </div>
@@ -358,6 +372,7 @@
     <button class="cs-ccd-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-chip="08" aria-label="Chip Pack 08, Expired Film"><span class="cs-ccd-cart" style="--bar:#E85D9E" aria-hidden="true"><span class="cs-ccd-pins"><i></i><i></i><i></i><b class="cs-ccd-led"></b></span><span class="cs-ccd-bar"></span><span class="cs-ccd-slot">PACK 08</span><span class="cs-ccd-native">EXPIRED FILM</span><span class="cs-ccd-badge">EXP</span><span class="cs-ccd-loadedtag">LOADED</span></span><span class="cs-ccd-socket" aria-hidden="true"><span>LOADED</span></span></button>
   </div>
             </div>
+            <p class="cs-ccd-swipe-cue" aria-hidden="true">Swipe to see all 8</p>
             <div class="cs-ccd-deck-foot">
               <p class="cs-ccd-instruction">Choose a chip. The scene stays the same; only the look changes.</p>
               <p class="cs-ccd-hint" id="snap-hint">Arrow keys to move between chips · Home or End to jump to the first or last</p>
@@ -405,15 +420,6 @@
             <p class="cs-caption cs-ccd-caption">One scene, previewed in each look. Night-Out Direct Flash is marked loaded.</p>
           </div>
 
-          <div class="cs-block cs-ccd-tray cs-reveal">
-            <figure class="cs-ccd-screen">
-              <picture>
-                <source type="image/webp" srcset="/assets/verified/screens/ccd-04/ccd04-chip-tray.webp">
-                <img class="cs-screen" src="/assets/verified/screens/ccd-04/ccd04-chip-tray.png" width="1125" height="2436" loading="lazy" decoding="async" alt="CCD 04 Snap a Chip tray in the app's interface: four included chips with DIRECT FLASH marked loaded, and four Chip Pack chips below, Disposable '98, Camcorder '99, 800T Night, and Expired Film.">
-              </picture>
-              <figcaption class="cs-caption">The Snap a Chip tray, drawn as the app's interface: four included chips, with the Chip Pack below.</figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 
@@ -425,7 +431,7 @@
           </div>
           <div class="cs-grid cs-opener cs-reveal">
             <p class="cs-statement">Hard light from the front. A date that glows amber.</p>
-            <p class="cs-body">Direct flash gives night photos their bright, flat 2000s glow, and a separate selfie screen flash lights front-camera photos. The date stamp is set in glowing amber seven-segment digits. It can read '04, the current year, or stay off. On the main rear camera, each photo is processed from the sensor's RAW data, and the same look runs in the live viewfinder and in the saved photo.</p>
+            <p class="cs-body">Direct flash gives night photos their bright, flat 2000s glow, and a separate selfie screen flash lights front-camera photos. The date stamp is set in glowing amber seven-segment digits. It can read '04, the current year, or stay off. On the main rear camera, the same look runs in the live viewfinder and in the saved photo.</p>
           </div>
           <div class="cs-block cs-ccd-plate cs-reveal">
             <div class="cs-ccd-pair">
@@ -454,15 +460,6 @@
               </figure>
             </div>
             <p class="cs-caption cs-ccd-caption">Quartz date stamp, previewed on the same scene: '04, the current year, or off.</p>
-          </div>
-          <div class="cs-block cs-ccd-night cs-reveal">
-            <figure class="cs-ccd-screen">
-              <picture>
-                <source type="image/webp" srcset="/assets/verified/screens/ccd-04/ccd04-datestamp-flash.webp">
-                <img class="cs-screen" src="/assets/verified/screens/ccd-04/ccd04-datestamp-flash.png" width="1125" height="2436" loading="lazy" decoding="async" alt="CCD 04 viewfinder at night in the app's interface: a wet street outside a neon-lit store with a skateboard and spray cans, FLASH ON, DATE '04, DIRECT FLASH loaded, and the amber stamp '04 12 29.">
-              </picture>
-              <figcaption class="cs-caption">Direct flash on, stamp set to '04. The amber digits glow in the corner.</figcaption>
-            </figure>
           </div>
         </div>
       </section>
