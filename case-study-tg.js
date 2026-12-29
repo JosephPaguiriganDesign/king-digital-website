@@ -120,7 +120,9 @@
   var mode = null;         // "tap" | "slide"
   var found = [];
   var bonusFound = [];
-  var solvedCells = {};
+  var wheelResult = live.querySelector("#tg-wheel-result");
+  var resultTimer = null;
+  var phoneMQ = window.matchMedia("(max-width: 767px)");
   var autoTimer = null;
   var msgTimer = null;
 
@@ -183,6 +185,15 @@
     return all.some(function (x) { return x.length > w.length && x.indexOf(w) === 0; });
   }
 
+  // On phones the board sits above the wheel, so echo the result under the wheel.
+  function showNearWheel(text) {
+    if (!wheelResult || !phoneMQ.matches) return;
+    if (resultTimer) window.clearTimeout(resultTimer);
+    wheelResult.hidden = false;
+    wheelResult.textContent = text;
+    resultTimer = window.setTimeout(function () { wheelResult.hidden = true; resultTimer = null; }, 2600);
+  }
+
   function updateCounts() {
     var n = found.length;
     foundEl.textContent = "Found " + n + " of 8" + (bonusFound.length ? " · +" + bonusFound.length + " bonus" : "");
@@ -227,6 +238,7 @@
       updateCounts();
       renderSel();
       announce(w + ", found. " + found.length + " of 8.");
+      showNearWheel(w + " · found · " + found.length + " of 8");
       return;
     }
     if (BOARD.bonus.indexOf(w) >= 0) {
@@ -238,6 +250,7 @@
       renderSel();
       showMessage(w.split("").join(" ") + " · bonus word", "bonus", false);
       announce(w + ", bonus word.");
+      showNearWheel(w + " · bonus word");
       return;
     }
     renderSel();
@@ -342,9 +355,17 @@
   wheel.addEventListener("pointercancel", function (e) { endPointer(e, true); });
 
   // Keyboard activation of letters uses click with detail 0 (Enter/Space); pointer taps handled above.
+  // Keyboard activation is handled in keydown only, so Space/Enter adds the letter exactly once.
   letters.forEach(function (b) {
-    b.addEventListener("click", function (e) {
-      if (e.detail === 0) tapLetter(b);
+    b.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Spacebar" || e.key === "Enter") {
+        e.preventDefault();
+        if (e.repeat) return;
+        tapLetter(b);
+      }
+    });
+    b.addEventListener("keyup", function (e) {
+      if (e.key === " " || e.key === "Spacebar") e.preventDefault();
     });
   });
   shuffleBtn.addEventListener("click", function () {
@@ -371,6 +392,15 @@
       if (sel.length) { resetSel(); clearMsg(); renderSel(); announce("Cleared."); }
     }
   });
+
+  // Start with TWIN already filled so the board is never a blank panel.
+  (function prefill() {
+    var w = null;
+    BOARD.words.forEach(function (x) { if (x.text === "TWIN") w = x; });
+    if (!w) return;
+    found.push("TWIN");
+    wordCells(w).forEach(function (el) { el.classList.remove("is-slot"); el.classList.add("is-solved"); });
+  })();
 
   renderSel();
   updateCounts();
