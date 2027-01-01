@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bowmark Support | King Digital Inc.</title>
+  <meta name="description" content="Help and answers for Bowmark, the spoiler-free gift list app for iPhone from King Digital Inc.">
+  <link rel="canonical" href="https://kingdigitalinc.com/bowmark/support">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="King Digital Inc.">
+  <meta property="og:title" content="Bowmark Support | King Digital Inc.">
+  <meta property="og:description" content="Help and answers for Bowmark, the spoiler-free gift list app for iPhone from King Digital Inc.">
+  <meta property="og:url" content="https://kingdigitalinc.com/bowmark/support">
+  <meta property="og:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bowmark Support | King Digital Inc.">
+  <meta name="twitter:description" content="Help and answers for Bowmark, the spoiler-free gift list app for iPhone from King Digital Inc.">
+  <meta name="twitter:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20261227f">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("kd-theme") === "light" ? "light" : "dark";
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.style.backgroundColor = theme === "light" ? "#F5F8FF" : "#070910";
+        root.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.style.backgroundColor = "#070910";
+      }
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var backForward = nav && nav.type === "back_forward";
+        if (!backForward && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("kd-enter");
+        }
+      } catch (e) {}
+      window.setTimeout(function () {
+        var fadeRoot = document.documentElement;
+        if (fadeRoot.classList.contains("kd-leaving")) return;
+        fadeRoot.classList.add("kd-ready");
+      }, 1150);
+    })();
+  </script>
+</head>
+<body class="page-inner">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="crown-field" aria-hidden="true">
+    <canvas id="hero3d"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="grain"></div>
+  </div>
+  <header class="site-header">
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
+      <svg class="icon-menu" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path class="menu-line menu-line-a" d="M3 5h10"></path>
+        <path class="menu-line menu-line-b" d="M3 8h10"></path>
+        <path class="menu-line menu-line-c" d="M3 11h10"></path>
+      </svg>
+    </button>
+    <a class="brand" href="/" aria-label="King Digital, home"><span class="brand-king">King</span><span class="brand-digital">Digital</span></a>
+    <div class="header-tools">
+            <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+        <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.6 2.5A5.5 5.5 0 1 0 13.5 10.2 4.3 4.3 0 0 1 10.6 2.5Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="8" r="2.5"></circle>
+          <path d="M8 1.7v1.4M8 12.9v1.4M1.7 8h1.4M12.9 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"></path>
+        </svg>
+      </button>
+      <a class="mail-btn" href="/contact" aria-label="Contact King Digital">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.7" y="3.5" width="12.6" height="9" rx="1.3"></rect>
+        <path d="M2.3 4.4 8 8.7l5.7-4.3"></path>
+      </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="menu-sheet" id="menu-sheet" hidden>
+    <nav aria-label="Primary">
+      <a href="/work">Case Studies</a>
+      <a href="/work/varsity">Varsity</a>
+      <a href="/work#studio">Studio Apps</a>
+      <a href="/about">About</a>
+      <a href="/contact">Get in Touch</a>
+    </nav>
+    <div class="menu-cards" aria-label="Highlights">
+      <a class="menu-card" href="https://varsity.kingdigitalinc.com/tachs/" target="_blank" rel="noopener">
+        <img loading="eager" decoding="sync" src="/assets/verified/icons/varsity-icon.png" alt="" width="56" height="56">
+        <span>
+          <small>Now Live</small>
+          <strong>Varsity TACHS</strong>
+          <em>TACHS practice tests for New York Catholic high school admissions.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+      <a class="menu-card" href="/work/sce">
+        <span class="work-row-mark">
+          <img class="icon-on-dark" loading="eager" decoding="sync" src="/assets/verified/icons/sce-icon-dark.png" alt="" width="56" height="56">
+          <img class="icon-on-light" loading="eager" decoding="sync" src="/assets/verified/icons/sce-icon-light.png" alt="" width="56" height="56">
+        </span>
+        <span>
+          <small>Client Work</small>
+          <strong>SCE.com — Page Templates</strong>
+          <em>Public pages and page templates for Southern California Edison.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+      <a class="menu-card" href="/work/dropframe">
+        <img loading="eager" decoding="sync" src="/assets/verified/icons/dropframe-icon.png" alt="" width="56" height="56">
+        <span>
+          <small>In App Store Review</small>
+          <strong>Dropframe</strong>
+          <em>Photo cutouts placed into travel scenes, on iOS.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+    </div>
+  </div>
+  <main class="legal wrap" id="main">
+    <a class="back" href="/work/bowmark">← Back to Bowmark</a>
+    <h1 tabindex="-1">Bowmark Support</h1>
+    <p class="date">Help &amp; Contact</p>
+    <p>Bowmark is an iPhone app from King Digital Inc. Need help with a birthday edit, a guest reservation, or Bowmark Pro? Email <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a> and we’ll reply within 24 hours.</p>
+    <h2>Frequently Asked Questions</h2>
+    <p><strong>Do my friends or grandparents need the app to reserve a gift?</strong><br>
+    No. Every shared link opens cleanly in Mobile Safari (or any web browser). Guests tap <em>Reserve Gift</em>, enter their first name, and confirm—no app download, no password, and no account required.</p>
+    <p><strong>How do the three Spoiler Modes work?</strong></p>
+    <p><strong>Full Surprise:</strong> Reserved gifts stay completely hidden until your birthday.</p>
+    <p><strong>Count Only:</strong> See how many gifts are spoken for—never which ones or by whom.</p>
+    <p><strong>Organizer View:</strong> Ideal for <em>For Someone Else</em> and Family Birthdays so you can coordinate effortlessly and prevent duplicates.</p>
+    <p><strong>How does a guest undo a reservation?</strong><br>
+    Right after reserving, guests receive a private 1-tap <em>Release Reservation</em> magic link and can also release directly from the same Safari browser at any time.</p>
+    <p><strong>How do I restore Bowmark Pro or share it with family?</strong><br>
+    Bowmark Pro is a one-time purchase with Apple Family Sharing enabled (up to 5 family members, zero subscriptions). Open <strong>Settings → Restore Purchases</strong> on any iPhone signed into an eligible Apple Account.</p>
+    <p><strong>How do I report an abusive or spam shared list?</strong><br>
+    Tap <em>Report this list</em> in the footer of any shared Safari Guest Card, or email <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a> with the link. All reports are reviewed within 24 hours.</p>
+    <p><strong>How do I delete my account and all published links?</strong><br>
+    Open the Bowmark iPhone app and go to <strong>Settings → Delete All Data</strong>. Deletion is immediate and permanent.</p>
+    <p><a href="/bowmark/privacy/">Bowmark Privacy Policy</a> · <a href="/work/bowmark">About Bowmark</a></p>
+    <p>King Digital Inc. · Los Angeles, CA</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+            <img class="footer-mark mark-on-dark" src="/assets/verified/icons/01A-mark-dark.svg" alt="" width="42" height="31">
+      <img class="footer-mark mark-on-light" src="/assets/verified/icons/01A-mark-light.svg" alt="" width="42" height="31">
+      <p>© 2026 King Digital Inc.</p>
+      <div>
+        <a href="https://varsity.kingdigitalinc.com">Varsity ↗</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+      <div>
+        <a href="mailto:hello@kingdigitalinc.com">hello@kingdigitalinc.com</a>
+        <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/hero3d.js" defer></script>
+  <script src="/app.js?v=20261227f" defer></script>
+
+</body>
+</html>
