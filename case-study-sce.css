@@ -1028,3 +1028,19 @@ html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in.sce-
     height: 14px;
   }
 }
+
+/* 769-1154 and 1200-1202: the Section title label crosses the close-up plate's bottom edge, as it did at 768. Put the label's top on that edge and stretch the leader so the 4px gap to the label stays. From 1024 the caption needs the same 28px room as at 768; the matching negative bottom margin keeps the page height unchanged. */
+@media (min-width: 769px) and (max-width: 1154px), (min-width: 1200px) and (max-width: 1202px) {
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-label:nth-of-type(6) {
+    top: 100%;
+  }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-leader:nth-of-type(3) {
+    height: calc(100% - (var(--sce-cb-head) + var(--sce-plate-w) * var(--sce-cb-tick-bot) / var(--sce-cb-w) + 1px) - 4px);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1154px), (min-width: 1200px) and (max-width: 1202px) {
+  body.page-case-study.page-sce .cs-sce-close > .cs-sce-caption {
+    margin-top: 28px;
+    margin-bottom: -14px;
+  }
+}
