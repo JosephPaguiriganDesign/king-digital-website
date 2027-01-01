@@ -4,23 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SCE.com Case Study | King Digital Inc.</title>
-  <meta name="description" content="The SCE.com residential account experience and Design System 1.8 for Southern California Edison, by King Digital.">
+  <meta name="description" content="How King Digital Inc. designed SCE.com: the public pages and page-template system for Southern California Edison.">
   <link rel="canonical" href="https://kingdigitalinc.com/work/sce">
-  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
   <meta property="og:site_name" content="King Digital Inc.">
   <meta property="og:title" content="SCE.com Case Study | King Digital Inc.">
-  <meta property="og:description" content="The SCE.com residential account experience and Design System 1.8 for Southern California Edison, by King Digital.">
+  <meta property="og:description" content="How King Digital Inc. designed SCE.com: the public pages and page-template system for Southern California Edison.">
   <meta property="og:url" content="https://kingdigitalinc.com/work/sce">
-  <meta property="og:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta property="og:image" content="https://kingdigitalinc.com/og/sce-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SCE.com case study by King Digital Inc.: a crop of the top of the public sce.com homepage on desktop, with the READY FOR HIGH HEAT top banner and the Pay Bill, Outage, Moving and Payment Assistance shortcuts.">
+  <meta property="article:publisher" content="https://kingdigitalinc.com/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SCE.com Case Study | King Digital Inc.">
-  <meta name="twitter:description" content="The SCE.com residential account experience and Design System 1.8 for Southern California Edison, by King Digital.">
-  <meta name="twitter:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta name="twitter:description" content="How King Digital Inc. designed SCE.com: the public pages and page-template system for Southern California Edison.">
+  <meta name="twitter:image" content="https://kingdigitalinc.com/og/sce-og.png">
+  <meta name="twitter:image:alt" content="SCE.com case study by King Digital Inc.: a crop of the top of the public sce.com homepage on desktop, with the READY FOR HIGH HEAT top banner and the Pay Bill, Outage, Moving and Payment Assistance shortcuts.">
   <meta name="theme-color" content="#070910">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css?v=20261227f">
+  <link rel="stylesheet" href="/case-study.css?v=20261227f">
+  <link rel="stylesheet" href="/case-study-sce.css?v=20261227f">
+  <script>document.documentElement.classList.add("sce-js");</script>
   <script>
     (function () {
       try {
@@ -50,20 +59,69 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "SCE.com",
-  "url": "https://kingdigitalinc.com/work/sce",
-  "description": "The SCE.com residential account experience and Design System 1.8 for Southern California Edison, by King Digital.",
-  "image": "https://kingdigitalinc.com/og/king-digital-og.png",
-  "creator": {
-    "@type": "Organization",
-    "name": "King Digital Inc.",
-    "url": "https://kingdigitalinc.com/"
-  }
+  "@graph": [
+    {
+      "@type": ["Article", "CreativeWork"],
+      "@id": "https://kingdigitalinc.com/work/sce#case-study",
+      "headline": "SCE.com: the public pages and page-template system for Southern California Edison",
+      "name": "SCE.com Case Study",
+      "url": "https://kingdigitalinc.com/work/sce",
+      "description": "How King Digital Inc. designed SCE.com: the public pages and page-template system for Southern California Edison.",
+      "image": "https://kingdigitalinc.com/og/sce-og.png",
+      "inLanguage": "en-US",
+      "genre": "Case study",
+      "about": { "@id": "https://kingdigitalinc.com/work/sce#sce-com" },
+      "mentions": { "@id": "https://kingdigitalinc.com/work/sce#southern-california-edison" },
+      "author": { "@id": "https://kingdigitalinc.com/#organization" },
+      "publisher": { "@id": "https://kingdigitalinc.com/#organization" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kingdigitalinc.com/work/sce#sce-com",
+      "name": "SCE.com",
+      "url": "https://www.sce.com",
+      "description": "The public website of Southern California Edison.",
+      "publisher": { "@id": "https://kingdigitalinc.com/work/sce#southern-california-edison" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kingdigitalinc.com/work/sce#southern-california-edison",
+      "name": "Southern California Edison",
+      "url": "https://www.sce.com"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kingdigitalinc.com/work/sce#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kingdigitalinc.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://kingdigitalinc.com/work" },
+        { "@type": "ListItem", "position": 3, "name": "SCE.com", "item": "https://kingdigitalinc.com/work/sce" }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kingdigitalinc.com/#organization",
+      "name": "King Digital Inc.",
+      "url": "https://kingdigitalinc.com/",
+      "logo": "https://kingdigitalinc.com/logo.png",
+      "description": "Los Angeles studio for visual, interface, and motion design.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "new business",
+        "email": "hello@kingdigitalinc.com"
+      }
+    }
+  ]
 }
-  </script>
+</script>
 </head>
-<body class="page-case">
+<body class="page-case page-case-study page-sce">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="crown-field" aria-hidden="true">
@@ -141,40 +199,417 @@
     </div>
   </div>
   <main id="main">
-    <article class="case">
-      <header class="case-hero">
-        <h1 id="case-title" tabindex="-1">SCE.com</h1>
-        <dl class="case-meta"><div><dt>Project Type</dt><dd>Client Work · Residential Account Experience</dd></div><div><dt>Status</dt><dd>Shipped</dd></div><div><dt>Deliverables</dt><dd>Residential Account Experience · Design System 1.8</dd></div></dl>
-        <p class="case-credit">King Digital</p>
+    <article class="case cs">
+
+      <!-- ============ Hero ============ -->
+      <header class="cs-hero cs-sce-hero">
+        <div class="cs-wrap">
+          <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/work">Work</a></li>
+              <li><span aria-current="page">SCE.com</span></li>
+            </ol>
+          </nav>
+          <p class="cs-label cs-kicker cs-fade" style="--i:0">Case Study · Client Work</p>
+          <h1 class="cs-title" id="case-title">
+            <span class="cs-line"><span>SCE.com</span></span>
+          </h1>
+          <p class="cs-deck cs-fade" style="--i:1"><span>The public pages and page-template system for Southern California Edison.</span></p>
+          <dl class="cs-meta-strip cs-sce-meta cs-fade" style="--i:2">
+            <div><dt>Project Type</dt><dd>Client Work · Public Website</dd></div>
+            <div><dt>Status</dt><dd>Shipped</dd></div>
+            <div><dt>Deliverables</dt><dd>Visual &amp; Interface Design · Design System</dd></div>
+            <div><dt>Credit</dt><dd>King Digital Inc.</dd></div>
+          </dl>
+        </div>
       </header>
-      <figure class="case-plate case-plate-desktop">
-        <img loading="eager" decoding="sync" src="/assets/verified/screens/sce/sce-01-home-desktop.jpg" alt="SCE.com home screen on desktop" width="1440" height="2204">
+
+      <!-- Studio hero: cropped pair of the desktop and mobile captures at matching scale (mobile capture alone below 768) -->
+      <figure class="cs-sce-hero-fig cs-fade" style="--i:3" id="hero-stage">
+        <div class="cs-wrap">
+          <div class="cs-sce-hero-plate">
+            <div class="cs-sce-hero-pair">
+              <div class="cs-sce-hero-shot cs-sce-hero-shot-desktop">
+                <picture>
+                  <source media="(min-width: 768px)" type="image/webp" srcset="/assets/verified/screens/sce/sce-01-home-desktop-440.webp 440w, /assets/verified/screens/sce/sce-01-home-desktop-880.webp 880w, /assets/verified/screens/sce/sce-01-home-desktop-1080.webp 1080w, /assets/verified/screens/sce/sce-01-home-desktop.webp 1440w" sizes="(min-width: 1200px) 860px, 90vw">
+                  <source media="(min-width: 768px)" srcset="/assets/verified/screens/sce/sce-01-home-desktop.png">
+                  <img width="1440" height="2204" decoding="sync" fetchpriority="high" alt="Crop of the captured public SCE.com homepage, desktop, around 2024, with the header, the READY FOR HIGH HEAT top banner, and the row of four shortcuts.">
+                </picture>
+              </div>
+              <div class="cs-sce-hero-shot cs-sce-hero-shot-mobile">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-03-home-mobile.webp">
+                  <img src="/assets/verified/screens/sce/sce-03-home-mobile.png" width="375" height="2511" decoding="sync" fetchpriority="high" alt="Crop of the captured public SCE.com homepage, mobile, around 2024, with the menu button, the READY FOR HIGH HEAT top banner, and the four shortcuts in one row.">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <figcaption class="cs-caption cs-sce-caption">Public SCE.com homepage, around 2024 — cropped at the fold. Full pages in Anatomy, below.<span class="cs-sce-only-desktop"> Desktop and mobile at matching scale.</span></figcaption>
+        </div>
       </figure>
-      <section class="case-copy">
-        <p class="eyebrow">Introduction</p>
-        <p class="narrative">The residential account experience on SCE.com, designed for Southern California Edison and the 15M customers it serves, with Design System 1.8 holding the screens together.</p>
-      </section>
-      <figure class="case-plate case-plate-desktop">
-        <img loading="lazy" decoding="async" src="/assets/verified/screens/sce/sce-02-landing-desktop.jpg" alt="SCE.com landing screen on desktop" width="1440" height="1818">
-      </figure>
-      <section class="case-copy">
-        <p class="eyebrow">The Craft</p>
-        <p class="narrative">Account screens live or die on clarity. Each one has to tell a customer where things stand and what they can do next. Design System 1.8 keeps type, spacing, labels, and states consistent, so every screen feels like part of the same account.</p>
-        <div class="design-callout">
-          <strong>Design System 1.8</strong>
-          <span>One set of parts behind the residential account screens.</span>
+
+      <!-- Introduction -->
+      <section class="cs-intro cs-sce-intro" aria-labelledby="intro-title">
+        <div class="cs-wrap">
+          <div class="cs-grid cs-split cs-reveal">
+            <h2 class="cs-label" id="intro-title">Introduction</h2>
+            <div class="cs-split-text">
+              <p class="cs-body">SCE.com is client work for Southern California Edison, a utility that serves about 15 million people. King Digital Inc. designed its public pages and page-template system, with a Design System that keeps them consistent.</p>
+            </div>
+          </div>
         </div>
       </section>
-      <figure class="case-plate case-plate-phone">
-        <img loading="lazy" decoding="async" src="/assets/verified/screens/sce/sce-03-home-mobile.jpg" alt="SCE.com home screen on mobile" width="375" height="2511">
-      </figure>
-      <section class="case-copy">
-        <p class="eyebrow">Outcome / Live</p>
-        <p class="narrative">The residential account experience is live on SCE.com.</p>
+
+      <!-- ============ The problem ============ -->
+      <section class="cs-chapter cs-sce-chapter" id="problem" aria-labelledby="ch-problem">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-problem">The problem</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal">
+            <p class="cs-statement">One brand. No shared system.</p>
+            <div>
+              <p class="cs-body">Each team made its own pages, so layouts drifted and the brand looked different from page to page.</p>
+            </div>
+          </div>
+        </div>
       </section>
-      <footer class="case-end">
-        <a class="next-case" href="/work/varsity"><span>Next case study</span><strong>Varsity</strong></a>
-      </footer>
+
+      <!-- ============ One system, many pages ============ -->
+      <section class="cs-chapter cs-sce-chapter cs-sce-system" id="system" aria-labelledby="ch-system">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-system">One system, many pages</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal">
+            <p class="cs-statement">One template family, one shared rhythm across pages.</p>
+            <div class="cs-sce-system-note">
+              <p class="cs-body">Each page in the family opens with the same page-name band. On pages with a right sidebar, that sidebar carries the next step. Together they set the rhythm from page to page, on desktop and on phone.</p>
+            </div>
+          </div>
+
+          <!-- A: the family, aligned on the rhythm -->
+          <div class="cs-block cs-sce-family cs-sce-motion" id="system-family">
+            <p class="cs-sce-swipe" aria-hidden="true">Swipe to see all →</p>
+            <div class="cs-sce-family-track" role="region" tabindex="0" aria-label="SCE.com template family">
+              <div class="cs-sce-family-row">
+                <span class="cs-sce-family-rule" aria-hidden="true"></span>
+            <figure class="cs-sce-tile" style="--i:0; --sce-band-d:0.250000; --sce-band-m:0.469333" data-band-y-desktop="360" data-band-y-mobile="176">
+              <div class="cs-sce-tile-crop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T02-desktop-filled-320.webp 320w, /assets/verified/screens/sce/sce-tpl-T02-desktop-filled-640.webp 640w, /assets/verified/screens/sce/sce-tpl-T02-desktop-filled.webp 1440w" sizes="(max-width: 767px) 80vw, (min-width: 1200px) 310px, 23vw">
+                  <img src="/assets/verified/screens/sce/sce-tpl-T02-desktop-filled.png" width="1440" height="1898" loading="lazy" decoding="async" alt="Landing A template from SCE.com, shown with content adapted from the live site.">
+                </picture>
+              </div>
+              <figcaption class="cs-sce-tile-label">Landing A</figcaption>
+              <p class="cs-sce-tile-purpose">One large card over two</p>
+            </figure>
+            <figure class="cs-sce-tile" style="--i:1; --sce-band-d:0.250000; --sce-band-m:0.469333" data-band-y-desktop="360" data-band-y-mobile="176">
+              <div class="cs-sce-tile-crop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T03-desktop-filled-320.webp 320w, /assets/verified/screens/sce/sce-tpl-T03-desktop-filled-640.webp 640w, /assets/verified/screens/sce/sce-tpl-T03-desktop-filled.webp 1440w" sizes="(max-width: 767px) 80vw, (min-width: 1200px) 310px, 23vw">
+                  <img src="/assets/verified/screens/sce/sce-tpl-T03-desktop-filled.png" width="1440" height="1818" loading="lazy" decoding="async" alt="Landing B template from SCE.com, shown with content adapted from the live site.">
+                </picture>
+              </div>
+              <figcaption class="cs-sce-tile-label">Landing B</figcaption>
+              <p class="cs-sce-tile-purpose">Even grid of program cards</p>
+            </figure>
+            <figure class="cs-sce-tile" style="--i:2; --sce-band-d:0.250000; --sce-band-m:0.469333" data-band-y-desktop="360" data-band-y-mobile="176">
+              <div class="cs-sce-tile-crop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T04-desktop-filled-320.webp 320w, /assets/verified/screens/sce/sce-tpl-T04-desktop-filled-640.webp 640w, /assets/verified/screens/sce/sce-tpl-T04-desktop-filled.webp 1440w" sizes="(max-width: 767px) 80vw, (min-width: 1200px) 310px, 23vw">
+                  <img src="/assets/verified/screens/sce/sce-tpl-T04-desktop-filled.png" width="1440" height="1946" loading="lazy" decoding="async" alt="Landing C template from SCE.com, shown with content adapted from the live site.">
+                </picture>
+              </div>
+              <figcaption class="cs-sce-tile-label">Landing C</figcaption>
+              <p class="cs-sce-tile-purpose">Large card, then three across</p>
+            </figure>
+            <figure class="cs-sce-tile" style="--i:3; --sce-band-d:0.166667; --sce-band-m:0.405333" data-band-y-desktop="150" data-band-y-mobile="152">
+              <div class="cs-sce-tile-crop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T05-desktop-filled-320.webp 320w, /assets/verified/screens/sce/sce-tpl-T05-desktop-filled-640.webp 640w, /assets/verified/screens/sce/sce-tpl-T05-desktop-filled.webp 900w" sizes="(max-width: 767px) 80vw, (min-width: 1200px) 310px, 23vw">
+                  <img src="/assets/verified/screens/sce/sce-tpl-T05-desktop-filled.png" width="900" height="961" loading="lazy" decoding="async" alt="1 column template from SCE.com, shown with content adapted from the live site.">
+                </picture>
+              </div>
+              <figcaption class="cs-sce-tile-label">1 column</figcaption>
+              <p class="cs-sce-tile-purpose">A single article column</p>
+            </figure>
+              </div>
+              <div class="cs-sce-family-row">
+                <span class="cs-sce-family-rule" aria-hidden="true"></span>
+            <figure class="cs-sce-tile" style="--i:0; --sce-band-d:0.166667; --sce-band-m:0.405333" data-band-y-desktop="150" data-band-y-mobile="152">
+              <div class="cs-sce-tile-crop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T06-desktop-filled-320.webp 320w, /assets/verified/screens/sce/sce-tpl-T06-desktop-filled-640.webp 640w, /assets/verified/screens/sce/sce-tpl-T06-desktop-filled.webp 900w" sizes="(max-width: 767px) 80vw, (min-width: 1200px) 310px, 23vw">
+                  <img src="/assets/verified/screens/sce/sce-tpl-T06-desktop-filled.png" width="900" height="947" loading="lazy" decoding="async" alt="2 column template from SCE.com, shown with content adapted from the live site.">
+                </picture>
+              </div>
+              <figcaption class="cs-sce-tile-label">2 column</figcaption>
+              <p class="cs-sce-tile-purpose">Two columns side by side</p>
+            </figure>
+            <figure class="cs-sce-tile" style="--i:1; --sce-band-d:0.166667; --sce-band-m:0.405333" data-band-y-desktop="240" data-band-y-mobile="152">
+              <div class="cs-sce-tile-crop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T07-desktop-filled-320.webp 320w, /assets/verified/screens/sce/sce-tpl-T07-desktop-filled-640.webp 640w, /assets/verified/screens/sce/sce-tpl-T07-desktop-filled.webp 1440w" sizes="(max-width: 767px) 80vw, (min-width: 1200px) 310px, 23vw">
+                  <img src="/assets/verified/screens/sce/sce-tpl-T07-desktop-filled.png" width="1440" height="1913" loading="lazy" decoding="async" alt="3 column template from SCE.com, shown with content adapted from the live site.">
+                </picture>
+              </div>
+              <figcaption class="cs-sce-tile-label">3 column</figcaption>
+              <p class="cs-sce-tile-purpose">Three columns side by side</p>
+            </figure>
+            <figure class="cs-sce-tile" style="--i:2; --sce-band-d:0.166667; --sce-band-m:0.405333" data-band-y-desktop="150" data-band-y-mobile="152">
+              <div class="cs-sce-tile-crop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T08-desktop-filled-320.webp 320w, /assets/verified/screens/sce/sce-tpl-T08-desktop-filled-640.webp 640w, /assets/verified/screens/sce/sce-tpl-T08-desktop-filled.webp 900w" sizes="(max-width: 767px) 80vw, (min-width: 1200px) 310px, 23vw">
+                  <img src="/assets/verified/screens/sce/sce-tpl-T08-desktop-filled.png" width="900" height="1519" loading="lazy" decoding="async" alt="1 over 2 template from SCE.com, shown with content adapted from the live site.">
+                </picture>
+              </div>
+              <figcaption class="cs-sce-tile-label">1 over 2</figcaption>
+              <p class="cs-sce-tile-purpose">One wide block over two</p>
+            </figure>
+            <figure class="cs-sce-tile cs-sce-tile-sidebar" style="--i:3; --sce-band-d:0.166667; --sce-band-m:0.405333" data-band-y-desktop="150" data-band-y-mobile="152">
+              <div class="cs-sce-tile-crop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T09-desktop-filled-320.webp 320w, /assets/verified/screens/sce/sce-tpl-T09-desktop-filled-640.webp 640w, /assets/verified/screens/sce/sce-tpl-T09-desktop-filled.webp 900w" sizes="(max-width: 767px) 80vw, (min-width: 1200px) 310px, 23vw">
+                  <img src="/assets/verified/screens/sce/sce-tpl-T09-desktop-filled.png" width="900" height="753" loading="lazy" decoding="async" alt="Sidebar template from SCE.com, shown with content adapted from the live site.">
+                </picture>
+              </div>
+              <figcaption class="cs-sce-tile-label">Sidebar</figcaption>
+              <p class="cs-sce-tile-purpose">Detail with next step</p>
+            </figure>
+              </div>
+            </div>
+            <p class="cs-caption cs-sce-caption">Template from SCE.com, shown with content adapted from the live site.</p>
+          </div>
+
+          <!-- B: the sidebar, close up -->
+          <figure class="cs-block cs-sce-sys1 cs-sce-close cs-sce-motion" id="system-sidebar"
+              style="--sce-cb-w:704; --sce-cb-h:312; --sce-cb-crop:296; --sce-cb-rail-main:0; --sce-cb-rail-side:477; --sce-cb-y-title:259; --sce-cb-y-main:110; --sce-cb-y-side:182; --sce-cb-mw:375; --sce-cb-mh:468; --sce-cb-tick-x:13; --sce-cb-tick-y:383; --sce-cb-main-r:472; --sce-cb-side-l:477; --sce-cb-side-r:703; --sce-cb-mask-y:281; --sce-cb-tick-top:253; --sce-cb-tick-bot:267; --sce-cb-tickmark-x:1; --sce-cb-title-x:12">
+            <!-- Close-up B geometry, in 1x pixels of Pixel's close-up files. If a replacement close-up is framed differently, change only these numbers.
+                 Desktop file --sce-cb-w x --sce-cb-h; --sce-cb-crop = rows kept from the top (clean break above the body paragraph).
+                 Rails: --sce-cb-rail-main / --sce-cb-rail-side = x of the main column and sidebar edges.
+                 Labels: --sce-cb-y-* = row of each leader, measured in the full file.
+                 Mobile file --sce-cb-mw x --sce-cb-mh; tick centre on the stacked card's left edge at (--sce-cb-tick-x, --sce-cb-tick-y).
+                 Desktop columns: main column x 0 to --sce-cb-main-r, sidebar x --sce-cb-side-l to --sce-cb-side-r (brackets above each column).
+                 --sce-cb-mask-y = first row hidden on the left column (below the section title, above the body paragraph).
+                 Section title tick: rows --sce-cb-tick-top to --sce-cb-tick-bot, centre x --sce-cb-tickmark-x; section title text starts at x --sce-cb-title-x. -->
+            <div class="cs-sce-sys1-desktop">
+              <picture class="cs-sce-close-plate">
+                <source media="(min-width: 768px)" type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T09-sidebar-close-desktop-1x.webp 1x, /assets/verified/screens/sce/sce-tpl-T09-sidebar-close-desktop.webp 2x">
+                <source media="(min-width: 768px)" srcset="/assets/verified/screens/sce/sce-tpl-T09-sidebar-close-desktop-1x.png 1x, /assets/verified/screens/sce/sce-tpl-T09-sidebar-close-desktop.png 2x">
+                <img width="1408" height="624" loading="lazy" decoding="async" alt="Close-up of the sidebar template from SCE.com, shown with content adapted from the live site: the main column with its section title and yellow tick, beside the sidebar card with its headline, line and action.">
+              </picture>
+              <div class="cs-sce-sys1-anno" aria-hidden="true">
+                <span class="cs-sce-sys1-rail cs-sce-sys1-rail-main"></span>
+                <span class="cs-sce-sys1-rail cs-sce-sys1-rail-side"></span>
+                <span class="cs-sce-sys1-leader" style="--y:calc(var(--sce-cb-y-title) / var(--sce-cb-crop) * 100%); --x:100%"></span>
+                <span class="cs-sce-sys1-leader" style="--y:calc(var(--sce-cb-y-main) / var(--sce-cb-crop) * 100%); --x:100%"></span>
+                <span class="cs-sce-sys1-leader" style="--y:calc(var(--sce-cb-y-side) / var(--sce-cb-crop) * 100%); --x:100%"></span>
+                <span class="cs-sce-sys1-label" style="--y:calc(var(--sce-cb-y-title) / var(--sce-cb-crop) * 100%)">Section title</span>
+                <span class="cs-sce-sys1-label" style="--y:calc(var(--sce-cb-y-main) / var(--sce-cb-crop) * 100%)">Main column</span>
+                <span class="cs-sce-sys1-label" style="--y:calc(var(--sce-cb-y-side) / var(--sce-cb-crop) * 100%)">Sidebar: headline, line, action</span>
+              </div>
+            </div>
+            <div class="cs-sce-sys1-mobile">
+              <picture class="cs-sce-close-mplate">
+                <source media="(max-width: 767px)" type="image/webp" srcset="/assets/verified/screens/sce/sce-tpl-T09-mobile-filled.webp">
+                <source media="(max-width: 767px)" srcset="/assets/verified/screens/sce/sce-tpl-T09-mobile-filled.png">
+                <img width="375" height="1335" loading="lazy" decoding="async" alt="Close-up of the sidebar template from SCE.com, mobile, shown with content adapted from the live site: the end of the main column, with the sidebar card stacked below it.">
+              </picture>
+              <span class="cs-sce-close-tick" aria-hidden="true">1</span>
+              <p class="cs-sce-sys1-strip"><span class="cs-sce-close-num" aria-hidden="true">1</span>The sidebar stacks after the main column</p>
+            </div>
+            <figcaption class="cs-caption cs-sce-caption">Template from SCE.com, shown with content adapted from the live site.</figcaption>
+          </figure>
+
+        </div>
+      </section>
+
+      <!-- ============ Anatomy of a Page ============ -->
+      <section class="cs-chapter cs-sce-chapter cs-sce-anatomy" id="anatomy" aria-labelledby="sce-anatomy-title">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="sce-anatomy-title">Anatomy of a Page</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal">
+            <p class="cs-statement">One page, read in layers.</p>
+            <div>
+              <p class="cs-body">Every page starts from the same parts: the top banner, the row of shortcuts and the cards. Turn Grid, Type, and Parts on or off, alone or together.</p>
+            </div>
+          </div>
+
+          <div class="cs-block cs-sce-widget cs-reveal">
+            <div class="cs-sce-bar">
+              <div class="cs-sce-layers" role="group" aria-label="Anatomy layers">
+                <button type="button" class="cs-sce-layer-btn" data-layer="page" aria-pressed="true" aria-describedby="sce-desc-page"><span class="cs-sce-check" aria-hidden="true">✓</span>Page</button>
+                <button type="button" class="cs-sce-layer-btn" data-layer="grid" aria-pressed="false" aria-controls="sce-stage" aria-describedby="sce-desc-grid"><span class="cs-sce-check" aria-hidden="true">✓</span>Grid</button>
+                <button type="button" class="cs-sce-layer-btn" data-layer="type" aria-pressed="false" aria-controls="sce-stage" aria-describedby="sce-desc-type"><span class="cs-sce-check" aria-hidden="true">✓</span>Type</button>
+                <button type="button" class="cs-sce-layer-btn" data-layer="parts" aria-pressed="false" aria-controls="sce-stage" aria-describedby="sce-desc-parts"><span class="cs-sce-check" aria-hidden="true">✓</span>Parts</button>
+              </div>
+              <p class="cs-sce-live" aria-live="polite">Showing: the page</p>
+            </div>
+            <p class="cs-sce-instruction">Turn layers on or off to draw them over the page.</p>
+            <p class="cs-sr" id="sce-desc-page">Page: turns off all layers and returns to the plain page.</p>
+            <p class="cs-sr" id="sce-desc-grid">Grid: the cards and bands line up on shared column edges.</p>
+            <p class="cs-sr" id="sce-desc-type">Type: labels name the role of each text style: headline, card title, body, section label.</p>
+            <p class="cs-sr" id="sce-desc-parts">Parts: outlines mark the repeated parts: header, top banner, row of shortcuts, program card, full-width safety section, story card, footer.</p>
+            <p class="cs-sr">Tab moves between buttons. Space or Enter toggles.</p>
+
+            <figure class="cs-sce-stage-fig" id="sce-stage">
+              <div class="cs-sce-frame cs-sce-frame-desktop cs-sce-stage" data-sce-stage="desktop">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-01-home-desktop-440.webp 440w, /assets/verified/screens/sce/sce-01-home-desktop-880.webp 880w, /assets/verified/screens/sce/sce-01-home-desktop-1080.webp 1080w, /assets/verified/screens/sce/sce-01-home-desktop.webp 1440w" sizes="(min-width: 1200px) 860px, 90vw">
+                  <img class="cs-sce-base" src="/assets/verified/screens/sce/sce-01-home-desktop.png" width="1440" height="2204" loading="lazy" decoding="async" alt="Capture of the public SCE.com homepage, desktop, around 2024, with no marks.">
+                </picture>
+                <img class="cs-sce-layer" data-layer="grid" src="/assets/verified/screens/sce/sce-anatomy-d-grid-overlay.png" width="1440" height="2204" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="cs-sce-layer" data-layer="parts" src="/assets/verified/screens/sce/sce-anatomy-d-parts-overlay.png" width="1440" height="2204" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="cs-sce-layer" data-layer="type" src="/assets/verified/screens/sce/sce-anatomy-d-type-overlay.png" width="1440" height="2204" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </div>
+              <div class="cs-sce-frame cs-sce-frame-mobile cs-sce-stage" data-sce-stage="mobile">
+                <picture>
+                  <source type="image/webp" srcset="/assets/verified/screens/sce/sce-03-home-mobile.webp">
+                  <img class="cs-sce-base" src="/assets/verified/screens/sce/sce-03-home-mobile.png" width="375" height="2511" loading="lazy" decoding="async" alt="Capture of the public SCE.com homepage, mobile, around 2024, with no marks.">
+                </picture>
+                <img class="cs-sce-layer" data-layer="grid" src="/assets/verified/screens/sce/sce-anatomy-m-grid-overlay.png" width="750" height="5022" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="cs-sce-layer" data-layer="parts" src="/assets/verified/screens/sce/sce-anatomy-m-parts-overlay.png" width="750" height="5022" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="cs-sce-layer" data-layer="type" src="/assets/verified/screens/sce/sce-anatomy-m-type-overlay.png" width="750" height="5022" loading="lazy" decoding="async" alt="" aria-hidden="true">
+              </div>
+              <figcaption class="cs-caption cs-sce-caption">Overlay drawn over the captured public SCE.com homepage, <span class="cs-sce-only-desktop">desktop</span><span class="cs-sce-only-mobile">mobile</span>, around 2024.</figcaption>
+            </figure>
+          </div>
+
+          <!-- No-JS: plain still plus the flat Grid, Type and Parts plates -->
+          <div class="cs-block cs-sce-static">
+            <div class="cs-sce-static-grid">
+              <figure class="cs-sce-still">
+                <div class="cs-sce-frame cs-sce-frame-desktop">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/sce/sce-01-home-desktop-440.webp 440w, /assets/verified/screens/sce/sce-01-home-desktop-880.webp 880w" sizes="(min-width: 1200px) 640px, 45vw">
+                    <img src="/assets/verified/screens/sce/sce-01-home-desktop.png" width="1440" height="2204" loading="lazy" decoding="async" alt="Capture of the public SCE.com homepage, desktop, around 2024, with no marks.">
+                  </picture>
+                </div>
+                <div class="cs-sce-frame cs-sce-frame-mobile">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/sce/sce-03-home-mobile.webp">
+                    <img src="/assets/verified/screens/sce/sce-03-home-mobile.png" width="375" height="2511" loading="lazy" decoding="async" alt="Capture of the public SCE.com homepage, mobile, around 2024, with no marks.">
+                  </picture>
+                </div>
+                <figcaption class="cs-caption cs-sce-caption">Page: the captured public SCE.com homepage, <span class="cs-sce-only-desktop">desktop</span><span class="cs-sce-only-mobile">mobile</span>, around 2024, with no marks.</figcaption>
+              </figure>
+              <figure class="cs-sce-still">
+                <div class="cs-sce-frame cs-sce-frame-desktop">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/sce/sce-anatomy-d-grid.webp">
+                    <img src="/assets/verified/screens/sce/sce-anatomy-d-grid.png" width="1440" height="2204" loading="lazy" decoding="async" alt="Grid overlay, drawn over the captured public SCE.com homepage, desktop, around 2024, with column guides and margin lines over the cards and bands.">
+                  </picture>
+                </div>
+                <div class="cs-sce-frame cs-sce-frame-mobile">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/sce/sce-anatomy-m-grid.webp">
+                    <img src="/assets/verified/screens/sce/sce-anatomy-m-grid.png" width="750" height="5022" loading="lazy" decoding="async" alt="Grid overlay, drawn over the captured public SCE.com homepage, mobile, around 2024, with column guides and margin lines over the stacked cards and bands.">
+                  </picture>
+                </div>
+                <figcaption class="cs-caption cs-sce-caption">Grid overlay, drawn over the captured public SCE.com homepage, <span class="cs-sce-only-desktop">desktop</span><span class="cs-sce-only-mobile">mobile</span>, around 2024.</figcaption>
+              </figure>
+              <figure class="cs-sce-still">
+                <div class="cs-sce-frame cs-sce-frame-desktop">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/sce/sce-anatomy-d-type.webp">
+                    <img src="/assets/verified/screens/sce/sce-anatomy-d-type.png" width="1440" height="2204" loading="lazy" decoding="async" alt="Type overlay, drawn over the captured public SCE.com homepage, desktop, around 2024, with small labels marking the headline, card titles, body lines, and section labels.">
+                  </picture>
+                </div>
+                <div class="cs-sce-frame cs-sce-frame-mobile">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/sce/sce-anatomy-m-type.webp">
+                    <img src="/assets/verified/screens/sce/sce-anatomy-m-type.png" width="750" height="5022" loading="lazy" decoding="async" alt="Type overlay, drawn over the captured public SCE.com homepage, mobile, around 2024, with small labels marking the headline, card titles, body lines, and section labels.">
+                  </picture>
+                </div>
+                <figcaption class="cs-caption cs-sce-caption">Type overlay, drawn over the captured public SCE.com homepage, <span class="cs-sce-only-desktop">desktop</span><span class="cs-sce-only-mobile">mobile</span>, around 2024.</figcaption>
+              </figure>
+              <figure class="cs-sce-still">
+                <div class="cs-sce-frame cs-sce-frame-desktop">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/sce/sce-anatomy-d-parts.webp">
+                    <img src="/assets/verified/screens/sce/sce-anatomy-d-parts.png" width="1440" height="2204" loading="lazy" decoding="async" alt="Parts overlay, drawn over the captured public SCE.com homepage, desktop, around 2024, with outlines around the header, top banner, row of shortcuts, program cards, full-width safety section, story cards, and footer.">
+                  </picture>
+                </div>
+                <div class="cs-sce-frame cs-sce-frame-mobile">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/verified/screens/sce/sce-anatomy-m-parts.webp">
+                    <img src="/assets/verified/screens/sce/sce-anatomy-m-parts.png" width="750" height="5022" loading="lazy" decoding="async" alt="Parts overlay, drawn over the captured public SCE.com homepage, mobile, around 2024, with outlines around the header, top banner, row of shortcuts, stacked program cards, full-width safety section, story cards, and footer.">
+                  </picture>
+                </div>
+                <figcaption class="cs-caption cs-sce-caption">Parts overlay, drawn over the captured public SCE.com homepage, <span class="cs-sce-only-desktop">desktop</span><span class="cs-sce-only-mobile">mobile</span>, around 2024.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ One set of parts: type and colour specimen + parts specimen ============ -->
+      <section class="cs-chapter cs-sce-chapter cs-sce-parts-merged" id="parts" aria-labelledby="ch-parts">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="ch-parts">One set of parts</h2>
+          </div>
+          <div class="cs-grid cs-opener cs-reveal">
+            <p class="cs-statement">Cards, buttons, rules and section labels repeat across the page.</p>
+          </div>
+          <div class="cs-sce-parts-pair">
+          <figure class="cs-sce-specimen cs-sce-specimen-type cs-reveal">
+            <picture>
+              <source media="(max-width: 767px)" type="image/webp" srcset="/assets/verified/screens/sce/sce-specimen-type-colour-mobile.webp" width="1170" height="3890">
+              <source media="(max-width: 767px)" srcset="/assets/verified/screens/sce/sce-specimen-type-colour-mobile.png" width="1170" height="3890">
+              <source type="image/webp" srcset="/assets/verified/screens/sce/sce-specimen-type-colour.webp" width="2400" height="1760">
+              <img src="/assets/verified/screens/sce/sce-specimen-type-colour.png" width="2400" height="1760" loading="lazy" decoding="async" alt="Type and colour specimen drawn from the captures of the public SCE.com homepage, around 2024: eight observed text roles set in Geist, beside eight colour swatches, each labelled Sampled from the capture.">
+            </picture>
+          </figure>
+          <div class="cs-sce-specimen-wrap">
+          <figure class="cs-sce-specimen cs-sce-specimen-parts">
+            <picture>
+              <source media="(min-width: 768px)" type="image/webp" srcset="/assets/verified/screens/sce/sce-specimen-parts.webp" width="2400" height="2040">
+              <source media="(min-width: 768px)" srcset="/assets/verified/screens/sce/sce-specimen-parts.png" width="2400" height="2040">
+              <img width="2400" height="2040" loading="lazy" decoding="async" alt="Parts specimen redrawn from the captures of the public SCE.com homepage, around 2024: the yellow button, a shortcut cell, a program card, the full-width safety section, the section label between rules, and the footer strip.">
+            </picture>
+          </figure>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Outcome ============ -->
+      <section class="cs-chapter cs-outcome cs-sce-chapter" id="outcome" aria-labelledby="outcome-title">
+        <div class="cs-wrap">
+          <div class="cs-chapter-head cs-reveal">
+            <h2 id="outcome-title">Outcome</h2>
+          </div>
+          <div class="cs-block cs-sce-outcome cs-reveal">
+            <p class="cs-statement">The page-template system shipped on SCE.com.</p>
+            <p class="cs-sce-status"><span>Shipped</span></p>
+            <p class="cs-quiet-link"><a href="https://www.sce.com" target="_blank" rel="noopener">Visit SCE.com ↗</a></p>
+            <p class="cs-sce-attribution">SCE.com appears on this site as client work by King Digital Inc. SCE is a trademark of its owner. King Digital Inc. is not affiliated with, sponsored by, or endorsed by any utility named or referred to on this site.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="cs-closing">
+        <div class="cs-wrap">
+          <section class="cs-inquire cs-reveal" aria-labelledby="inquire-title">
+            <h2 class="cs-sr" id="inquire-title">Inquire</h2>
+            <p class="cs-thesis">Designing a website or design system that has to hold together at scale?</p>
+            <p class="cs-body">Visual, interface, motion, and design-system work from King Digital Inc.</p>
+            <div class="cs-inquire-actions">
+              <a class="btn btn-fill" href="/contact">Inquire ↗</a>
+              <a class="cs-mail" href="mailto:hello@kingdigitalinc.com">hello@kingdigitalinc.com</a>
+            </div>
+          </section>
+
+          <a class="cs-next-study cs-reveal" href="/work/varsity">
+            <h2 class="cs-next-label">Next case study</h2>
+            <span class="cs-next-title"><span>Varsity</span><span class="cs-next-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
     </article>
   </main>
   <footer class="site-footer">
@@ -195,6 +630,8 @@
   </footer>
   <script src="/hero3d.js" defer></script>
   <script src="/app.js?v=20261227f" defer></script>
+  <script src="/case-study.js?v=20261227f" defer></script>
+  <script src="/case-study-sce.js?v=20261227f" defer></script>
 
 </body>
 </html>

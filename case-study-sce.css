@@ -1,0 +1,1030 @@
+/* SCE.com case study: cropped hero pair and Anatomy of a Page */
+body.page-case-study.page-sce {
+  --sce-anno: #1D4ED8;
+  --sce-anno-dark: #8FB4FF;
+  --sce-anno-on-photo: #93C5FD;
+  --sce-photo-scrim: rgba(11, 18, 32, 0.72);
+  --sce-plate: #FFFFFF;
+  --sce-edge: rgba(244, 246, 250, 0.44);
+  --sce-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sce-exit: cubic-bezier(0.4, 0, 1, 1);
+  --sce-ring: #93C5FD;
+  --sce-ground: #070910;
+  --sce-ink: #070910;
+  --sce-white: #FFFFFF;
+  --sce-panel-ground: #070910;
+  --sce-panel-border: #6e7177;
+  --sce-bar-h: 112px;
+}
+html[data-theme="light"] body.page-case-study.page-sce {
+  --sce-edge: rgba(10, 12, 18, 0.44);
+  --sce-ring: #2F6BFF;
+  --sce-ground: #F5F8FF;
+  --sce-ink: #F5F8FF;
+  --sce-panel-ground: #f5f8ff;
+  --sce-panel-border: #8d9097;
+}
+
+/* ---------- Hero ---------- */
+body.page-case-study.page-sce .cs-sce-hero { padding-bottom: 0; padding-top: calc(var(--header-h) + 28px); }
+@media (min-width: 1200px) { body.page-case-study.page-sce .cs-sce-hero { padding-top: calc(var(--header-h) + 48px); } }
+body.page-case-study.page-sce .cs-sce-hero-fig { margin: 24px 0 0; }
+body.page-case-study.page-sce .cs-sce-hero-plate { position: relative; }
+body.page-case-study.page-sce .cs-sce-caption { margin-top: 14px; max-width: 64ch; }
+body.page-case-study.page-sce .cs-sce-intro { margin-top: var(--cs-block-gap); }
+
+body.page-case-study.page-sce .cs-sce-only-mobile { display: none; }
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-hero-fig { margin-top: 16px; }
+  body.page-case-study.page-sce .cs-sce-only-desktop { display: none; }
+  body.page-case-study.page-sce .cs-sce-only-mobile { display: inline; }
+}
+
+/* ---------- Captures and frames ---------- */
+body.page-case-study.page-sce .cs-sce-still,
+body.page-case-study.page-sce .cs-sce-stage-fig { margin: 0; }
+body.page-case-study.page-sce .cs-sce-frame {
+  position: relative;
+  outline: 1px solid var(--sce-edge);
+  outline-offset: 0;
+  background: var(--sce-white);
+}
+body.page-case-study.page-sce .cs-sce-frame picture { display: block; }
+body.page-case-study.page-sce .cs-sce-frame img.cs-sce-base,
+body.page-case-study.page-sce .cs-sce-frame picture > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+body.page-case-study.page-sce .cs-sce-frame-desktop picture > img { aspect-ratio: 1440 / 2204; }
+body.page-case-study.page-sce .cs-sce-frame-mobile picture > img { aspect-ratio: 375 / 2511; }
+body.page-case-study.page-sce .cs-sce-frame-mobile { display: none; }
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-frame-desktop { display: none; }
+  body.page-case-study.page-sce .cs-sce-frame-mobile { display: block; }
+}
+
+/* Overlay layers: transparent images stacked exactly over the still. */
+body.page-case-study.page-sce .cs-sce-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+body.page-case-study.page-sce .cs-sce-layer[data-layer="grid"] { z-index: 1; }
+body.page-case-study.page-sce .cs-sce-layer[data-layer="parts"] { z-index: 2; }
+body.page-case-study.page-sce .cs-sce-layer[data-layer="type"] { z-index: 3; }
+body.page-case-study.page-sce .cs-sce-layer.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+/* Draw-in: the layer is revealed from top to bottom over 420ms. */
+html.sce-js body.page-case-study.page-sce .cs-sce-stage .cs-sce-layer.is-on.is-drawing {
+  animation: cs-sce-draw 420ms var(--sce-ease) both;
+}
+html.sce-js body.page-case-study.page-sce .cs-sce-stage .cs-sce-layer.is-leaving {
+  opacity: 0;
+  visibility: visible;
+  transition: opacity 140ms var(--sce-exit), visibility 0s linear 140ms;
+}
+@keyframes cs-sce-draw {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* ---------- The anchor ---------- */
+
+
+
+
+
+
+/* ---------- Anatomy of a Page ---------- */
+/* No JS: controls hidden, static plates shown. */
+body.page-case-study.page-sce .cs-sce-widget { display: none; }
+html.sce-js body.page-case-study.page-sce .cs-sce-widget { display: block; }
+html.sce-js body.page-case-study.page-sce .cs-sce-static { display: none; }
+
+body.page-case-study.page-sce .cs-sce-bar {
+  position: sticky;
+  top: 64px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 10px 0;
+  margin: 0 0 16px;
+  background: var(--sce-ground);
+  /* Solid fill plus a solid shadow upward closes the gap under the fixed header. */
+  box-shadow: 0 -24px 0 0 var(--sce-ground);
+  border-bottom: 1px solid var(--cs-rule);
+}
+html[data-theme="light"] body.page-case-study.page-sce .cs-sce-bar { background: var(--sce-ground); box-shadow: 0 -24px 0 0 var(--sce-ground); }
+body.page-case-study.page-sce .cs-sce-layers {
+  display: flex;
+  gap: 8px;
+}
+body.page-case-study.page-sce .cs-sce-layer-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 112px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--cs-rule-strong, var(--cs-rule));
+  border-radius: 0;
+  background: transparent;
+  color: var(--cs-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+body.page-case-study.page-sce .cs-sce-check { display: none; font-size: 13px; }
+body.page-case-study.page-sce .cs-sce-layer-btn[aria-pressed="true"] {
+  background: var(--cs-text);
+  border-color: var(--cs-text);
+  color: var(--sce-ink);
+}
+html[data-theme="light"] body.page-case-study.page-sce .cs-sce-layer-btn[aria-pressed="true"] { color: var(--sce-ink); }
+body.page-case-study.page-sce .cs-sce-layer-btn[aria-pressed="true"] .cs-sce-check { display: inline; }
+body.page-case-study.page-sce .cs-sce-layer-btn:focus-visible {
+  outline: 2px solid var(--sce-ring);
+  outline-offset: 3px;
+}
+body.page-case-study.page-sce .cs-sce-live {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--cs-text-2);
+}
+/* 768-823px: the longest live line ("Showing: grid, type and parts") no longer fits
+   beside the buttons and drops to a second row, growing the bar. Keep the live line
+   on its own row across that range so the bar height does not change with the layers. */
+@media (min-width: 768px) and (max-width: 823px) {
+  body.page-case-study.page-sce .cs-sce-bar { flex-direction: column; align-items: flex-start; }
+}
+body.page-case-study.page-sce .cs-sce-instruction {
+  margin: 0 0 20px;
+  color: var(--cs-text-2);
+  font-size: 15px;
+}
+body.page-case-study.page-sce .cs-sce-stage-fig .cs-sce-stage { scroll-margin-top: calc(var(--header-h) + var(--sce-bar-h)); }
+body.page-case-study.page-sce .cs-sce-layer-btn { scroll-margin-top: calc(var(--header-h) + 16px); }
+@media (min-width: 1200px) {
+  body.page-case-study.page-sce .cs-sce-stage-fig .cs-sce-frame-desktop { width: 860px; max-width: 100%; }
+}
+
+body.page-case-study.page-sce .cs-sce-static-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+}
+
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-layers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+  body.page-case-study.page-sce .cs-sce-layer-btn { min-width: 0; padding: 0 6px; }
+  body.page-case-study.page-sce .cs-sce-bar { gap: 8px; }
+  body.page-case-study.page-sce .cs-sce-live { min-height: 20px; }
+  body.page-case-study.page-sce .cs-sce-static-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  
+  
+  
+}
+
+/* ---------- Desktop to pocket ---------- */
+
+
+
+
+
+
+/* ---------- One set of parts ---------- */
+
+/* ---------- Outcome ---------- */
+body.page-case-study.page-sce .cs-sce-status { margin: 20px 0 0; }
+body.page-case-study.page-sce .cs-sce-status span {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--cs-rule-strong, var(--cs-rule));
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cs-text);
+}
+body.page-case-study.page-sce .cs-sce-outcome .cs-quiet-link { margin-top: 20px; }
+body.page-case-study.page-sce .cs-sce-attribution {
+  margin: 32px 0 0;
+  max-width: 64ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cs-muted);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.page-case-study.page-sce .cs-sce-layer,
+  body.page-case-study.page-sce .cs-sce-stage .cs-sce-layer.is-on.is-drawing,
+  body.page-case-study.page-sce .cs-sce-stage .cs-sce-layer.is-leaving {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Height trim toward Carson's targets ---------- */
+body.page-case-study.page-sce .cs-sce-chapter { margin-top: 112px; }
+body.page-case-study.page-sce .cs-sce-intro { margin-top: 64px; }
+body.page-case-study.page-sce .cs-closing { margin-top: 112px; }
+@media (min-width: 1200px) {
+  body.page-case-study.page-sce .cs-sce-chapter { margin-top: 128px; }
+  body.page-case-study.page-sce .cs-sce-intro { margin-top: 72px; }
+  body.page-case-study.page-sce .cs-closing { margin-top: 128px; }
+  /* One chapter gap (Outcome) trimmed from 128px to 120px to meet the 10,750px height target. */
+  body.page-case-study.page-sce #outcome.cs-sce-chapter { margin-top: 120px; }
+}
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-chapter { margin-top: 64px; }
+  body.page-case-study.page-sce .cs-sce-intro { margin-top: 48px; }
+  body.page-case-study.page-sce .cs-closing { margin-top: 64px; }
+  
+}
+
+/* ---------- Specimens (Pixel) ---------- */
+body.page-case-study.page-sce .cs-sce-specimen { margin: 0; }
+body.page-case-study.page-sce .cs-sce-specimen picture { display: block; }
+body.page-case-study.page-sce .cs-sce-specimen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Ratio comes from the loaded file, so a replaced plate with a new height needs no CSS change.
+     The fallback ratio reserves the desktop type-and-colour box before a lazy plate loads.
+     aspect-ratio: auto alone ignores the width/height attributes, so the box would be 0 tall until load. */
+  aspect-ratio: auto 2400 / 1760;
+  outline: 1px solid var(--sce-edge);
+}
+body.page-case-study.page-sce .cs-sce-specimen-wrap { margin-top: 40px; }
+body.page-case-study.page-sce .cs-sce-specimen-parts img { aspect-ratio: auto 2400 / 2040; }
+
+/* ---------- Anchor band and cards band (Pixel crops) ---------- */
+
+
+
+
+body.page-case-study.page-sce .cs-sce-specimen-wrap { margin-top: 40px; }
+
+
+@media (max-width: 767px) {
+  
+  /* 390 is over the height target, so the mobile cards band shows the desktop
+     strip plus the first 3 stacked cards only (cut at row 1516 of 2341). */
+  
+  
+  /* Mobile type-and-colour plate is 1170x3890; reserve that box before it loads. */
+  body.page-case-study.page-sce .cs-sce-specimen img { aspect-ratio: auto 1170 / 3890; }
+}
+/* Overflow clips at the padding edge, so clip the cards image itself at the crop row (1516 of 2341)
+   to keep the 4th stacked card out of the added bottom padding. */
+
+
+
+/* ---------- Follow-up: parts specimen off below 768px, panel padding on the mobile cards crop ---------- */
+@media (max-width: 767px) {
+  /* Hidden figure with loading="lazy" and no mobile source: nothing is requested at mobile widths. */
+  body.page-case-study.page-sce .cs-sce-specimen-wrap { display: none; }
+
+  /* Bottom padding for the cropped panel, drawn under the cut at row 1516 (no recrop).
+     Panel spans x 254-915 of 1170 with a 1px border and ends 26px below the card edge;
+     the capture then has 47px of ground below the panel. */
+  
+  
+}
+
+/* ---------- Hero crop pair (Carson; crop rows from Pixel) ---------- */
+/* cqw on the plate itself would resolve against an outer container, so the query container is the wrap. */
+body.page-case-study.page-sce #hero-stage .cs-wrap { container-type: inline-size; }
+body.page-case-study.page-sce .cs-sce-hero-plate {
+  position: relative;
+  --sce-hs: min(1, calc(100cqw / 1174px));
+  height: calc(806.76px * var(--sce-hs));
+  overflow: hidden;
+}
+body.page-case-study.page-sce .cs-sce-hero-pair {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(48px * var(--sce-hs));
+  padding-top: calc(64px * var(--sce-hs));
+  height: 100%;
+}
+body.page-case-study.page-sce .cs-sce-hero-shot {
+  position: relative;
+  flex: none;
+  /* The pair's percentage base is its content box, which already excludes the top padding. */
+  align-self: stretch;
+  overflow: hidden;
+  outline: 1px solid var(--sce-edge);
+  outline-offset: -1px;
+  background: var(--sce-white);
+}
+body.page-case-study.page-sce .cs-sce-hero-shot picture { display: block; }
+body.page-case-study.page-sce .cs-sce-hero-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+body.page-case-study.page-sce .cs-sce-hero-shot-desktop { width: calc(892.8px * var(--sce-hs)); }
+body.page-case-study.page-sce .cs-sce-hero-shot-desktop img { aspect-ratio: 1440 / 2204; }
+body.page-case-study.page-sce .cs-sce-hero-shot-mobile { width: calc(232.5px * var(--sce-hs)); }
+body.page-case-study.page-sce .cs-sce-hero-shot-mobile img { aspect-ratio: 375 / 2511; }
+/* 1px by 12px tick on each bottom crop edge */
+body.page-case-study.page-sce .cs-sce-hero-shot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 12px;
+  margin-left: -0.5px;
+  background: var(--sce-anno);
+}
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-hero-plate {
+    --sce-hs: 1;
+    height: 519px;
+  }
+  body.page-case-study.page-sce .cs-sce-hero-pair {
+    gap: 0;
+    padding-top: 24px;
+  }
+  body.page-case-study.page-sce .cs-sce-hero-shot-desktop { display: none; }
+  body.page-case-study.page-sce .cs-sce-hero-shot-mobile {
+    width: min(318.75px, 100%);
+    align-self: stretch;
+  }
+
+  /* ---------- Anchor below 768: band hidden, callouts full width ---------- */
+  
+  
+  
+  
+  
+}
+
+
+
+/* Anchor callouts: the name and description share one grid cell, so the text fills the rest of the row. */
+
+
+/* Visit SCE.com: at least a 44px tap target. */
+body.page-case-study.page-sce .cs-sce-outcome .cs-quiet-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 0;
+}
+
+/* ---------- One system, many pages ---------- */
+/* Neutral block standing in for the sidebar template until its filled image arrives. */
+
+
+/* Beat 1, desktop: plate at 1:1 (900x753) with the annotation rail in the right margin. */
+body.page-case-study.page-sce .cs-sce-sys1-desktop {
+  --sce-plate-w: min(900px, calc(100cqw - 300px));
+  position: relative;
+  container-type: inline-size;
+}
+body.page-case-study.page-sce .cs-sce-sys1-anno {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+body.page-case-study.page-sce .cs-sce-sys1-rail {
+  position: absolute;
+  top: 19.92%;
+  height: 74.77%;
+  width: 1px;
+  background: var(--sce-anno);
+  transform-origin: top center;
+}
+body.page-case-study.page-sce .cs-sce-sys1-rail-main { left: calc(var(--sce-plate-w) * 100 / 900); }
+body.page-case-study.page-sce .cs-sce-sys1-rail-side { left: calc(var(--sce-plate-w) * 577 / 900); }
+body.page-case-study.page-sce .cs-sce-sys1-leader {
+  position: absolute;
+  top: var(--y);
+  left: calc(var(--sce-plate-w) * var(--x) / 100%);
+  right: calc(100% - var(--sce-plate-w) - 16px);
+  height: 1px;
+  background: var(--sce-anno);
+}
+body.page-case-study.page-sce .cs-sce-sys1-label {
+  position: absolute;
+  top: var(--y);
+  left: calc(var(--sce-plate-w) + 24px);
+  right: 0;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sce-anno);
+}
+body.page-case-study.page-sce .cs-sce-sys1-mobile { display: none; }
+
+/* Beat 2: 4 x 2 family, tiles about 300px wide, cropped at 460px. */
+body.page-case-study.page-sce .cs-sce-family { margin-top: var(--cs-block-gap); }
+body.page-case-study.page-sce .cs-sce-swipe { display: none; }
+body.page-case-study.page-sce .cs-sce-family-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+}
+body.page-case-study.page-sce .cs-sce-family-row + .cs-sce-family-row { margin-top: 40px; }
+body.page-case-study.page-sce .cs-sce-tile { margin: 0; min-width: 0; }
+/* Band bottoms: landing pages (T02-T04) sit at 20% of the tile width, the rest at 16.667%.
+   Offset the later templates so every band bottom lands on the landing-page line. */
+body.page-case-study.page-sce .cs-sce-tile-crop {
+  position: relative;
+  overflow: hidden;
+  background: var(--sce-white);
+  outline: 1px solid var(--sce-edge);
+  outline-offset: -1px;
+  aspect-ratio: 300 / 460;
+}
+body.page-case-study.page-sce .cs-sce-tile-sidebar .cs-sce-tile-crop {
+  outline: 2px solid var(--sce-anno);
+  outline-offset: -2px;
+}
+body.page-case-study.page-sce .cs-sce-tile-crop picture,
+body.page-case-study.page-sce .cs-sce-tile-crop img { display: block; width: 100%; height: auto; }
+
+
+body.page-case-study.page-sce .cs-sce-tile-crop::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 12px;
+  margin-left: -0.5px;
+  background: var(--sce-anno);
+  z-index: 2;
+}
+body.page-case-study.page-sce .cs-sce-tile-label {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-text-2);
+}
+body.page-case-study.page-sce .cs-sce-family-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--sce-anno);
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: left center;
+}
+/* Rule sits on the landing band bottom: 20% of the tile width. Tile = (row - 3 gaps) / 4. */
+body.page-case-study.page-sce .cs-sce-family-row { container-type: inline-size; }
+body.page-case-study.page-sce .cs-sce-family-rule { top: calc((100cqw - 72px) / 4 * var(--sce-band-line-d)); }
+
+/* Motion. Only when JS runs and motion is allowed; otherwise everything is visible. */
+@media (prefers-reduced-motion: no-preference) {
+  html.sce-js body.page-case-study.page-sce .cs-sce-sys1.cs-sce-motion:not(.is-in) .cs-sce-sys1-rail,
+  html.sce-js body.page-case-study.page-sce .cs-sce-sys1.cs-sce-motion:not(.is-in) .cs-sce-sys1-leader,
+  html.sce-js body.page-case-study.page-sce .cs-sce-sys1.cs-sce-motion:not(.is-in) .cs-sce-sys1-label,
+  html.sce-js body.page-case-study.page-sce .cs-sce-sys1.cs-sce-motion:not(.is-in) .cs-sce-sys1-strip {
+    opacity: 0;
+  }
+  html.sce-js body.page-case-study.page-sce .cs-sce-sys1.cs-sce-motion.is-in .cs-sce-sys1-rail {
+    animation: cs-sce-rail 420ms var(--sce-ease) both;
+  }
+  html.sce-js body.page-case-study.page-sce .cs-sce-sys1.cs-sce-motion.is-in .cs-sce-sys1-leader,
+  html.sce-js body.page-case-study.page-sce .cs-sce-sys1.cs-sce-motion.is-in .cs-sce-sys1-label,
+  html.sce-js body.page-case-study.page-sce .cs-sce-sys1.cs-sce-motion.is-in .cs-sce-sys1-strip {
+    animation: cs-sce-fadein 240ms ease 420ms both;
+  }
+  html.sce-js body.page-case-study.page-sce .cs-sce-family.cs-sce-motion:not(.is-in) .cs-sce-tile,
+  html.sce-js body.page-case-study.page-sce .cs-sce-family.cs-sce-motion:not(.is-in) .cs-sce-family-rule {
+    opacity: 0;
+  }
+  html.sce-js body.page-case-study.page-sce .cs-sce-family.cs-sce-motion.is-in .cs-sce-tile {
+    animation: cs-sce-fadein 360ms var(--sce-ease) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+  html.sce-js body.page-case-study.page-sce .cs-sce-family.cs-sce-motion.is-in .cs-sce-family-rule {
+    animation: cs-sce-rule 300ms var(--sce-ease) both;
+    animation-delay: 600ms;
+  }
+}
+@keyframes cs-sce-rail {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes cs-sce-fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cs-sce-rule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-sys1-desktop { display: none; }
+  body.page-case-study.page-sce .cs-sce-sys1-mobile { display: block; }
+  body.page-case-study.page-sce .cs-sce-sys1-strip {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sce-anno);
+  }
+  body.page-case-study.page-sce .cs-sce-sys1-strip li { display: flex; gap: 10px; align-items: baseline; }
+
+  /* Family: horizontal scroll-snap row. 20px start inset, 220px tiles, next tile peeks 24px. */
+  body.page-case-study.page-sce .cs-sce-swipe {
+    display: block;
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cs-text-2);
+  }
+  body.page-case-study.page-sce .cs-sce-family-track {
+    display: flex;
+    gap: calc(100vw - 264px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -20px;
+    padding: 4px 20px 8px;
+    scroll-padding-inline: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  body.page-case-study.page-sce .cs-sce-family-track::-webkit-scrollbar { display: none; }
+  body.page-case-study.page-sce .cs-sce-family-row { display: contents; }
+  /* Shared band line on mobile: 176/375 of the 220px tile = 103.25px below the tile top. */
+  body.page-case-study.page-sce .cs-sce-family-track { position: relative; }
+  body.page-case-study.page-sce .cs-sce-tile-crop::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: calc(-1 * (100vw - 264px));
+    top: 103.25px;
+    height: 1px;
+    background: var(--sce-anno);
+    z-index: 3;
+    pointer-events: none;
+  }
+  body.page-case-study.page-sce .cs-sce-tile{
+    flex: 0 0 220px;
+    width: 220px;
+    margin-top: 0;
+    scroll-snap-align: start;
+  }
+  body.page-case-study.page-sce .cs-sce-tile-crop { aspect-ratio: 220 / 360; }
+  
+  
+  body.page-case-study.page-sce .cs-sce-family-track:focus-visible {
+    outline: 2px solid var(--sce-ring);
+    outline-offset: 3px;
+  }
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-family-track:focus-visible {
+    outline-color: var(--sce-ring);
+  }
+}
+
+/* ---------- B: the sidebar, close up (slot until Pixel's close-up crops arrive) ---------- */
+body.page-case-study.page-sce .cs-sce-close { margin-top: var(--cs-block-gap); }
+body.page-case-study.page-sce .cs-sce-close-plate {
+  width: var(--sce-plate-w);
+  aspect-ratio: 900 / 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail { top: 0; height: 100%; }
+body.page-case-study.page-sce .cs-sce-close-mplate {
+  width: 319px;
+  max-width: 100%;
+  margin-inline: auto;
+  aspect-ratio: 375 / 420;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-strip {
+  margin: 16px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sce-anno);
+}
+
+/* ---------- Family grid: aligned frames, bands aligned by shifting the image inside its frame ---------- */
+/* Per-tile data lives on each figure: --sce-band-d / --sce-band-m = band bottom as a fraction of the image width.
+   The shared line is the detail-page band bottom; landing tiles shift up, losing part of their header. */
+body.page-case-study.page-sce .cs-sce-family {
+  --sce-band-line-d: 0.166667;
+  --sce-band-line-m: 0.405333;
+}
+body.page-case-study.page-sce .cs-sce-tile { margin-top: 0; }
+body.page-case-study.page-sce .cs-sce-tile-crop > picture{
+  margin-top: calc((var(--sce-band-line-d) - var(--sce-band-d)) * 100%);
+}
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-tile-crop > picture{
+    margin-top: calc((var(--sce-band-line-m) - var(--sce-band-m)) * 100%);
+  }
+  /* Rule on the shared line: 152/375 of the 220px tile. */
+  body.page-case-study.page-sce .cs-sce-tile-crop::before { top: calc(220px * var(--sce-band-line-m)); }
+}
+
+/* ---------- B: Pixel's close-up crops in the slot ---------- */
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-desktop { --sce-plate-w: min(704px, calc(100cqw - 300px)); }
+body.page-case-study.page-sce .cs-sce-close-plate { aspect-ratio: var(--sce-cb-w) / var(--sce-cb-h); display: block; }
+body.page-case-study.page-sce .cs-sce-close-plate img,
+body.page-case-study.page-sce .cs-sce-close-mplate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: 1px solid var(--sce-edge);
+  outline-offset: -1px;
+}
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail-main { left: calc(var(--sce-plate-w) * var(--sce-cb-rail-main) / var(--sce-cb-w)); }
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail-side { left: calc(var(--sce-plate-w) * var(--sce-cb-rail-side) / var(--sce-cb-w)); }
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-close-mplate { aspect-ratio: var(--sce-cb-mw) / var(--sce-cb-mh); display: block; }
+}
+
+/* ---------- Tighten: type/colour specimen and parts specimen in one section ---------- */
+body.page-case-study.page-sce .cs-sce-parts-pair { margin-top: 40px; }
+/* 768 and up: one plate per row at the full content width, type and colour first, parts second,
+   so the labels inside the plates stay readable. Below 768 the mobile type plate shows alone, as before. */
+@media (min-width: 768px) {
+  body.page-case-study.page-sce .cs-sce-parts-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+  body.page-case-study.page-sce .cs-sce-parts-pair .cs-sce-specimen-wrap { margin-top: 0; }
+}
+
+/* ---------- B mobile: the one label sits on the stacked sidebar card, on its photo just above the panel (panel top at row 166 of 296) ---------- */
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-mobile { position: relative; }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-strip {
+    position: absolute;
+    top: calc(319px * 112 / 375);
+    max-width: calc(319px * 300 / 375);
+    left: calc(50% - 319px / 2 + 319px * 30 / 375);
+    margin: 0;
+    padding: 3px 6px;
+    background: var(--sce-photo-scrim);
+    color: var(--sce-anno-on-photo);
+  }
+}
+
+/* ---------- B review fix (Carson, 10:36 PM): 8-column plate, crop above the body paragraph, rails and margin labels ---------- */
+/* Crop, rails, label rows and the mobile tick all read the --sce-cb-* numbers on the close-up figure in index.html. */
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-desktop {
+  --sce-plate-w: calc((100cqw - 11 * 24px) / 12 * 8 + 7 * 24px);
+}
+body.page-case-study.page-sce .cs-sce-close-plate {
+  aspect-ratio: var(--sce-cb-w) / var(--sce-cb-crop);
+  display: block;
+  overflow: hidden;
+}
+body.page-case-study.page-sce .cs-sce-close-plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--sce-cb-w) / var(--sce-cb-h);
+  object-fit: cover;
+  object-position: top;
+}
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail { background: var(--sce-anno); width: 1px; top: 0; height: 100%; }
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail-main { left: calc(var(--sce-plate-w) * var(--sce-cb-rail-main) / var(--sce-cb-w)); }
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail-side { left: calc(var(--sce-plate-w) * var(--sce-cb-rail-side) / var(--sce-cb-w)); }
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-leader {
+  background: var(--sce-anno);
+  left: var(--sce-plate-w);
+  right: calc(100% - ((100cqw - 11 * 24px) / 12 * 8 + 8 * 24px) + 8px);
+}
+body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-label {
+  left: calc((100cqw - 11 * 24px) / 12 * 8 + 8 * 24px);
+  color: var(--sce-anno);
+}
+
+/* ---------- B mobile review fix: label below the plate as a mono line, numbered tick on the card edge ---------- */
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-mobile { position: relative; }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-strip {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 319px;
+    max-width: 100%;
+    margin: 16px auto 0;
+    padding: 0;
+    background: none;
+    color: var(--sce-anno);
+  }
+  body.page-case-study.page-sce .cs-sce-close-num,
+  body.page-case-study.page-sce .cs-sce-close-tick {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--sce-anno);
+    color: var(--sce-white);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+  }
+  /* Card left edge at x 13 of 375; card runs rows 166-280 of 296. Tick centred on that edge. */
+  body.page-case-study.page-sce .cs-sce-close-tick {
+    position: absolute;
+    display: block;
+    left: calc(50% - min(319px, 100%) / 2 + min(319px, 100%) * var(--sce-cb-tick-x) / var(--sce-cb-mw) - 9px);
+    top: calc(min(319px, 100%) * var(--sce-cb-tick-y) / var(--sce-cb-mw) - 9px);
+  }
+}
+@media (min-width: 768px) {
+  body.page-case-study.page-sce .cs-sce-close-tick { display: none; }
+}
+
+/* ---------- B review fix 2 (Carson, 10:57 PM): brackets above each column, section-title label under the title, crop extended to show the CONTACT SCE button ---------- */
+/* Desktop only (>=768). All positions read the --sce-cb-* numbers on the close-up figure. Mobile is untouched. */
+@media (min-width: 768px) {
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-desktop {
+    --sce-cb-anno: var(--sce-anno);
+    --sce-cb-head: 40px;
+    padding-top: var(--sce-cb-head);
+  }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail {
+    top: calc(var(--sce-cb-head) - 12px);
+    height: 6px;
+    width: auto;
+    background: none;
+    border-top: 1px solid var(--sce-cb-anno);
+    border-left: 1px solid var(--sce-cb-anno);
+    border-right: 1px solid var(--sce-cb-anno);
+    box-sizing: border-box;
+  }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail-main {
+    left: 0;
+    width: calc(var(--sce-plate-w) * var(--sce-cb-main-r) / var(--sce-cb-w));
+  }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-rail-side {
+    left: calc(var(--sce-plate-w) * var(--sce-cb-side-l) / var(--sce-cb-w));
+    width: calc(var(--sce-plate-w) * (var(--sce-cb-side-r) - var(--sce-cb-side-l)) / var(--sce-cb-w));
+  }
+  /* Column labels sit above their brackets, centred on the column. DOM order: section title, main column, sidebar. */
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-label {
+    top: 0;
+    right: auto;
+    transform: none;
+    white-space: nowrap;
+    color: var(--sce-cb-anno);
+  }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-label:nth-of-type(7) {
+    left: calc(var(--sce-plate-w) * var(--sce-cb-main-r) / var(--sce-cb-w) / 2);
+    transform: translateX(-50%);
+  }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-label:nth-of-type(8) {
+    left: calc(var(--sce-plate-w) * (var(--sce-cb-side-l) + var(--sce-cb-side-r)) / 2 / var(--sce-cb-w));
+    transform: translateX(-50%);
+  }
+  /* Section title: in the masked strip under the left column's title, 8px leader up to the yellow tick. */
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-label:nth-of-type(6) {
+    left: calc(var(--sce-plate-w) * var(--sce-cb-title-x) / var(--sce-cb-w));
+    top: calc(var(--sce-cb-head) + var(--sce-plate-w) * var(--sce-cb-tick-bot) / var(--sce-cb-w) + 8px + 5px);
+  }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-leader { display: none; }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-leader:nth-of-type(3) {
+    display: block;
+    width: 1px;
+    height: 8px;
+    right: auto;
+    background: var(--sce-cb-anno);
+    left: calc(var(--sce-plate-w) * var(--sce-cb-tickmark-x) / var(--sce-cb-w));
+    top: calc(var(--sce-cb-head) + var(--sce-plate-w) * var(--sce-cb-tick-bot) / var(--sce-cb-w) + 1px);
+  }
+  /* Left column masked from --sce-cb-mask-y down, so the extended crop never shows the body paragraph. */
+  body.page-case-study.page-sce .cs-sce-close-plate { position: relative; }
+  body.page-case-study.page-sce .cs-sce-close-plate::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: calc(100% * var(--sce-cb-main-r) / var(--sce-cb-w));
+    top: calc(100% * var(--sce-cb-mask-y) / var(--sce-cb-crop));
+    background: var(--sce-white);
+  }
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-desktop { --sce-cb-anno: var(--sce-anno-dark); }
+  /* The section-title label sits on the white plate, so it keeps #1D4ED8 in dark mode (6.7:1 on white). */
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-label:nth-of-type(6) { color: var(--sce-anno); }
+}
+/* Dark mode: family-grid band rule and the tile drop ticks in #8FB4FF. */
+html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-family-rule,
+html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-tile-crop::after,
+html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-tile-crop::before {
+  background: var(--sce-anno-dark);
+}
+
+/* ---------- Dark mode: family-grid band rule splits colour, #1D4ED8 across the tile images, #8FB4FF in the gaps, one continuous line ---------- */
+@media (min-width: 768px) {
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-family-rule {
+    --sce-rule-tile: calc((100% - 72px) / 4);
+    --sce-rule-step: calc((100% + 24px) / 4);
+    background: repeating-linear-gradient(to right,
+      var(--sce-anno) 0 var(--sce-rule-tile),
+      var(--sce-anno-dark) var(--sce-rule-tile) var(--sce-rule-step));
+  }
+}
+@media (max-width: 767px) {
+  /* The per-tile ::before line is clipped at the crop edge, so on the swipe track the dark-mode line is drawn by the tiles,
+     which do not clip: 220px of var(--sce-anno) over the tile, then var(--sce-anno-dark) across the gap to the next tile. */
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-tile { position: relative; }
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-tile::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: calc(100vw - 44px);
+    top: calc(220px * var(--sce-band-line-m));
+    height: 1px;
+    background: linear-gradient(to right, var(--sce-anno) 0 220px, var(--sce-anno-dark) 220px 100%);
+    z-index: 3;
+    pointer-events: none;
+  }
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-tile-crop::before { display: none; }
+}
+
+/* ---------- Carson fixes (11:55 PM) ---------- */
+/* 1. Close-up B: brackets draw across, not down, so the end ticks are never clipped mid-animation. */
+@media (prefers-reduced-motion: no-preference) {
+  html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in .cs-sce-sys1-rail {
+    animation-name: cs-sce-bracket;
+  }
+}
+@keyframes cs-sce-bracket {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+/* Final state is explicit: once triggered, labels, brackets and leaders are fully visible. */
+html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in .cs-sce-sys1-rail,
+html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in .cs-sce-sys1-leader,
+html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in .cs-sce-sys1-label {
+  opacity: 1;
+}
+/* 1b. 1024 and up: the chapter paragraph moves into the 4-column margin beside close-up B, top-aligned with the plate. */
+@media (min-width: 1024px) {
+  body.page-case-study.page-sce .cs-sce-system .cs-wrap { position: relative; }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-close-plate { anchor-name: --sce-b-plate; }
+  body.page-case-study.page-sce .cs-sce-system-note {
+    position: absolute;
+    top: anchor(--sce-b-plate top);
+    left: calc(anchor(--sce-b-plate right) + 24px);
+    width: calc((100% - 11 * 24px) / 12 * 4 + 3 * 24px);
+    margin: 0;
+  }
+  body.page-case-study.page-sce .cs-sce-system-note .cs-body { margin-top: 0; }
+}
+
+/* 3. Desktop grid: each row ends at the bottom of its shortest page (1 column in row 1, Sidebar in row 2). */
+@media (min-width: 768px) {
+  body.page-case-study.page-sce .cs-sce-family-row:nth-of-type(1) .cs-sce-tile-crop { aspect-ratio: 310 / 331.3; }
+  body.page-case-study.page-sce .cs-sce-family-row:nth-of-type(2) .cs-sce-tile-crop { aspect-ratio: 310 / 259.6; }
+}
+
+/* 2. Mobile swipe row: 16px gap, 24px peek, no continuous rule, uncropped tops, 12px tick at each band bottom. */
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-family-track { gap: 16px; }
+  body.page-case-study.page-sce .cs-sce-tile{
+    flex: 0 0 calc(100vw - 60px);
+    width: calc(100vw - 60px);
+  }
+  body.page-case-study.page-sce .cs-sce-tile-crop { aspect-ratio: auto; --sce-tile-w: calc(100vw - 60px); }
+  body.page-case-study.page-sce .cs-sce-tile-crop > picture{ margin-top: 0; }
+  body.page-case-study.page-sce .cs-sce-tile-crop::before,
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-tile::before { display: none; }
+  body.page-case-study.page-sce .cs-sce-tile-crop::after {
+    left: 0;
+    bottom: auto;
+    top: calc(var(--sce-tile-w) * var(--sce-band-m) - 0.5px);
+    width: 12px;
+    height: 1px;
+    margin-left: 0;
+    background: var(--sce-anno);
+  }
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-tile-crop::after { background: var(--sce-anno); }
+}
+
+@media (max-width: 767px) {
+  /* The continuous band rule belongs to the desktop grid; mobile cards use their own 12px ticks. */
+  body.page-case-study.page-sce .cs-sce-family-rule { display: none; }
+}
+
+/* ---------- Dec 31 pass: mobile desktop-layout crops, purpose lines, mobile close-up re-crop ---------- */
+body.page-case-study.page-sce .cs-sce-tile-purpose {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--cs-text-2);
+}
+@media (max-width: 767px) {
+  /* Card width leaves a 64px peek: 20px left inset + card + 16px gap + 64px. */
+  body.page-case-study.page-sce .cs-sce-tile{
+    flex: 0 0 calc(100vw - 100px);
+    width: calc(100vw - 100px);
+  }
+  /* Each card shows the desktop layout, full page width, from the top down to 1.10x the page width. */
+  body.page-case-study.page-sce .cs-sce-tile-crop {
+    aspect-ratio: 1 / 1.1;
+    --sce-tile-w: calc(100vw - 100px);
+    overflow: hidden;
+  }
+  body.page-case-study.page-sce .cs-sce-tile-crop > picture { display: block; margin-top: 0; }
+  /* Band tick at each tile's own desktop band bottom, scaled to the card width. */
+  body.page-case-study.page-sce .cs-sce-tile-crop::after {
+    top: calc(var(--sce-tile-w) * var(--sce-band-d) - 0.5px);
+  }
+  /* Last card stops 20px from the right edge, same in dark and light. */
+  /* Pages shorter than the window (1 column, 2 column, Sidebar) end at their own footer: no blank below. */
+  body.page-case-study.page-sce .cs-sce-family-row:nth-of-type(1) .cs-sce-tile:nth-of-type(4) .cs-sce-tile-crop { aspect-ratio: 900 / 961; }
+  body.page-case-study.page-sce .cs-sce-family-row:nth-of-type(2) .cs-sce-tile:nth-of-type(1) .cs-sce-tile-crop { aspect-ratio: 900 / 947; }
+  body.page-case-study.page-sce .cs-sce-tile-sidebar .cs-sce-tile-crop { aspect-ratio: 900 / 753; }
+
+  /* Mobile close-up: T09 mobile-filled (375x1335), rows 760 to 1228.
+     Main column text ends at row 896; the sidebar photo starts at row 920 and the card ends at row 1215. */
+  body.page-case-study.page-sce .cs-sce-close-mplate {
+    aspect-ratio: 375 / 468;
+    overflow: hidden;
+  }
+  body.page-case-study.page-sce .cs-sce-close-mplate img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 375 / 1335;
+    object-fit: fill;
+    margin-top: calc(-760 / 375 * 100%);
+  }
+}
+
+
+/* Dark mode: the mobile close-up mono label uses #8FB4FF on the dark ground (was #1D4ED8, under 4.5:1). */
+@media (max-width: 767px) {
+  html:not([data-theme="light"]) body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-strip { color: var(--sce-anno-dark); }
+}
+
+/* Close-up B final state: once the draw/fade has finished, drop the animations so full-page captures
+   (which can restart animations) always show labels, brackets and leaders fully visible. */
+html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in.sce-settled .cs-sce-sys1-rail,
+html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in.sce-settled .cs-sce-sys1-leader,
+html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in.sce-settled .cs-sce-sys1-label {
+  animation: none;
+  opacity: 1;
+  clip-path: none;
+}
+
+/* 768: the Section title label drops just past the close-up plate's bottom edge, so give the caption room below it. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body.page-case-study.page-sce .cs-sce-close > .cs-sce-caption { margin-top: 28px; }
+}
+
+/* 768 only: the Section title label crossed the close-up plate's bottom edge. Drop it so its top sits just below that edge, and lengthen the leader by the same 6px so the 4px gap to the label stays. */
+@media (min-width: 768px) and (max-width: 768px) {
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-label:nth-of-type(6) {
+    top: calc(var(--sce-cb-head) + var(--sce-plate-w) * var(--sce-cb-tick-bot) / var(--sce-cb-w) + 8px + 5px + 6px);
+  }
+  body.page-case-study.page-sce .cs-sce-close .cs-sce-sys1-leader:nth-of-type(3) {
+    height: 14px;
+  }
+}
