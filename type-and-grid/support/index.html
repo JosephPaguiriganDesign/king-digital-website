@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Type &amp; Grid Support | King Digital Inc.</title>
+  <meta name="description" content="Help and answers for Type &amp; Grid, the daily crossword word game for iPhone from King Digital Inc.">
+  <link rel="canonical" href="https://kingdigitalinc.com/type-and-grid/support">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="King Digital Inc.">
+  <meta property="og:title" content="Type &amp; Grid Support | King Digital Inc.">
+  <meta property="og:description" content="Help and answers for Type &amp; Grid, the daily crossword word game for iPhone from King Digital Inc.">
+  <meta property="og:url" content="https://kingdigitalinc.com/type-and-grid/support">
+  <meta property="og:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Type &amp; Grid Support | King Digital Inc.">
+  <meta name="twitter:description" content="Help and answers for Type &amp; Grid, the daily crossword word game for iPhone from King Digital Inc.">
+  <meta name="twitter:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20261227f">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("kd-theme") === "light" ? "light" : "dark";
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.style.backgroundColor = theme === "light" ? "#F5F8FF" : "#070910";
+        root.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.style.backgroundColor = "#070910";
+      }
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var backForward = nav && nav.type === "back_forward";
+        if (!backForward && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("kd-enter");
+        }
+      } catch (e) {}
+      window.setTimeout(function () {
+        var fadeRoot = document.documentElement;
+        if (fadeRoot.classList.contains("kd-leaving")) return;
+        fadeRoot.classList.add("kd-ready");
+      }, 1150);
+    })();
+  </script>
+  <style>
+    .legal .doc-intro { margin-top: 16px; padding: 16px 20px; border: 1px solid rgba(159, 176, 200, 0.28); border-left: 3px solid var(--on-dark-3); border-radius: 12px; }
+    .legal .toc { margin-top: 24px; }
+    .legal .toc ol { margin: 8px 0 0; padding-left: 22px; }
+    .legal .toc a, .legal a[href^="#"], .legal a[href^="/"], .legal a[href^="mailto:"], .legal a[href^="https://"] { text-decoration: underline; text-underline-offset: 3px; }
+    .legal .faq-group { margin-top: 32px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-3); }
+    .legal details { margin-top: 12px; max-width: 68ch; border-top: 1px solid rgba(159, 176, 200, 0.22); padding-top: 12px; }
+    .legal summary { cursor: pointer; font-weight: 600; color: var(--on-dark); min-height: 32px; }
+    .legal details .answer { padding-bottom: 4px; }
+    .legal ol, .legal ul { padding-left: 22px; margin-top: 12px; }
+    .legal code { font-family: var(--font-mono); font-size: 0.92em; }
+    html[data-theme="light"] .legal summary { color: #09090B; }
+    html[data-theme="light"] .legal .doc-intro { border-color: rgba(9, 9, 11, 0.18); border-left-color: rgba(9, 9, 11, 0.6); }
+  </style>
+</head>
+<body class="page-inner">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="crown-field" aria-hidden="true">
+    <canvas id="hero3d"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="grain"></div>
+  </div>
+  <header class="site-header">
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
+      <svg class="icon-menu" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path class="menu-line menu-line-a" d="M3 5h10"></path>
+        <path class="menu-line menu-line-b" d="M3 8h10"></path>
+        <path class="menu-line menu-line-c" d="M3 11h10"></path>
+      </svg>
+    </button>
+    <a class="brand" href="/" aria-label="King Digital, home"><span class="brand-king">King</span><span class="brand-digital">Digital</span></a>
+    <div class="header-tools">
+            <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+        <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.6 2.5A5.5 5.5 0 1 0 13.5 10.2 4.3 4.3 0 0 1 10.6 2.5Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="8" r="2.5"></circle>
+          <path d="M8 1.7v1.4M8 12.9v1.4M1.7 8h1.4M12.9 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"></path>
+        </svg>
+      </button>
+      <a class="mail-btn" href="/contact" aria-label="Contact King Digital">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.7" y="3.5" width="12.6" height="9" rx="1.3"></rect>
+        <path d="M2.3 4.4 8 8.7l5.7-4.3"></path>
+      </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="menu-sheet" id="menu-sheet" hidden>
+    <nav aria-label="Primary">
+      <a href="/work">Case Studies</a>
+      <a href="/work/varsity">Varsity</a>
+      <a href="/work#studio">Studio Apps</a>
+      <a href="/about">About</a>
+      <a href="/contact">Get in Touch</a>
+    </nav>
+    <div class="menu-cards" aria-label="Highlights">
+      <a class="menu-card" href="https://varsity.kingdigitalinc.com/tachs/" target="_blank" rel="noopener">
+        <img loading="eager" decoding="sync" src="/assets/verified/icons/varsity-icon.png" alt="" width="56" height="56">
+        <span>
+          <small>Now Live</small>
+          <strong>Varsity TACHS</strong>
+          <em>TACHS practice tests for New York Catholic high school admissions.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+      <a class="menu-card" href="/work/sce">
+        <span class="work-row-mark">
+          <img class="icon-on-dark" loading="eager" decoding="sync" src="/assets/verified/icons/sce-icon-dark.png" alt="" width="56" height="56">
+          <img class="icon-on-light" loading="eager" decoding="sync" src="/assets/verified/icons/sce-icon-light.png" alt="" width="56" height="56">
+        </span>
+        <span>
+          <small>Client Work</small>
+          <strong>SCE.com — Page Templates</strong>
+          <em>Public pages and page templates for Southern California Edison.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+      <a class="menu-card" href="/work/dropframe">
+        <img loading="eager" decoding="sync" src="/assets/verified/icons/dropframe-icon.png" alt="" width="56" height="56">
+        <span>
+          <small>In App Store Review</small>
+          <strong>Dropframe</strong>
+          <em>Photo cutouts placed into travel scenes, on iOS.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+    </div>
+  </div>
+  <main class="legal wrap" id="main">
+    <a class="back" href="/work/type-and-grid">← Back to Type &amp; Grid</a>
+    <h1 tabindex="-1">Type &amp; Grid Support</h1>
+    <p class="date">Help &amp; Contact</p>
+    <p>Type &amp; Grid is an iPhone app from King Digital Inc. Answers to common questions about Type &amp; Grid. Can’t find what you need? Email us and we’ll get back to you.</p>
+    <p><a class="btn" href="mailto:support@kingdigitalinc.com?subject=Type%20%26%20Grid%20Support">Email support</a> · <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a></p>
+
+      <h2 class="faq-group">Playing</h2>
+      <details id="how-to-play" open>
+        <summary>How do I play the Daily Crossword?</summary>
+        <div class="answer"><ol>
+          <li>Swipe the wheel, or tap letters and then the bar, to spell words.</li>
+          <li>Drag back to undo a letter. Clear the grid before par.</li>
+          <li>Every 3 bonus words earn +1 hint. Hints reveal one letter.</li>
+        </ol>
+        <p>Bonus words are real words you can spell from the wheel that aren’t on the grid. Each board has 6 or 7 letters on the wheel. A new Daily arrives at your local midnight, and everyone gets the same board on the same date. Open the menu by tapping the Daily stamp at the top of the screen; <strong>How to Play</strong> is there too.</p></div>
+      </details>
+      <details id="streak">
+        <summary>How does my streak work?</summary>
+        <div class="answer"><p>Your streak counts the Dailies you solve each day in a row. Solving today’s Daily keeps it going. The Home Screen widget shows today’s Daily number, your streak, and whether you’ve solved today.</p></div>
+      </details>
+      <details id="practice">
+        <summary>What are Practice Boards and the Daily Archive?</summary>
+        <div class="answer"><p>Practice Boards are extra boards you can play any time. The <strong>Starter</strong> pack has 3 free practice boards. The <strong>Daily Archive</strong> lets you play past Dailies. The full archive and the other practice boards are part of Type &amp; Grid Pro.</p></div>
+      </details>
+
+      <h2 class="faq-group">Race Friends &amp; Game Center</h2>
+      <details id="race">
+        <summary>How does Race Friends work?</summary>
+        <div class="answer"><p>After you finish a board, tap <strong>Race Friends</strong> on the result screen to share a spoiler-free result poster and a race link. When a friend who has Type &amp; Grid installed opens the link for today’s Daily, they play the same board with your time as the target, and their result shows whether they beat it, tied it, or fell short.</p><p>Race links only open for people who have the app installed.</p></div>
+      </details>
+      <details id="game-center">
+        <summary>How do Game Center friend leaderboards work?</summary>
+        <div class="answer"><p>Game Center is optional; you never need it to play. Open the menu and tap <strong>Connect Game Center</strong>, then sign in with Apple’s sign-in sheet. Once connected, the menu shows <strong>Friends Leaderboard</strong> (today’s Daily times, fastest first) and <strong>Streak Leaderboard</strong>. When you solve today’s Daily, your time and streak are sent to these leaderboards.</p><p>Use <strong>Add Friends</strong> to send Game Center friend requests. If you’re not seeing your friends, open the leaderboard and switch between Friends and Everyone at the top of Apple’s leaderboard screen. Social features such as adding friends are hidden for younger players or accounts where multiplayer gaming is restricted. You can manage Game Center in the Settings app.</p></div>
+      </details>
+
+      <h2 class="faq-group">Pro &amp; purchases</h2>
+      <details id="pro">
+        <summary>What does Type & Grid Pro include?</summary>
+        <div class="answer"><p>Pro is a one-time purchase. There is no subscription and there are no ads. Pro unlocks the full daily archive and all practice boards, and every print theme. Today’s Daily, Race Friends and the Starter practice boards are free.</p></div>
+      </details>
+      <details id="restore">
+        <summary>How do I restore my Pro purchase?</summary>
+        <div class="answer"><p>Pro is tied to the Apple Account you bought it with, and it supports Family Sharing. To restore it:</p><ol><li>Make sure your iPhone is signed in to the App Store with the Apple Account that bought Pro (or a Family Sharing member of that account).</li><li>Open the Type &amp; Grid menu and tap <strong>Restore Purchases</strong>. You can also open the Pro screen and tap <strong>Restore Purchases</strong>.</li><li>If asked, confirm with your Apple Account password.</li></ol><p>If Pro still doesn’t unlock, check your purchase history in the Settings app under your name › Media &amp; Purchases › Purchase History, then email us.</p></div>
+      </details>
+      <details id="refund">
+        <summary>How do I request a refund?</summary>
+        <div class="answer"><p>Apple handles App Store purchases and refunds. You can request a refund at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p></div>
+      </details>
+
+      <h2 class="faq-group">Sync &amp; data</h2>
+      <details id="icloud">
+        <summary>How does iCloud streak sync work across devices?</summary>
+        <div class="answer"><p>If you’re signed in to iCloud, Type &amp; Grid keeps your stats (solved Dailies, best times and streaks) in step across your iPhones signed in to the same Apple Account, using your own iCloud storage. The app syncs when it starts and when another device updates your stats, and it keeps the best result from each device. If iCloud isn’t available, your progress stays on your iPhone and the game works normally.</p><p>Progress on a board you haven’t finished, such as the words found so far, stays on the device you played it on.</p></div>
+      </details>
+      <details id="reset">
+        <summary>How do I reset my stats or delete my data?</summary>
+        <div class="answer"><p>Open the menu, tap <strong>Reset Stats</strong> and confirm. This clears your streak and solved history on that device and its copy in iCloud. Deleting the app removes the data stored on your iPhone. More detail is in the <a href="/type-and-grid/privacy/#delete">Privacy Policy</a>.</p></div>
+      </details>
+      <details id="reminder">
+        <summary>How do I set a daily reminder?</summary>
+        <div class="answer"><p>Open the menu and turn on <strong>Daily Reminder</strong>, then pick a time. iOS will ask for permission to send notifications the first time. After your first solved Daily, the result screen may also offer <strong>Remind Me Daily</strong>. If you solve today’s Daily before the reminder, that day’s reminder is skipped.</p></div>
+      </details>
+
+      <h2 class="faq-group">Problems</h2>
+      <details id="bug">
+        <summary>I found a bug or a word problem. How do I report it?</summary>
+        <div class="answer"><p>Email <a href="mailto:support@kingdigitalinc.com?subject=Type%20%26%20Grid%20Bug%20Report">support@kingdigitalinc.com</a> with:</p><ul><li>The Daily number (for example #042) or the practice board name.</li><li>The word or problem, and what you expected.</li><li>Your iPhone model and iOS version (Settings › General › About), and the app version shown at the bottom of the menu.</li><li>A screen recording or description of the steps, if you can.</li></ul></div>
+      </details>
+      <details id="price">
+        <summary>The Pro price won’t load.</summary>
+        <div class="answer"><p>If the Pro button says it couldn’t load the price, check your internet connection and tap <strong>Retry</strong>. App Store purchases need a connection, but playing does not.</p></div>
+      </details>
+
+      <h2 id="contact">Contact</h2>
+      <p>Type &amp; Grid is made by King Digital Inc. For help, feedback or privacy questions, email <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a>.</p>
+    <p><a href="/type-and-grid/privacy/">Type &amp; Grid Privacy Policy</a> · <a href="/work/type-and-grid">About Type &amp; Grid</a></p>
+    <p>King Digital Inc. · Los Angeles, CA</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+            <img class="footer-mark mark-on-dark" src="/assets/verified/icons/01A-mark-dark.svg" alt="" width="42" height="31">
+      <img class="footer-mark mark-on-light" src="/assets/verified/icons/01A-mark-light.svg" alt="" width="42" height="31">
+      <p>© 2026 King Digital Inc.</p>
+      <div>
+        <a href="https://varsity.kingdigitalinc.com">Varsity ↗</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+      <div>
+        <a href="mailto:hello@kingdigitalinc.com">hello@kingdigitalinc.com</a>
+        <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/hero3d.js" defer></script>
+  <script src="/app.js?v=20261227f" defer></script>
+
+</body>
+</html>
