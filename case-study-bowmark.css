@@ -618,3 +618,20 @@ html:not([data-theme="light"]) body.page-case-study.page-bowmark .cs-bm-edit-gri
 html:not([data-theme="light"]) body.page-case-study.page-bowmark .cs-bm-after:focus-visible {
   outline-color: #93C5FD;
 }
+
+/* Phones: let the last screen in each swipe row snap to the 20px gutter, and keep the previous screen out of the left gutter. */
+@media (max-width: 767px) {
+  body.page-case-study.page-bowmark .cs-bm-edit-grid,
+  body.page-case-study.page-bowmark .cs-bm-after {
+    gap: 24px;
+    scroll-padding-inline-start: 20px;
+  }
+  /* Two 264px screens, 20px start pad, 24px gap. Trailing pad = viewport - 284px. */
+  body.page-case-study.page-bowmark .cs-bm-edit-grid {
+    padding-inline-end: calc(100vw - 284px);
+  }
+  /* 264px + 264px + 300px widget, 20px start pad, two 24px gaps. Trailing pad = viewport - 320px. */
+  body.page-case-study.page-bowmark .cs-bm-after {
+    padding-inline-end: calc(100vw - 320px);
+  }
+}

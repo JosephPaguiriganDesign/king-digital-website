@@ -543,3 +543,15 @@ body.page-case-study.page-ccd-04 .cs-ccd-mob-only { display: none; }
   body.page-case-study.page-ccd-04 .cs-ccd-mob-only { display: inline; }
   body.page-case-study.page-ccd-04 .cs-ccd-stamps .cs-ccd-mono { white-space: nowrap; }
 }
+
+/* Phones: snap each sensor chip to the rack's 16px start inset, keep the previous chip out of that inset, and give the last chips enough trailing space to reach it. */
+@media (max-width: 767px) {
+  body.page-case-study.page-ccd-04 .cs-ccd-rack {
+    gap: 20px;
+    scroll-padding-inline-start: 16px;
+    padding-inline-end: calc(100vw - round(calc((100vw - 74px - 36px) / 3.3), 1px) - 58px);
+  }
+  body.page-case-study.page-ccd-04 .cs-ccd-chip {
+    width: round(calc((100vw - 74px - 36px) / 3.3), 1px);
+  }
+}
