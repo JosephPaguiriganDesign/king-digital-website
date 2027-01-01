@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Type &amp; Grid Privacy Policy | King Digital Inc.</title>
+  <meta name="description" content="Privacy policy for Type &amp; Grid, the daily crossword word game for iPhone from King Digital Inc.">
+  <link rel="canonical" href="https://kingdigitalinc.com/type-and-grid/privacy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="King Digital Inc.">
+  <meta property="og:title" content="Type &amp; Grid Privacy Policy | King Digital Inc.">
+  <meta property="og:description" content="Privacy policy for Type &amp; Grid, the daily crossword word game for iPhone from King Digital Inc.">
+  <meta property="og:url" content="https://kingdigitalinc.com/type-and-grid/privacy">
+  <meta property="og:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Type &amp; Grid Privacy Policy | King Digital Inc.">
+  <meta name="twitter:description" content="Privacy policy for Type &amp; Grid, the daily crossword word game for iPhone from King Digital Inc.">
+  <meta name="twitter:image" content="https://kingdigitalinc.com/og/king-digital-og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/verified/icons/01A-mark-dark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20261227f">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("kd-theme") === "light" ? "light" : "dark";
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.style.backgroundColor = theme === "light" ? "#F5F8FF" : "#070910";
+        root.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.style.backgroundColor = "#070910";
+      }
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var backForward = nav && nav.type === "back_forward";
+        if (!backForward && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("kd-enter");
+        }
+      } catch (e) {}
+      window.setTimeout(function () {
+        var fadeRoot = document.documentElement;
+        if (fadeRoot.classList.contains("kd-leaving")) return;
+        fadeRoot.classList.add("kd-ready");
+      }, 1150);
+    })();
+  </script>
+  <style>
+    .legal .doc-intro { margin-top: 16px; padding: 16px 20px; border: 1px solid rgba(159, 176, 200, 0.28); border-left: 3px solid var(--on-dark-3); border-radius: 12px; }
+    .legal .toc { margin-top: 24px; }
+    .legal .toc ol { margin: 8px 0 0; padding-left: 22px; }
+    .legal .toc a, .legal a[href^="#"], .legal a[href^="/"], .legal a[href^="mailto:"], .legal a[href^="https://"] { text-decoration: underline; text-underline-offset: 3px; }
+    .legal .faq-group { margin-top: 32px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-3); }
+    .legal details { margin-top: 12px; max-width: 68ch; border-top: 1px solid rgba(159, 176, 200, 0.22); padding-top: 12px; }
+    .legal summary { cursor: pointer; font-weight: 600; color: var(--on-dark); min-height: 32px; }
+    .legal details .answer { padding-bottom: 4px; }
+    .legal ol, .legal ul { padding-left: 22px; margin-top: 12px; }
+    .legal code { font-family: var(--font-mono); font-size: 0.92em; }
+    html[data-theme="light"] .legal summary { color: #09090B; }
+    html[data-theme="light"] .legal .doc-intro { border-color: rgba(9, 9, 11, 0.18); border-left-color: rgba(9, 9, 11, 0.6); }
+  </style>
+</head>
+<body class="page-inner">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="crown-field" aria-hidden="true">
+    <canvas id="hero3d"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="grain"></div>
+  </div>
+  <header class="site-header">
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
+      <svg class="icon-menu" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path class="menu-line menu-line-a" d="M3 5h10"></path>
+        <path class="menu-line menu-line-b" d="M3 8h10"></path>
+        <path class="menu-line menu-line-c" d="M3 11h10"></path>
+      </svg>
+    </button>
+    <a class="brand" href="/" aria-label="King Digital, home"><span class="brand-king">King</span><span class="brand-digital">Digital</span></a>
+    <div class="header-tools">
+            <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+        <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.6 2.5A5.5 5.5 0 1 0 13.5 10.2 4.3 4.3 0 0 1 10.6 2.5Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="8" r="2.5"></circle>
+          <path d="M8 1.7v1.4M8 12.9v1.4M1.7 8h1.4M12.9 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"></path>
+        </svg>
+      </button>
+      <a class="mail-btn" href="/contact" aria-label="Contact King Digital">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.7" y="3.5" width="12.6" height="9" rx="1.3"></rect>
+        <path d="M2.3 4.4 8 8.7l5.7-4.3"></path>
+      </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="menu-sheet" id="menu-sheet" hidden>
+    <nav aria-label="Primary">
+      <a href="/work">Case Studies</a>
+      <a href="/work/varsity">Varsity</a>
+      <a href="/work#studio">Studio Apps</a>
+      <a href="/about">About</a>
+      <a href="/contact">Get in Touch</a>
+    </nav>
+    <div class="menu-cards" aria-label="Highlights">
+      <a class="menu-card" href="https://varsity.kingdigitalinc.com/tachs/" target="_blank" rel="noopener">
+        <img loading="eager" decoding="sync" src="/assets/verified/icons/varsity-icon.png" alt="" width="56" height="56">
+        <span>
+          <small>Now Live</small>
+          <strong>Varsity TACHS</strong>
+          <em>TACHS practice tests for New York Catholic high school admissions.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+      <a class="menu-card" href="/work/sce">
+        <span class="work-row-mark">
+          <img class="icon-on-dark" loading="eager" decoding="sync" src="/assets/verified/icons/sce-icon-dark.png" alt="" width="56" height="56">
+          <img class="icon-on-light" loading="eager" decoding="sync" src="/assets/verified/icons/sce-icon-light.png" alt="" width="56" height="56">
+        </span>
+        <span>
+          <small>Client Work</small>
+          <strong>SCE.com — Page Templates</strong>
+          <em>Public pages and page templates for Southern California Edison.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+      <a class="menu-card" href="/work/dropframe">
+        <img loading="eager" decoding="sync" src="/assets/verified/icons/dropframe-icon.png" alt="" width="56" height="56">
+        <span>
+          <small>In App Store Review</small>
+          <strong>Dropframe</strong>
+          <em>Photo cutouts placed into travel scenes, on iOS.</em>
+          <b>View case study →</b>
+        </span>
+      </a>
+    </div>
+  </div>
+  <main class="legal wrap" id="main">
+    <a class="back" href="/work/type-and-grid">← Back to Type &amp; Grid</a>
+    <h1 tabindex="-1">Type &amp; Grid Privacy Policy</h1>
+    <p class="date">Effective December 17, 2026 · King Digital Inc.</p>
+
+      <div class="callout doc-intro">
+        <p><strong>The short version:</strong> Type &amp; Grid does not collect your personal data. It has no developer servers, no accounts, no ads, no analytics and no tracking. Your game progress is saved on your iPhone. If you use iCloud or Game Center, that data is handled by Apple under your Apple Account and Apple’s privacy terms, and the developer does not receive it.</p>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <p class="kicker" style="margin:0">Contents</p>
+        <ol>
+          <li><a href="#who">Who we are</a></li>
+          <li><a href="#collect">Data the developer collects</a></li>
+          <li><a href="#device">Data stored on your iPhone</a></li>
+          <li><a href="#icloud">iCloud sync</a></li>
+          <li><a href="#gamecenter">Game Center</a></li>
+          <li><a href="#purchases">Purchases</a></li>
+          <li><a href="#notifications">Reminders and sharing</a></li>
+          <li><a href="#third">Third parties</a></li>
+          <li><a href="#children">Children’s privacy</a></li>
+          <li><a href="#delete">Retention, deletion and your choices</a></li>
+          <li><a href="#email">If you email us</a></li>
+          <li><a href="#website">This website</a></li>
+          <li><a href="#changes">Changes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="who">1. Who we are</h2>
+      <p>Type &amp; Grid (“the app”) is developed and published by King Digital Inc. (“we”, “us”). This policy explains how the app and this website handle information. It applies to the Type &amp; Grid iPhone app, its Home Screen widget, and the pages on this site.</p>
+
+      <h2 id="collect">2. Data the developer collects</h2>
+      <p><strong>None.</strong> We do not collect, receive, store or sell personal data from the app. Type &amp; Grid does not ask you to create an account or to give your name, email address, phone number, location or contacts. The app does not contain advertising, analytics, crash-reporting or tracking software, and it does not track you across other companies’ apps or websites.</p>
+      <p>The app works offline. It does not send gameplay data to any server operated by us, because we do not operate any.</p>
+
+      <h2 id="device">3. Data stored on your iPhone</h2>
+      <p>To let you pick up where you left off, the app saves the following on your device only:</p>
+      <ul>
+        <li>Your progress on each board: words found, bonus words, hints used and elapsed time.</li>
+        <li>Your stats: which Dailies you solved and your best times, archive solves, and your best streak.</li>
+        <li>Your settings: theme, sound, haptics, and daily reminder on/off and time.</li>
+        <li>A small summary for the Home Screen widget (today’s Daily number, your streak, and whether you solved today), kept in shared storage that only Type &amp; Grid and its widget can read.</li>
+      </ul>
+      <p>This information stays on your iPhone unless you choose to use the Apple features described below.</p>
+
+      <h2 id="icloud">4. iCloud sync</h2>
+      <p>If you are signed in to iCloud on your iPhone and iCloud is available to the app, Type &amp; Grid uses Apple’s iCloud Key-Value Storage to keep your stats (solved Dailies, best times and streaks) in step across your own devices signed in to the same Apple Account. When the app starts, and when another device updates these stats, it keeps the best result from each device.</p>
+      <p>This data is stored in your own iCloud storage and is managed by Apple. We cannot see or access it. Apple’s handling of iCloud data is described in <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple’s Privacy Policy</a>. If you are not signed in to iCloud, nothing is synced and the app works normally on your device. In-progress board details, such as the words you have found so far, are not synced.</p>
+
+      <h2 id="gamecenter">5. Game Center</h2>
+      <p>Game Center is optional. The app never asks you to sign in to play. If you choose <strong>Connect Game Center</strong> and sign in with Apple’s sign-in sheet, the app submits your solved Daily time and your current streak to two Type &amp; Grid leaderboards so you can compare with friends.</p>
+      <p>Apple operates Game Center. Your Game Center nickname, avatar and scores are handled by Apple and may be visible to other Game Center users, as described in <a href="https://www.apple.com/legal/privacy/data/en/game-center/" rel="noopener">Game Center &amp; Privacy</a>. The app does not receive your Apple Account details, and we do not receive your scores. For younger players or accounts where multiplayer gaming is restricted, the app hides social features such as adding friends. You can manage Game Center in the Settings app.</p>
+
+      <h2 id="purchases">6. Purchases</h2>
+      <p>Type &amp; Grid offers one optional in-app purchase, <strong>Type &amp; Grid Pro</strong>, a one-time purchase that is not a subscription. All purchases are processed by Apple through the App Store. We never see or receive your payment card details or Apple Account information. Apple may tell the app whether Pro is unlocked on your Apple Account, including through Family Sharing, so the app can unlock Pro features. Apple’s handling of App Store purchases is described in <a href="https://www.apple.com/legal/privacy/data/en/app-store/" rel="noopener">App Store &amp; Privacy</a>.</p>
+
+      <h2 id="notifications">7. Reminders and sharing</h2>
+      <p><strong>Daily reminder.</strong> If you turn on the daily reminder, the app schedules local notifications on your iPhone. iOS asks for notification permission only when you turn the reminder on or tap “Remind me daily”. Reminders are created on your device; no push notification service is used.</p>
+      <p><strong>Race Friends sharing.</strong> When you share a result, the app creates a spoiler-free poster image and a short message with a race link, and opens the iOS share sheet. Nothing is shared unless you choose where to send it, and we do not receive what you share.</p>
+      <p><strong>Ratings.</strong> The app may show Apple’s standard rating prompt. Ratings and reviews are handled by Apple.</p>
+
+      <h2 id="third">8. Third parties</h2>
+      <p>The app does not include third-party analytics tools, advertising networks or other third-party SDKs, and we do not share app data with third parties. The only outside services the app can use are Apple’s own iCloud, Game Center and App Store services, which you control through your Apple Account and which Apple covers in its own privacy policies.</p>
+
+      <h2 id="children">9. Children’s privacy</h2>
+      <p>Type &amp; Grid is suitable for all ages and does not collect personal information from anyone, including children. There are no ads, no chat, no accounts and no links to outside content inside the game. Game Center features are governed by Apple and by the parental controls on the device.</p>
+
+      <h2 id="delete">10. Retention, deletion and your choices</h2>
+      <p>Because we do not collect your data, there is nothing for us to delete on our side. You can remove the data the app and Apple services hold as follows:</p>
+      <ul>
+        <li><strong>Stats and iCloud copy:</strong> In the app, open the menu (tap the Daily stamp at the top), then tap <strong>Reset Stats</strong> and confirm. This clears your streak and solved history on that device and its copy in iCloud.</li>
+        <li><strong>All app data on the device:</strong> Delete Type &amp; Grid from your iPhone. This removes its locally stored progress and settings. If you want the iCloud copy cleared too, use Reset Stats before deleting the app.</li>
+        <li><strong>iCloud:</strong> You can turn off iCloud for apps in the Settings app under your name › iCloud.</li>
+        <li><strong>Game Center:</strong> Scores on Game Center leaderboards are managed by Apple. You can sign out of or manage Game Center in the Settings app › Game Center.</li>
+        <li><strong>Reminders:</strong> Turn off Daily Reminder in the app’s menu, or turn off notifications for Type &amp; Grid in the Settings app.</li>
+        <li><strong>Purchases:</strong> Purchase history is kept by Apple in your Apple Account. Deleting the app does not remove a purchase; you can restore Pro later (see <a href="/type-and-grid/support/#restore">Support</a>).</li>
+      </ul>
+      <p>You can also email us with any privacy question or request, and we will help.</p>
+
+      <h2 id="email">11. If you email us</h2>
+      <p>If you contact us by email, we receive your email address and whatever you include in your message. We use it only to reply and to fix the issue you reported, keep it only as long as needed for that purpose, and do not sell it or use it for marketing.</p>
+
+      <h2 id="website">12. This website</h2>
+      <p>These pages are plain static files. They do not use cookies, analytics or advertising trackers. The hosting provider may keep standard server logs (such as IP address and browser type) for security and operations, under its own privacy policy.</p>
+
+      <h2 id="changes">13. Changes</h2>
+      <p>If the app’s privacy practices change, we will update this page and its effective date.</p>
+
+      <h2 id="contact">14. Contact</h2>
+      <p>King Digital Inc.<br>Email: <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a></p>
+    <p><a href="/type-and-grid/support/">Type &amp; Grid Support</a> · <a href="/work/type-and-grid">About Type &amp; Grid</a></p>
+    <p>King Digital Inc. · Los Angeles, CA</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+            <img class="footer-mark mark-on-dark" src="/assets/verified/icons/01A-mark-dark.svg" alt="" width="42" height="31">
+      <img class="footer-mark mark-on-light" src="/assets/verified/icons/01A-mark-light.svg" alt="" width="42" height="31">
+      <p>© 2026 King Digital Inc.</p>
+      <div>
+        <a href="https://varsity.kingdigitalinc.com">Varsity ↗</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+      <div>
+        <a href="mailto:hello@kingdigitalinc.com">hello@kingdigitalinc.com</a>
+        <a href="mailto:support@kingdigitalinc.com">support@kingdigitalinc.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/hero3d.js" defer></script>
+  <script src="/app.js?v=20261227f" defer></script>
+
+</body>
+</html>
