@@ -1044,3 +1044,40 @@ html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in.sce-
     margin-bottom: -14px;
   }
 }
+
+/* Mobile swipe row: snap each card flush to the 20px page gutter, keep the previous card out of the left gutter, and show each desktop template whole. */
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-family-track {
+    gap: 24px;
+    padding-inline-start: 20px;
+    padding-inline-end: 20px;
+    scroll-padding-inline-start: 20px;
+    scroll-padding-inline-end: 20px;
+  }
+  body.page-case-study.page-sce .cs-sce-tile {
+    /* 20px gutter + 24px gap + 64px peek. Rounded to an integer so snap positions stay on whole pixels. */
+    flex: 0 0 round(calc(100vw - 108px), 1px);
+    width: round(calc(100vw - 108px), 1px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  body.page-case-study.page-sce .cs-sce-tile-crop,
+  body.page-case-study.page-sce .cs-sce-family-row:nth-of-type(1) .cs-sce-tile:nth-of-type(4) .cs-sce-tile-crop,
+  body.page-case-study.page-sce .cs-sce-family-row:nth-of-type(2) .cs-sce-tile:nth-of-type(1) .cs-sce-tile-crop,
+  body.page-case-study.page-sce .cs-sce-tile-sidebar .cs-sce-tile-crop {
+    aspect-ratio: auto;
+    --sce-tile-w: round(calc(100vw - 108px), 1px);
+    overflow: hidden;
+  }
+  body.page-case-study.page-sce .cs-sce-tile-crop > picture {
+    display: block;
+    margin-top: 0;
+  }
+  body.page-case-study.page-sce .cs-sce-tile-crop img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: 50% 0%;
+  }
+}
