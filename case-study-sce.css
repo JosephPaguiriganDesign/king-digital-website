@@ -1081,3 +1081,10 @@ html.sce-js body.page-case-study.page-sce .cs-sce-close.cs-sce-motion.is-in.sce-
     object-position: 50% 0%;
   }
 }
+
+/* Phones: the last template card could not scroll far enough to sit on the 20px gutter. Add the missing 68px of trailing space. */
+@media (max-width: 767px) {
+  body.page-case-study.page-sce .cs-sce-family-track {
+    padding-inline-end: 88px;
+  }
+}
