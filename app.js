@@ -603,8 +603,8 @@
     sce: {
       kicker: "Client Work",
       name: "SCE.com",
-      summary: "The residential account experience on SCE.com, designed for Southern California Edison and the 15M customers it serves.",
-      deliverables: "Residential Account Experience · Design System 1.8",
+      summary: "The public pages and page-template system on SCE.com, designed for Southern California Edison.",
+      deliverables: "Public Pages · Page-Template System",
     },
     varsity: {
       kicker: "Owned Product",
