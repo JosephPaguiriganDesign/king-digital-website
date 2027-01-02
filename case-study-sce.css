@@ -292,8 +292,8 @@ body.page-case-study.page-sce .cs-sce-specimen-wrap { margin-top: 40px; }
      strip plus the first 3 stacked cards only (cut at row 1516 of 2341). */
   
   
-  /* Mobile type-and-colour plate is 1170x3890; reserve that box before it loads. */
-  body.page-case-study.page-sce .cs-sce-specimen img { aspect-ratio: auto 1170 / 3890; }
+  /* Mobile type-and-colour plate is 1170x4096; reserve that box before it loads. */
+  body.page-case-study.page-sce .cs-sce-specimen img { aspect-ratio: auto 1170 / 4096; }
 }
 /* Overflow clips at the padding edge, so clip the cards image itself at the crop row (1516 of 2341)
    to keep the 4th stacked card out of the added bottom padding. */
